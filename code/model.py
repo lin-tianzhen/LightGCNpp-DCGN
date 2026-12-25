@@ -264,11 +264,9 @@ class AdaPoolLightGCN(LightGCN):
         self.register_buffer('s_v', s_v)
         self.feat_dim = x_static.size(1) + 1
         sigma_s = float(s_v.std().item()) if s_v.numel() > 1 else 1.0
-        self.eta_max = 1.0
+        self.eta_max = 0.25
         self.lr_clip = min(math.log(self.r_max), math.log(1.0 / self.r_min))
-        eta_tgt = max(0.05, min(0.9 * self.eta_max, (1.0 - config['alpha']) * sigma_s))
-        ratio = eta_tgt / self.eta_max
-        self.eta_raw = nn.Parameter(torch.tensor(math.log(ratio / (1.0 - ratio)), dtype=torch.float32))
+        self.eta_raw = nn.Parameter(torch.zeros(1, dtype=torch.float32))
         self.register_buffer('r_bar', torch.ones(1))
         self.gate = nn.Sequential(
             nn.Dropout(self.feat_drop),
@@ -342,7 +340,7 @@ class AdaPoolLightGCN(LightGCN):
     def computer(self):
         all_emb = torch.cat([self.embedding_user.weight, self.embedding_item.weight])
         lam, _, _ = self._schedules()
-        eta = self.eta_max * torch.sigmoid(self.eta_raw)
+        eta = self.eta_max * torch.tanh(self.eta_raw)
         r = torch.exp(torch.clamp(-eta * self.s_v, -self.lr_clip, self.lr_clip))
         r = r / r.mean()
         e0_tilde = all_emb * ((1.0 - lam) + lam * r).unsqueeze(1)
@@ -360,11 +358,8 @@ class AdaPoolLightGCN(LightGCN):
             embs.append(cur)
 
         prop = torch.stack(embs[1:], dim=1)
-        prop_dir = prop / (prop.norm(dim=2, keepdim=True) + 1e-12)
-        mag = prop.mean(dim=1).norm(dim=1, keepdim=True)
         alpha = self._gate_alpha(e0_tilde, embs[1])
-        mix = torch.einsum('nk,nkd->nd', alpha, prop_dir)
-        mix = mix / (mix.norm(dim=1, keepdim=True) + 1e-12) * mag
+        mix = torch.einsum('nk,nkd->nd', alpha, prop)
         out = self.gamma * e0_tilde + (1.0 - self.gamma) * mix
 
         self._e0_tilde = e0_tilde
