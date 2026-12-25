@@ -70,7 +70,9 @@ try:
     
     for epoch in range(world.TRAIN_epochs):
         start = time.time()
-        
+
+        if hasattr(Recmodel, 'set_epoch'):
+            Recmodel.set_epoch(epoch)
         output_information = Procedure.BPR_train_original(dataset, Recmodel, bpr, epoch, neg_k=Neg_k,w=w)
         print(f'EPOCH[{epoch+1}/{world.TRAIN_epochs}] {output_information}')
         

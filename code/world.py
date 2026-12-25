@@ -31,7 +31,7 @@ if not os.path.exists(FILE_PATH):
 
 config = {}
 all_dataset = ['lastfm', 'gowalla', 'yelp2018', 'amazon-book', 'ml-100k', 'ml-1m', 'yelp2018-ass']
-all_models  = ['mf', 'lgn']
+all_models  = ['mf', 'lgn','adapool']
 # config['batch_size'] = 4096
 config['bpr_batch_size'] = args.bpr_batch
 config['latent_dim_rec'] = args.recdim
@@ -52,6 +52,24 @@ config['beta'] = args.beta
 config['gamma'] = args.gamma
 
 config['save_layer_emb'] = args.save_layer_emb
+
+config['gate_m'] = args.gate_m
+config['warmup'] = args.warmup
+config['anneal'] = args.anneal
+config['pi_min'] = args.pi_min
+config['tau_min'] = args.tau_min
+config['lam_smooth'] = args.lam_smooth
+config['mu_graph'] = args.mu_graph
+config['lam_decorr'] = args.lam_decorr
+config['rho0'] = args.rho0
+config['lam_ent'] = args.lam_ent
+config['ent_nu'] = args.ent_nu
+config['feat_drop'] = args.feat_drop
+config['r_min'] = args.r_min
+config['r_max'] = args.r_max
+config['rbar_mom'] = args.rbar_mom
+config['use_2hop'] = args.use_2hop
+config['ada_norm_each_layer'] = args.ada_norm_each_layer
 
 GPU = torch.cuda.is_available()
 device = torch.device(f'cuda:{args.gpu}' if GPU else "cpu")

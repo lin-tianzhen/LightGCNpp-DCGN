@@ -23,4 +23,5 @@ print('===========end===================')
 MODELS = {
     'mf': model.PureMF,
     'lgn': model.LightGCN,    
+    'adapool': model.AdaPoolLightGCN,
 }

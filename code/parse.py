@@ -36,5 +36,24 @@ def parse_args():
     parser.add_argument('--alpha', type=float, default=0.6)
     parser.add_argument('--beta', type=float, default=-0.1)
     parser.add_argument('--gamma', type=float, default=0.2)
-    
+
+    # ada-pool parameters
+    parser.add_argument('--gate_m', type=int, default=16)
+    parser.add_argument('--warmup', type=int, default=30)
+    parser.add_argument('--anneal', type=int, default=100)
+    parser.add_argument('--pi_min', type=float, default=0.3)
+    parser.add_argument('--tau_min', type=float, default=0.8)
+    parser.add_argument('--lam_smooth', type=float, default=1e-3)
+    parser.add_argument('--mu_graph', type=float, default=0.1)
+    parser.add_argument('--lam_decorr', type=float, default=0.1)
+    parser.add_argument('--rho0', type=float, default=0.25)
+    parser.add_argument('--lam_ent', type=float, default=1e-3)
+    parser.add_argument('--ent_nu', type=float, default=0.5)
+    parser.add_argument('--feat_drop', type=float, default=0.1)
+    parser.add_argument('--r_min', type=float, default=0.5)
+    parser.add_argument('--r_max', type=float, default=5.0)
+    parser.add_argument('--rbar_mom', type=float, default=0.9)
+    parser.add_argument('--use_2hop', type=int, default=1)
+    parser.add_argument('--ada_norm_each_layer', type=int, default=1)
+
     return parser.parse_args()

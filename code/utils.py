@@ -39,10 +39,13 @@ class BPRLoss:
         self.opt = optim.Adam(recmodel.parameters(), lr=self.lr)
 
     def stageOne(self, users, pos, neg):
-        loss, reg_loss = self.model.bpr_loss(users, pos, neg)
-        reg_loss = reg_loss*self.weight_decay
-        loss = loss + reg_loss
-
+        out = self.model.bpr_loss(users, pos, neg)
+        if len(out) == 3:
+            loss,reg_loss,gate_reg=out
+            loss=loss+reg_loss*self.weight_decay+gate_reg
+        else:
+            loss,reg_loss=out
+            loss=loss+reg_loss*self.weight_decay
         self.opt.zero_grad()
         loss.backward()
         self.opt.step()
@@ -110,7 +113,11 @@ def getFileName():
         file = f"mf-{world.dataset}-{world.config['latent_dim_rec']}.pth.tar"
     elif world.model_name == 'lgn':
         file = f"lgn-{world.dataset}-{world.config['lightGCN_n_layers']}-{world.config['latent_dim_rec']}.pth.tar"
-    return os.path.join(world.FILE_PATH,file)
+    elif world.model_name == 'adapool':
+        file = f"adapool-{world.dataset}-{world.config['lightGCN_n_layers']}-{world.config['latent_dim_rec']}.pth.tar"
+    else:
+        file = f"{world.model_name}-{world.dataset}-{world.config['latent_dim_rec']}.pth.tar"
+    return os.path.join(world.FILE_PATH, file)
 
 def minibatch(*tensors, **kwargs):
 
