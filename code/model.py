@@ -263,8 +263,12 @@ class AdaPoolLightGCN(LightGCN):
         self.register_buffer('x_static', x_static)
         self.register_buffer('s_v', s_v)
         self.feat_dim = x_static.size(1) + 1
+        #self.eta = nn.Parameter(torch.tensor([-(1.0 - config['alpha']) * sigma_s]))
         sigma_s = float(s_v.std().item()) if s_v.numel() > 1 else 1.0
-        self.eta = nn.Parameter(torch.tensor([-(1.0 - config['alpha']) * sigma_s]))
+        self.eta_max = 1.0
+        eta_tgt = max(0.05, min(0.9 * self.eta_max, (1.0 - config['alpha']) * sigma_s))
+        ratio = eta_tgt / self.eta_max
+        self.eta_raw = nn.Parameter(torch.tensor(math.log(ratio / (1.0 - ratio)), dtype=torch.float32))
         self.register_buffer('r_bar', torch.ones(1))
         self.gate = nn.Sequential(
             nn.Dropout(self.feat_drop),
@@ -272,8 +276,8 @@ class AdaPoolLightGCN(LightGCN):
             nn.GELU(),
             nn.Linear(self.gate_m, self.K )
         )
-        nn.init.zeros__(self.gate[-1].weight)
-        nn.init.zeros__(self.gate[-1].bias)
+        nn.init.zeros_(self.gate[-1].weight)
+        nn.init.zeros_(self.gate[-1].bias)
 
     @staticmethod
     def _twohop_counts(B, block=1024):
@@ -311,7 +315,7 @@ class AdaPoolLightGCN(LightGCN):
 
     def _schedules(self):
         if self._epoch < self.warmup:
-            lam = min(1.0, (self._epoch + 1) / float(max(1, self.warmup)))
+            lam = min(1.0, self._epoch/ float(max(1, self.warmup)))
             return lam, 1.0, 1.0
         t = min(1.0, (self._epoch - self.warmup + 1) / float(max(1, self.anneal)))
         return 1.0, 1.0 - (1.0 - self.pi_min) * t, 1.0 - (1.0 - self.tau_min) * t
@@ -336,15 +340,11 @@ class AdaPoolLightGCN(LightGCN):
         return (1.0 - pi) * torch.softmax(z / tau, dim=1) + pi * u
 
     def computer(self):
-        if self._rbar_pending is not None:
-            val = self.rbar_mom * float(self.r_bar.item()) + (1.0 - self.rbar_mom) * self._rbar_pending
-            self.r_bar = torch.full_like(self.r_bar, val)
-            self._rbar_pending = None
-
         all_emb = torch.cat([self.embedding_user.weight, self.embedding_item.weight])
         lam, _, _ = self._schedules()
         e0_hat = all_emb / (all_emb.norm(dim=1, keepdim=True) + 1e-12)
-        r = torch.clamp(self.r_bar * torch.exp(-self.eta * self.s_v), self.r_min, self.r_max).unsqueeze(1)
+        eta = self.eta_max * torch.sigmoid(self.eta_raw)
+        r = torch.clamp(torch.exp(-eta * self.s_v), self.r_min, self.r_max).unsqueeze(1)
         e0_tilde = (1.0 - lam) * all_emb + lam * (r * e0_hat)
 
         embs = [e0_tilde]
@@ -359,14 +359,7 @@ class AdaPoolLightGCN(LightGCN):
                 cur = torch.sparse.mm(g, cur)
             embs.append(cur)
 
-        if self.training and self._update_rbar and lam > 0.999:
-            with torch.no_grad():
-                est = (embs[1].norm(dim=1) / (r.squeeze(1) + 1e-8)).median().item()
-            self._rbar_pending = float(est)
-            self._update_rbar = False
-
         prop = torch.stack(embs[1:], dim=1)
-        prop = prop / (prop.norm(dim=2, keepdim=True) + 1e-12)
         alpha = self._gate_alpha(e0_tilde, embs[1])
         out = self.gamma * e0_tilde + (1.0 - self.gamma) * torch.einsum('nk,nkd->nd', alpha, prop)
 
@@ -375,7 +368,6 @@ class AdaPoolLightGCN(LightGCN):
         _users, _items = torch.split(torch.stack(embs, dim=1), [self.num_users, self.num_items])
         users, items = torch.split(out, [self.num_users, self.num_items])
         return users, items, _users, _items
-    
     def bpr_loss(self, users, pos, neg):
         device = self.embedding_item.weight.device
         users = users.long().to(device)
