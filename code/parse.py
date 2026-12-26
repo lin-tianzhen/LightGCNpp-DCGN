@@ -42,8 +42,10 @@ def parse_args():
 
     # ---- AdaPool v3 defaults: strict baseline nesting, weak regularizers ----
     parser.add_argument('--gate_m', type=int, default=16)
-    parser.add_argument('--warmup', type=int, default=60)
-    parser.add_argument('--anneal', type=int, default=60)
+    # v3.1: the ++ baseline needs ~950 epochs to converge on Gowalla; unfreeze
+    # the gate only after the embedding has reached a near-baseline solution.
+    parser.add_argument('--warmup', type=int, default=300)
+    parser.add_argument('--anneal', type=int, default=100)
     parser.add_argument('--pi_min', type=float, default=0.3)   # unused (kept for v1 scripts)
     parser.add_argument('--tau_min', type=float, default=0.8)   # unused (kept for v1 scripts)
     parser.add_argument('--lam_smooth', type=float, default=1e-4)
@@ -72,5 +74,9 @@ def parse_args():
     parser.add_argument('--gate_spectral_norm', type=int, default=0)
     parser.add_argument('--diag', type=int, default=0,
                         help='print gate/degree diagnostics every 50 epochs')
+    parser.add_argument('--selftest', type=int, default=1,
+                        help='verify gain=0 pooling equals the ++ baseline at startup')
+    parser.add_argument('--norm_out', type=int, default=0,
+                        help='lock final embedding norm to the baseline level (anti scale-game)')
 
     return parser.parse_args()

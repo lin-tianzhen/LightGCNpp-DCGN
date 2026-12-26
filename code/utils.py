@@ -38,7 +38,8 @@ class BPRLoss:
         self.lr = config['lr']
         # AdaPool exposes a separate (larger) lr group for its tiny gate/eta params.
         if hasattr(recmodel, 'parameter_groups'):
-            self.opt = optim.Adam(recmodel.parameter_groups(self.lr), lr=self.lr)
+            self.opt = optim.Adam(recmodel.parameter_groups(self.lr, self.weight_decay),
+                                 lr=self.lr)
         else:
             self.opt = optim.Adam(recmodel.parameters(), lr=self.lr)
 

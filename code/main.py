@@ -1,4 +1,6 @@
 import os
+import inspect
+import hashlib
 import world
 import utils
 from world import cprint
@@ -36,7 +38,7 @@ if world.args.model == 'adapool':
                f'_anchor{world.args.lam_anchor}_eta{world.args.eta_scale}'
                f'_dana{world.args.dana}_w{world.args.warmup}_a{world.args.anneal}'
                f'_dec{world.args.lam_decorr}_rho{world.args.rho0}'
-               f'_nl{world.args.layer}')
+               f'_no{world.args.norm_out}_nl{world.args.layer}')
 
 log_path = f'logs/{config}.txt'
 emb_path = f'embs/{config}.pkl'
@@ -54,6 +56,23 @@ if world.args.layer == 4 and world.args.model != 'adapool':
     
 Recmodel = register.MODELS[world.model_name](world.config, dataset)
 Recmodel = Recmodel.to(world.device)
+
+# --- implementation fingerprint: proves which model.py is actually running ---
+try:
+    _src = inspect.getsourcefile(type(Recmodel)) or inspect.getfile(type(Recmodel))
+    _md5 = hashlib.md5(open(_src, 'rb').read()).hexdigest()[:12]
+except Exception:
+    _src, _md5 = 'unknown', 'unknown'
+print(f"[impl] class={type(Recmodel).__name__} "
+      f"version={getattr(Recmodel, 'IMPL_VERSION', 'pre-v3.1 / UNKNOWN')} "
+      f"file={_src} md5={_md5}", flush=True)
+if world.args.model == 'adapool' and world.config.get('selftest', 0):
+    if hasattr(Recmodel, 'selftest'):
+        if not Recmodel.selftest():
+            print('[impl] WARNING: gain=0 pooling does NOT reproduce the ++ baseline')
+    else:
+        print('[impl] WARNING: no selftest() -> model.py is NOT the v3.1 implementation')
+
 bpr = utils.BPRLoss(Recmodel, world.config)
 
 weight_file = utils.getFileName()
