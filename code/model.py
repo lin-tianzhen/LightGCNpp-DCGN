@@ -244,7 +244,7 @@ class AdaPoolLightGCN(LightGCN):
         self.tau_min = config['tau_min']
         self.lam_s = config['lam_smooth']
         self.mu_g = config['mu_graph']
-        self.lam_d = config['lam_decorr']
+        self.lam_d = config['lam_decorr'] * 0.1
         self.rho0 = config['rho0']
         self.lam_e = config['lam_ent']
         self.ent_nu = config['ent_nu']
@@ -264,7 +264,7 @@ class AdaPoolLightGCN(LightGCN):
         self.register_buffer('s_v', s_v)
         self.feat_dim = x_static.size(1) + 1
         sigma_s = float(s_v.std().item()) if s_v.numel() > 1 else 1.0
-        self.eta_max = 0.25
+        self.eta_max = 0.1
         self.lr_clip = min(math.log(self.r_max), math.log(1.0 / self.r_min))
         self.eta_raw = nn.Parameter(torch.zeros(1, dtype=torch.float32))
         self.register_buffer('r_bar', torch.ones(1))
@@ -399,7 +399,7 @@ class AdaPoolLightGCN(LightGCN):
             sd = sm.norm() + 1e-8
             am = a - a.mean(dim=0, keepdim=True)
             rho_k = (am * sm.unsqueeze(1)).sum(dim=0) / ((am.norm(dim=0) + 1e-8) * sd)
-            reg = reg + self.lam_d * torch.clamp(rho_k.abs() - self.rho0, min=0.0).pow(2).sum()
+            reg = reg + self.lam_d * torch.clamp(rho_k.abs() - self.rho0, min=0.0).pow(2).mean()
         if self.lam_e > 0:
             ent = -(a * torch.log(a + 1e-12)).sum(dim=1)
             h_min = self.ent_nu * math.log(self.K + 1)
