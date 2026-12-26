@@ -343,7 +343,8 @@ class AdaPoolLightGCN(LightGCN):
         eta = self.eta_max * torch.tanh(self.eta_raw)
         r = torch.exp(torch.clamp(-eta * self.s_v, -self.lr_clip, self.lr_clip))
         r = r / r.mean()
-        e0_tilde = all_emb * ((1.0 - lam) + lam * r).unsqueeze(1)
+        scale = (1.0 - lam) + lam * r
+        e0_tilde = all_emb * scale.unsqueeze(1)
 
         embs = [e0_tilde]
         g = self._graph_for_forward()
@@ -358,6 +359,7 @@ class AdaPoolLightGCN(LightGCN):
             embs.append(cur)
 
         prop = torch.stack(embs[1:], dim=1)
+        prop = prop * scale.view(-1, 1, 1)
         alpha = self._gate_alpha(e0_tilde, prop)
         mix = torch.einsum('nk,nkd->nd', alpha, prop)
         out = self.gamma * e0_tilde + (1.0 - self.gamma) * mix
