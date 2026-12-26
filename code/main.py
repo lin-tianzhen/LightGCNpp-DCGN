@@ -106,7 +106,7 @@ try:
             else:
                 patience += 1
 
-        if patience == 30:
+        if patience == 60:
             print('Early Stopping')
             
             with open(log_path, 'a') as f:

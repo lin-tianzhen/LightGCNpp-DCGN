@@ -262,7 +262,7 @@ class AdaPoolLightGCN(LightGCN):
         x_static, s_v = self._build_structure_features(dataset, config)
         self.register_buffer('x_static', x_static)
         self.register_buffer('s_v', s_v)
-        self.feat_dim = x_static.size(1) + 1
+        self.feat_dim = x_static.size(1) + self.K
         sigma_s = float(s_v.std().item()) if s_v.numel() > 1 else 1.0
         self.eta_max = 0.1
         self.lr_clip = min(math.log(self.r_max), math.log(1.0 / self.r_min))
@@ -327,10 +327,10 @@ class AdaPoolLightGCN(LightGCN):
             return self._LightGCN__dropout(self.keep_prob)
         return self.Graph
 
-    def _gate_alpha(self, e0_tilde, e1):
-        n1 = e1.norm(dim=1, keepdim=True)
+    def _gate_alpha(self, e0_tilde, prop):
         n0 = e0_tilde.norm(dim=1, keepdim=True)
-        rho = torch.log((n1 + 1e-6) / (n0 + 1e-6)).detach()
+        nk = prop.norm(dim=2, keepdim=True)
+        rho = torch.log((nk + 1e-6) / (n0.unsqueeze(1) + 1e-6)).detach()
         x = torch.cat([self.x_static, rho], dim=1)
         z = self.gate(x)
         _, pi, tau = self._schedules()
@@ -358,7 +358,7 @@ class AdaPoolLightGCN(LightGCN):
             embs.append(cur)
 
         prop = torch.stack(embs[1:], dim=1)
-        alpha = self._gate_alpha(e0_tilde, embs[1])
+        alpha = self._gate_alpha(e0_tilde, prop)
         mix = torch.einsum('nk,nkd->nd', alpha, prop)
         out = self.gamma * e0_tilde + (1.0 - self.gamma) * mix
 
