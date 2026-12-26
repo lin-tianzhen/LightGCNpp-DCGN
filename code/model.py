@@ -329,8 +329,8 @@ class AdaPoolLightGCN(LightGCN):
 
     def _gate_alpha(self, e0_tilde, prop):
         n0 = e0_tilde.norm(dim=1, keepdim=True)
-        nk = prop.norm(dim=2, keepdim=True)
-        rho = torch.log((nk + 1e-6) / (n0.unsqueeze(1) + 1e-6)).detach()
+        nk = prop.norm(dim=2)
+        rho = torch.log((nk + 1e-6) / (n0 + 1e-6)).detach()
         x = torch.cat([self.x_static, rho], dim=1)
         z = self.gate(x)
         _, pi, tau = self._schedules()
