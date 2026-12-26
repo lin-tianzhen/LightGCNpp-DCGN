@@ -71,6 +71,13 @@ config['rbar_mom'] = args.rbar_mom
 config['use_2hop'] = args.use_2hop
 config['ada_norm_each_layer'] = args.ada_norm_each_layer
 
+config['gate_z_scale'] = args.gate_z_scale
+config['gate_lr_mult'] = args.gate_lr_mult
+config['fix_eta'] = args.fix_eta
+config['eta_scale'] = args.eta_scale
+config['lam_anchor'] = args.lam_anchor
+config['item_decorr_w'] = args.item_decorr_w
+
 GPU = torch.cuda.is_available()
 device = torch.device(f'cuda:{args.gpu}' if GPU else "cpu")
 CORES = multiprocessing.cpu_count() // 2

@@ -29,6 +29,11 @@ config = f'{world.args.dataset}_seed{world.args.seed}_{world.args.model}_dim{wor
 
 if world.args.model == 'lgn':
     config += f'_nl{world.args.layer}'
+if world.args.model == 'adapool':
+    # make gating/DANA sweeps produce distinct log & embedding files
+    config += (f'_z{world.args.gate_z_scale}_glr{world.args.gate_lr_mult}'
+               f'_anchor{world.args.lam_anchor}_eta{world.args.eta_scale}'
+               f'_nl{world.args.layer}')
 
 log_path = f'logs/{config}.txt'
 emb_path = f'embs/{config}.pkl'
@@ -40,7 +45,8 @@ if os.path.exists(emb_path):
 if world.args.decay == 1e-6 or world.args.decay == 1e-8:
     exit(0)
     
-if world.args.layer == 4:
+# K=4 sweep is allowed for the AdaPool experiments (was hard-coded to exit)
+if world.args.layer == 4 and world.args.model != 'adapool':
     exit(0)
     
 Recmodel = register.MODELS[world.model_name](world.config, dataset)

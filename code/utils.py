@@ -36,7 +36,11 @@ class BPRLoss:
         self.model = recmodel
         self.weight_decay = config['decay']
         self.lr = config['lr']
-        self.opt = optim.Adam(recmodel.parameters(), lr=self.lr)
+        # AdaPool exposes a separate (larger) lr group for its tiny gate/eta params.
+        if hasattr(recmodel, 'parameter_groups'):
+            self.opt = optim.Adam(recmodel.parameter_groups(self.lr), lr=self.lr)
+        else:
+            self.opt = optim.Adam(recmodel.parameters(), lr=self.lr)
 
     def stageOne(self, users, pos, neg):
         out = self.model.bpr_loss(users, pos, neg)

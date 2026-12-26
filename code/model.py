@@ -226,57 +226,120 @@ class LightGCN(BasicModel):
         gamma     = torch.sum(inner_pro, dim=1)
         return gamma
 
-def _snorm(layer):
+def _snorm(layer, n_power_iterations=1):
+    """Spectral normalization with a conservative fallback across PyTorch versions."""
     try:
-        return torch.nn.utils.parametrizations.spectral_norm(layer)
-    except AttributeError:
-        return torch.nn.utils.spectral_norm(layer)
+        return torch.nn.utils.parametrizations.spectral_norm(
+            layer, n_power_iterations=n_power_iterations)
+    except (AttributeError, TypeError):
+        return torch.nn.utils.spectral_norm(
+            layer, n_power_iterations=n_power_iterations)
+
 
 class AdaPoolLightGCN(LightGCN):
+    """Degree-conditional gated node-adaptive layer pooling (v2).
+
+    Design contract (see AdaPool-LightGCN method document, Sec. 2 and 4):
+      * DANA:  e0_tilde = (1-lam)*E0 + lam*r_v*normalize(E0),
+               r_v = r_bar * exp(eta*s_v)/mean(exp(eta*s_v)), eta0=(1-alpha_L)*sigma_ell,
+               r_bar = EMA(median ||e^(1)||), updated once per epoch under no_grad.
+               The scale is applied ONLY to layer 0; propagation layers inherit it
+               linearly (with per-layer L2 normalization of the ++ backbone).
+      * DCGH:  alpha_v = softmax(log(a_base) + gain*z_scale*(z_v - mean(z_v))),
+               a_base = [gamma, (1-gamma)/K, ..., (1-gamma)/K] (LightGCN++ Eq. 7),
+               so gain=0 recovers the baseline EXACTLY (nesting, Proposition 2).
+      * Pool:  e_v = sum_{k=0}^{K} alpha_{v,k} * e_v^(k)  (K+1 terms, NOT K).
+      * Reg:   layer-axis 2nd difference, degree decorrelation (side-wise, full-graph),
+               entropy floor, trust-region anchor, optional graph-axis smoothing.
+      * Opt:   separate lr group for the gate and eta (parameter_groups()).
+    """
+
     def __init__(self, config: dict, dataset: BasicDataset):
         super(AdaPoolLightGCN, self).__init__(config, dataset)
+        cfg = lambda k, v: config.get(k, v)
         self.n_nodes = self.num_users + self.num_items
         self.K = self.n_layers
-        self.gate_m = config['gate_m']
-        self.warmup = config['warmup']
-        self.anneal = config['anneal']
-        self.pi_min = config['pi_min']
-        self.tau_min = config['tau_min']
-        self.lam_s = config['lam_smooth']
-        self.mu_g = config['mu_graph']
-        self.lam_d = config['lam_decorr'] * 0.1
-        self.rho0 = config['rho0']
-        self.lam_e = config['lam_ent']
-        self.ent_nu = config['ent_nu']
-        self.feat_drop = config['feat_drop']
-        self.r_min = config['r_min']
-        self.r_max = config['r_max']
-        self.rbar_mom = config['rbar_mom']
-        self.norm_each_layer = bool(config['ada_norm_each_layer'])
+        self.L = self.K + 1
+
+        self.gate_m = cfg('gate_m', 16)
+        self.warmup = cfg('warmup', 10)
+        self.anneal = cfg('anneal', 20)
+        self.eta_max = cfg('eta_max', 1.0)
+        self.z_scale = cfg('gate_z_scale', 1.0)
+        self.feat_drop = cfg('feat_drop', 0.0)
+        self.rbar_mom = cfg('rbar_mom', 0.9)
+        self.lam_s = cfg('lam_smooth', 1e-3)
+        self.mu_g = cfg('mu_graph', 0.0)
+        self.lam_d = cfg('lam_decorr', 0.05)
+        self.rho0 = cfg('rho0', 0.25)
+        self.item_decorr_w = cfg('item_decorr_w', 2.0)
+        self.lam_e = cfg('lam_ent', 1e-3)
+        self.ent_nu = cfg('ent_nu', 0.5)
+        self.lam_anchor = cfg('lam_anchor', 1e-2)
+        self.gate_lr_mult = cfg('gate_lr_mult', 5.0)
+        self.norm_each_layer = bool(cfg('ada_norm_each_layer', 1))
+        self.fix_eta = bool(cfg('fix_eta', 1))
+        self.eta_scale = cfg('eta_scale', 1.0)
+        self.use_snorm = bool(cfg('gate_spectral_norm', 0))
+        self.r_min, self.r_max = cfg('r_min', 0.5), cfg('r_max', 5.0)
+        self.lr_clip = min(math.log(self.r_max), math.log(1.0 / self.r_min))
+
         self._epoch = 0
         self._update_rbar = False
-        self._rbar_pending = None
         self._e0_tilde = None
         self._alpha = None
 
-        x_static, s_v = self._build_structure_features(dataset, config)
+        x_static, s_v, sigma_ell = self._build_structure_features(dataset, config)
         self.register_buffer('x_static', x_static)
         self.register_buffer('s_v', s_v)
         self.feat_dim = x_static.size(1) + self.K
-        sigma_s = float(s_v.std().item()) if s_v.numel() > 1 else 1.0
-        self.eta_max = 0.1
-        self.lr_clip = min(math.log(self.r_max), math.log(1.0 / self.r_min))
-        self.eta_raw = nn.Parameter(torch.zeros(1, dtype=torch.float32))
+
+        # eta0 = (1 - alpha_L) * sigma_ell  (sigma_ell = std of log(1+d), NOT of s_v)
+        alpha_L = float(config.get('alpha', 0.5))
+        eta0 = float(np.clip(self.eta_scale * (1.0 - alpha_L) * sigma_ell,
+                             0.0, 0.9 * self.eta_max))
+        self.eta0 = eta0
+        eta_raw_init = float(np.arctanh(np.clip(eta0 / self.eta_max, -0.9, 0.9)))
+        self.eta_raw = nn.Parameter(torch.tensor([eta_raw_init], dtype=torch.float32),
+                                    requires_grad=not self.fix_eta)
         self.register_buffer('r_bar', torch.ones(1))
+
+        # LightGCN++ pooling as the exact starting point / trust-region centre
+        g = float(config.get('gamma', 0.2))
+        a_base = torch.tensor([g] + [(1.0 - g) / float(self.K)] * self.K,
+                              dtype=torch.float32)
+        a_base = torch.clamp(a_base, min=1e-4)
+        a_base = a_base / a_base.sum()
+        self.register_buffer('a_base', a_base)
+        self.register_buffer('log_a_base', a_base.log())
+
+        hidden = _snorm(nn.Linear(self.feat_dim, self.gate_m)) if self.use_snorm \
+            else nn.Linear(self.feat_dim, self.gate_m)
         self.gate = nn.Sequential(
             nn.Dropout(self.feat_drop),
-            _snorm(nn.Linear(self.feat_dim, self.gate_m)),
+            hidden,
             nn.GELU(),
-            nn.Linear(self.gate_m, self.K )
+            nn.Linear(self.gate_m, self.L),
         )
-        nn.init.zeros_(self.gate[-1].weight)
+        nn.init.normal_(self.gate[-1].weight, std=0.01)
         nn.init.zeros_(self.gate[-1].bias)
 
+        # side masks for degree decorrelation (full-graph estimate)
+        side = torch.zeros(self.n_nodes, dtype=torch.bool)
+        side[self.num_users:] = True
+        self.register_buffer('item_mask', side)
+        self.register_buffer('user_mask', ~side)
+
+        # sampled edge set for optional graph-axis smoothing
+        self._edge_index = None
+        try:
+            gph = self.Graph
+            if not isinstance(gph, list):
+                self._edge_index = gph.indices().detach()
+        except Exception:
+            self._edge_index = None
+
+    # ------------------------------------------------------------------ #
     @staticmethod
     def _twohop_counts(B, block=1024):
         Bt = B.T.tocsr()
@@ -295,6 +358,7 @@ class AdaPoolLightGCN(LightGCN):
         d_i = np.asarray(R_bin.sum(axis=0)).ravel().astype(np.float32)
         d = np.concatenate([d_u, d_i])
         ell = np.log1p(d)
+        sigma_ell = float(ell.std())
         s = (ell - ell.mean()) / (ell.std() + 1e-8)
         side = np.concatenate([np.zeros(n_u, np.float32), np.ones(n_i, np.float32)])
         s_u, s_i = s[:n_u], s[n_u:]
@@ -302,53 +366,75 @@ class AdaPoolLightGCN(LightGCN):
         nb_i = np.asarray(R_bin.T @ s_u).ravel() / np.maximum(d_i, 1.0)
         nb = np.concatenate([nb_u, nb_i]).astype(np.float32)
         delta = (s - nb).astype(np.float32)
-        if config['use_2hop']:
-            c = np.concatenate([self._twohop_counts(R_bin), self._twohop_counts(R_bin.T.tocsr())])
+        if config.get('use_2hop', 1):
+            c = np.concatenate([self._twohop_counts(R_bin),
+                                self._twohop_counts(R_bin.T.tocsr())])
             c = np.log1p(c)
         else:
             c = np.zeros(n_u + n_i, dtype=np.float32)
         c = (c - c.mean()) / (c.std() + 1e-8)
-        x = np.stack([s, side,  delta, c], axis=1).astype(np.float32)
-        return torch.from_numpy(x), torch.from_numpy(s.astype(np.float32))
+        x = np.stack([s, side, delta, c], axis=1).astype(np.float32)
+        return (torch.from_numpy(x),
+                torch.from_numpy(s.astype(np.float32)),
+                sigma_ell)
 
+    # ------------------------------------------------------------------ #
     def _schedules(self):
+        """Return (lambda_DANA, gate_gain). Baseline is exact during warm-up."""
         if self._epoch < self.warmup:
-            lam = min(1.0, self._epoch/ float(max(1, self.warmup)))
-            return lam, 1.0, 1.0
+            return min(1.0, (self._epoch + 1) / float(max(1, self.warmup))), 0.0
         t = min(1.0, (self._epoch - self.warmup + 1) / float(max(1, self.anneal)))
-        return 1.0, 1.0 - (1.0 - self.pi_min) * t, 1.0 - (1.0 - self.tau_min) * t
+        return 1.0, t
 
     def set_epoch(self, epoch):
         self._epoch = int(epoch)
         self._update_rbar = True
+
+    def parameter_groups(self, lr, weight_decay=0.0):
+        """Gate/eta need a larger lr: their gradients are amortized over N nodes."""
+        gate_ids = {id(p) for p in self.gate.parameters()} | {id(self.eta_raw)}
+        base, gate = [], []
+        for p in self.parameters():
+            if not p.requires_grad:
+                continue
+            (gate if id(p) in gate_ids else base).append(p)
+        groups = [{'params': base, 'lr': lr}]
+        if gate:
+            groups.append({'params': gate, 'lr': lr * self.gate_lr_mult,
+                           'weight_decay': weight_decay})
+        return groups
 
     def _graph_for_forward(self):
         if self.config['dropout'] and self.training:
             return self._LightGCN__dropout(self.keep_prob)
         return self.Graph
 
+    # ------------------------------------------------------------------ #
     def _gate_alpha(self, e0_tilde, prop):
         n0 = e0_tilde.norm(dim=1, keepdim=True)
         nk = prop.norm(dim=2)
         rho = torch.log((nk + 1e-6) / (n0 + 1e-6)).detach()
-        x = torch.cat([self.x_static, rho], dim=1)
+        rho = torch.clamp(rho, -5.0, 5.0)
+        x = torch.cat([self.x_static, rho], dim=1)       # (N, 4+K), stop-grad
         z = self.gate(x)
-        _, pi, tau = self._schedules()
-        u = 1.0 / self.K 
-        return (1.0 - pi) * torch.softmax(z / tau, dim=1) + pi * u
+        z = z - z.mean(dim=1, keepdim=True)               # remove logit shift
+        _, gain = self._schedules()
+        return torch.softmax(self.log_a_base + gain * self.z_scale * z, dim=1)
 
     def computer(self):
-        all_emb = torch.cat([self.embedding_user.weight, self.embedding_item.weight])
-        lam, _, _ = self._schedules()
+        E0 = torch.cat([self.embedding_user.weight, self.embedding_item.weight])
+        lam, _ = self._schedules()
+
+        # ---- DANA: degree-aware norm alignment of layer 0 only ----
         eta = self.eta_max * torch.tanh(self.eta_raw)
-        r = torch.exp(torch.clamp(-eta * self.s_v, -self.lr_clip, self.lr_clip))
-        r = r / r.mean()
-        scale = (1.0 - lam) + lam * r
-        e0_tilde = all_emb * scale.unsqueeze(1)
+        r = torch.exp(torch.clamp(eta * self.s_v, -self.lr_clip, self.lr_clip))
+        r = self.r_bar * r / r.mean()
+        e0_hat = E0 / (E0.norm(dim=1, keepdim=True) + 1e-12)
+        e0_tilde = (1.0 - lam) * E0 + lam * (r.unsqueeze(1) * e0_hat)
 
         embs = [e0_tilde]
         g = self._graph_for_forward()
-        for layer in range(self.n_layers):
+        for _ in range(self.n_layers):
             cur = embs[-1]
             if self.norm_each_layer:
                 cur = cur / (cur.norm(dim=1, keepdim=True) + 1e-12)
@@ -358,55 +444,89 @@ class AdaPoolLightGCN(LightGCN):
                 cur = torch.sparse.mm(g, cur)
             embs.append(cur)
 
-        prop = torch.stack(embs[1:], dim=1)
-        prop = prop * scale.view(-1, 1, 1)
+        prop = torch.stack(embs[1:], dim=1)               # (N, K, d), NO extra scale
+        layers = torch.stack(embs, dim=1)                 # (N, K+1, d)
         alpha = self._gate_alpha(e0_tilde, prop)
-        mix = torch.einsum('nk,nkd->nd', alpha, prop)
-        out = self.gamma * e0_tilde + (1.0 - self.gamma) * mix
+        out = torch.einsum('nl,nld->nd', alpha, layers)
+
+        # r_bar anchored by stop-grad EMA of median ||e^(1)||, once per epoch
+        if self.training and self._update_rbar:
+            with torch.no_grad():
+                target = torch.median(prop[:, 0].norm(dim=1)).detach()
+                self.r_bar.mul_(self.rbar_mom).add_((1.0 - self.rbar_mom) * target)
+                self._update_rbar = False
 
         self._e0_tilde = e0_tilde
         self._alpha = alpha
-        _users, _items = torch.split(torch.stack(embs, dim=1), [self.num_users, self.num_items])
+        _users, _items = torch.split(layers, [self.num_users, self.num_items])
         users, items = torch.split(out, [self.num_users, self.num_items])
         return users, items, _users, _items
+
+    # ------------------------------------------------------------------ #
     def bpr_loss(self, users, pos, neg):
         device = self.embedding_item.weight.device
         users = users.long().to(device)
         pos = pos.long().to(device)
         neg = neg.long().to(device)
-        users_emb, pos_emb, neg_emb, u0, p0, n0 = self.getEmbedding(users, pos, neg)
-        reg_loss = (1 / 2) * (u0.norm(2).pow(2) + p0.norm(2).pow(2) + n0.norm(2).pow(2)) / float(len(users))
+        users_emb, pos_emb, neg_emb, _, _, _ = self.getEmbedding(users, pos, neg)
+        # L2 on the aligned embedding (method doc Sec. 2.1): once lam=1,
+        # ||E0|| is no longer identified by BPR and would otherwise collapse.
+        e0 = self._e0_tilde
+        u0 = e0[users]
+        p0 = e0[self.num_users + pos]
+        n0 = e0[self.num_users + neg]
+        reg_loss = (1 / 2) * (u0.norm(2).pow(2) + p0.norm(2).pow(2) +
+                              n0.norm(2).pow(2)) / float(len(users))
         pos_scores = torch.sum(torch.mul(users_emb, pos_emb), dim=1)
         neg_scores = torch.sum(torch.mul(users_emb, neg_emb), dim=1)
         loss = torch.mean(torch.nn.functional.softplus(neg_scores - pos_scores))
-        gate_reg = self._gate_regularizers(users, pos, neg)
-        return loss, reg_loss, gate_reg
-    def _gate_regularizers(self, users, pos, neg):
+        return loss, reg_loss, self._gate_regularizers()
+
+    def _decorr(self, mask):
+        a = self._alpha[mask]
+        s = self.s_v[mask]
+        sm = s - s.mean()
+        am = a - a.mean(dim=0, keepdim=True)
+        rho_k = (am * sm.unsqueeze(1)).sum(dim=0) / \
+                ((am.norm(dim=0) + 1e-8) * (sm.norm() + 1e-8))
+        return torch.clamp(rho_k.abs() - self.rho0, min=0.0).pow(2).mean()
+
+    def _gate_regularizers(self):
         alpha = self._alpha
         zero = torch.zeros((), device=alpha.device)
         if self._epoch < self.warmup:
             return zero
-        idx = torch.unique(torch.cat([users, pos, neg]))
-        a = alpha[idx]
-        s = self.s_v[idx]
         reg = zero
+        # (a) layer-axis 2nd difference
         if self.lam_s > 0:
-            if self.K >= 2:
-                d2 = a[:, 2:] - 2.0 * a[:, 1:-1] + a[:, :-2]
+            if self.L >= 3:
+                d2 = alpha[:, 2:] - 2.0 * alpha[:, 1:-1] + alpha[:, :-2]
                 reg = reg + self.lam_s * d2.pow(2).mean()
-            else:
-                reg = reg + self.lam_s * (a[:, 1:] - a[:, :-1]).pow(2).mean()
-        if self.lam_d > 0 and a.size(0) > 2:
-            sm = s - s.mean()
-            sd = sm.norm() + 1e-8
-            am = a - a.mean(dim=0, keepdim=True)
-            rho_k = (am * sm.unsqueeze(1)).sum(dim=0) / ((am.norm(dim=0) + 1e-8) * sd)
-            reg = reg + self.lam_d * torch.clamp(rho_k.abs() - self.rho0, min=0.0).pow(2).mean()
+            elif self.L == 2:
+                reg = reg + self.lam_s * (alpha[:, 1:] - alpha[:, :-1]).pow(2).mean()
+        # (b) degree decorrelation, full-graph and side-wise (item side weighted)
+        if self.lam_d > 0:
+            reg = reg + self.lam_d * (self._decorr(self.user_mask) +
+                                     self.item_decorr_w * self._decorr(self.item_mask))
+        # (c) entropy floor
         if self.lam_e > 0:
-            ent = -(a * torch.log(a + 1e-12)).sum(dim=1)
-            h_min = self.ent_nu * math.log(self.K + 1)
+            ent = -(alpha * torch.log(alpha + 1e-12)).sum(dim=1)
+            h_min = self.ent_nu * math.log(self.L)
             reg = reg + self.lam_e * torch.clamp(h_min - ent, min=0.0).pow(2).mean()
+        # (d) trust region around the tuned global pooling
+        if self.lam_anchor > 0:
+            reg = reg + self.lam_anchor * (alpha - self.a_base).pow(2).mean()
+        # (e) optional graph-axis smoothing on sampled edges
+        if self.mu_g > 0 and self.lam_s > 0 and self._edge_index is not None:
+            idx = self._edge_index
+            n_edges = idx.size(1)
+            take = min(4096, n_edges)
+            sel = torch.randint(0, n_edges, (take,), device=idx.device)
+            src, dst = idx[0, sel], idx[1, sel]
+            reg = reg + self.lam_s * self.mu_g * \
+                (alpha[src] - alpha[dst]).pow(2).sum(dim=1).mean()
         return reg
+
 
 class LightGCNGaudi(LightGCN):
     def __init__(self, 
