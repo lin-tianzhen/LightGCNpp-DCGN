@@ -77,6 +77,11 @@ config['fix_eta'] = args.fix_eta
 config['eta_scale'] = args.eta_scale
 config['lam_anchor'] = args.lam_anchor
 config['item_decorr_w'] = args.item_decorr_w
+config['dana'] = args.dana
+config['diag'] = args.diag
+config['patience'] = args.patience
+config['eta_max'] = args.eta_max
+config['gate_spectral_norm'] = args.gate_spectral_norm
 
 GPU = torch.cuda.is_available()
 device = torch.device(f'cuda:{args.gpu}' if GPU else "cpu")

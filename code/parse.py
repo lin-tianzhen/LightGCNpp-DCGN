@@ -37,32 +37,40 @@ def parse_args():
     parser.add_argument('--beta', type=float, default=-0.1)
     parser.add_argument('--gamma', type=float, default=0.2)
 
-    # ada-pool parameters
+    parser.add_argument('--patience', type=int, default=60,
+                        help='validation checks without improvement before early stop')
+
+    # ---- AdaPool v3 defaults: strict baseline nesting, weak regularizers ----
     parser.add_argument('--gate_m', type=int, default=16)
-    # v2 defaults: early gate activation, no input dropout, meaningful decorrelation
-    parser.add_argument('--warmup', type=int, default=10)
-    parser.add_argument('--anneal', type=int, default=20)
-    parser.add_argument('--pi_min', type=float, default=0.3)   # unused in v2
-    parser.add_argument('--tau_min', type=float, default=0.8)  # unused in v2
-    parser.add_argument('--lam_smooth', type=float, default=1e-3)
+    parser.add_argument('--warmup', type=int, default=60)
+    parser.add_argument('--anneal', type=int, default=60)
+    parser.add_argument('--pi_min', type=float, default=0.3)   # unused (kept for v1 scripts)
+    parser.add_argument('--tau_min', type=float, default=0.8)   # unused (kept for v1 scripts)
+    parser.add_argument('--lam_smooth', type=float, default=1e-4)
     parser.add_argument('--mu_graph', type=float, default=0.0)
-    parser.add_argument('--lam_decorr', type=float, default=0.05)
-    parser.add_argument('--rho0', type=float, default=0.25)
-    parser.add_argument('--lam_ent', type=float, default=1e-3)
+    parser.add_argument('--lam_decorr', type=float, default=2e-3)
+    parser.add_argument('--rho0', type=float, default=0.5)
+    parser.add_argument('--lam_ent', type=float, default=1e-4)
     parser.add_argument('--ent_nu', type=float, default=0.5)
     parser.add_argument('--feat_drop', type=float, default=0.0)
     parser.add_argument('--r_min', type=float, default=0.5)
     parser.add_argument('--r_max', type=float, default=5.0)
-    parser.add_argument('--rbar_mom', type=float, default=0.9)
+    parser.add_argument('--rbar_mom', type=float, default=0.9)  # unused in v3
     parser.add_argument('--use_2hop', type=int, default=1)
     parser.add_argument('--ada_norm_each_layer', type=int, default=1)
 
-    # AdaPool v2: gating strength, trust region and DANA controls
-    parser.add_argument('--gate_z_scale', type=float, default=1.0)
-    parser.add_argument('--gate_lr_mult', type=float, default=5.0)
-    parser.add_argument('--fix_eta', type=int, default=1)
-    parser.add_argument('--eta_scale', type=float, default=1.0)
-    parser.add_argument('--lam_anchor', type=float, default=1e-2)
-    parser.add_argument('--item_decorr_w', type=float, default=2.0)
+    parser.add_argument('--gate_z_scale', type=float, default=0.3)
+    parser.add_argument('--gate_lr_mult', type=float, default=2.0)
+    parser.add_argument('--fix_eta', type=int, default=0)
+    parser.add_argument('--eta_scale', type=float, default=0.0)
+    parser.add_argument('--lam_anchor', type=float, default=1e-3)
+    parser.add_argument('--item_decorr_w', type=float, default=1.0)
+
+    # DANA is an ablation switch in v3 (OFF by default, eta=0 => identity)
+    parser.add_argument('--dana', type=int, default=0)
+    parser.add_argument('--eta_max', type=float, default=1.0)
+    parser.add_argument('--gate_spectral_norm', type=int, default=0)
+    parser.add_argument('--diag', type=int, default=0,
+                        help='print gate/degree diagnostics every 50 epochs')
 
     return parser.parse_args()

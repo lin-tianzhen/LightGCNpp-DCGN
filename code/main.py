@@ -30,9 +30,12 @@ config = f'{world.args.dataset}_seed{world.args.seed}_{world.args.model}_dim{wor
 if world.args.model == 'lgn':
     config += f'_nl{world.args.layer}'
 if world.args.model == 'adapool':
-    # make gating/DANA sweeps produce distinct log & embedding files
+    # v3: encode every knob that changes the trajectory, so a sweep never
+    # collides with an existing emb_path (which would silently exit(0)).
     config += (f'_z{world.args.gate_z_scale}_glr{world.args.gate_lr_mult}'
                f'_anchor{world.args.lam_anchor}_eta{world.args.eta_scale}'
+               f'_dana{world.args.dana}_w{world.args.warmup}_a{world.args.anneal}'
+               f'_dec{world.args.lam_decorr}_rho{world.args.rho0}'
                f'_nl{world.args.layer}')
 
 log_path = f'logs/{config}.txt'
@@ -100,9 +103,10 @@ try:
                 patience = 0
                 
                 Recmodel.eval()
-                all_users, all_items, _all_users, _all_items = Recmodel.computer()
-                all_users, all_items = all_users.detach().cpu(), all_items.detach().cpu()
-                _all_users, _all_items = _all_users.detach().cpu(), _all_items.detach().cpu()
+                with torch.no_grad():
+                    all_users, all_items, _all_users, _all_items = Recmodel.computer()
+                all_users, all_items = all_users.cpu(), all_items.cpu()
+                _all_users, _all_items = _all_users.cpu(), _all_items.cpu()
 
                 with open(emb_path, 'wb') as f:
                     if world.args.save_layer_emb:
@@ -112,7 +116,7 @@ try:
             else:
                 patience += 1
 
-        if patience == 60:
+        if patience == world.config['patience']:
             print('Early Stopping')
             
             with open(log_path, 'a') as f:
