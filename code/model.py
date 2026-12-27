@@ -237,7 +237,34 @@ def _snorm(layer, n_power_iterations=1):
 
 
 class AdaPoolLightGCN(LightGCN):
-    """Degree-conditional gated node-adaptive layer pooling (v4).
+    """Degree-conditional gated node-adaptive layer pooling (v5).
+
+    =====================  v5 design contract  ===========================
+    v4 evidence (Gowalla, 1200 epochs, warmup=400): epochs 1..400 reproduce
+    the ++ baseline, recall@20 peaks at 0.17594 (ep355), then the gate is
+    unfrozen and the metric *drops* to a 0.171 plateau while the baseline of
+    the SAME configuration keeps climbing to 0.18250 (ep950).  The mean-
+    preserving projection and the trust region did stop the v3.1 collapse
+    (meanA stays [0.2,0.267,...], ||out|| is stable), so the remaining loss
+    is NOT a scale game: it is the optimisation disturbance caused by
+    jointly re-training a converged embedding with a full-strength gate.
+
+    v5 therefore makes the gate a LOW-DISTURBANCE, VERIFIABLY SAFE residual:
+      * gain_max: the gate is annealed to at most gain_max (<1), i.e. a small
+        perturbation on top of the converged baseline operating point.
+      * side_proj: mean-preserving projection is applied per side (users /
+        items), so the degree-distribution gap between the two sides cannot
+        silently re-introduce a global pooling drift.
+      * low-degree focus: delta is multiplied by sigmoid(-focus_k * s_v),
+        concentrating the adaptive freedom on low-degree (cold) nodes and
+        leaving the many-interaction nodes -- which dominate recall@20 --
+        essentially at a_base.  MPP still pins the (side) mean afterwards.
+      * disable_gate(): structurally returns computer() to the LightGCN++
+        code path.  main.py uses it as a validation-driven safety switch that
+        restores a warm-up snapshot whenever the gate hurts the metric.
+      * Everything is still STRICTLY NESTED: at gain=0 and with the gate
+        disabled, forward and bpr_loss are the baseline (bitwise).
+    ======================================================================
 
     Diagnosis of v3.1 (Gowalla, 1200 epochs): the gate drifted the *global*
     pooling ratio from gamma=0.2 to a0~0.865 while ||out|| grew 3.6x, i.e. the
@@ -265,7 +292,7 @@ class AdaPoolLightGCN(LightGCN):
         stays continuous.
     """
 
-    IMPL_VERSION = 'v4'
+    IMPL_VERSION = 'v5'
 
     def __init__(self, config: dict, dataset: BasicDataset):
         super(AdaPoolLightGCN, self).__init__(config, dataset)
@@ -280,7 +307,13 @@ class AdaPoolLightGCN(LightGCN):
         self.z_scale = cfg('gate_z_scale', 0.3)
         self.d_max = float(cfg('d_max', 0.5))
         self.proj_mean = bool(cfg('proj_mean', 1))
+        self.side_proj = bool(cfg('side_proj', 1))
         self.use_rho = bool(cfg('use_rho', 0))
+        # v5: low-disturbance, validation-safe residual gate
+        self.gain_max = float(cfg('gain_max', 0.3))
+        self.focus_k = float(cfg('focus_k', 1.0))
+        self.gate_low_only = bool(cfg('gate_low_only', 1))
+        self.gate_enabled = True
         self.gate_m = cfg('gate_m', 16)
         self.gate_lr_mult = cfg('gate_lr_mult', 1.0)
         self.feat_drop = cfg('feat_drop', 0.0)
@@ -354,6 +387,14 @@ class AdaPoolLightGCN(LightGCN):
         side[self.num_users:] = True
         self.register_buffer('item_mask', side)
         self.register_buffer('user_mask', ~side)
+        # Low-degree focus is shared by the gate residual AND the mean-preserving
+        # projection: the MPP correction is distributed with the same weights,
+        # so high-degree nodes stay near a_base instead of absorbing a uniform
+        # correction that cancels the intended focus.
+        if self.gate_low_only and self.focus_k > 0:
+            self.register_buffer('focus', torch.sigmoid(-self.focus_k * self.s_v))
+        else:
+            self.register_buffer('focus', torch.ones_like(self.s_v))
 
         self._edge_index = None
         try:
@@ -366,7 +407,9 @@ class AdaPoolLightGCN(LightGCN):
         print(f"[AdaPool] impl={self.IMPL_VERSION} warmup={self.warmup} "
               f"anneal={self.anneal} dana={int(self.use_dana)} "
               f"z_scale={self.z_scale} d_max={self.d_max} "
-              f"proj_mean={int(self.proj_mean)} use_rho={int(self.use_rho)} "
+              f"proj_mean={int(self.proj_mean)} side_proj={int(self.side_proj)} "
+              f"use_rho={int(self.use_rho)} gain_max={self.gain_max} "
+              f"focus_k={self.focus_k} low_only={int(self.gate_low_only)} "
               f"gate_lr_mult={self.gate_lr_mult} lam_decorr={self.lam_d} "
               f"rho0={self.rho0} norm_out={int(self.norm_out)}", flush=True)
 
@@ -412,18 +455,42 @@ class AdaPoolLightGCN(LightGCN):
     # ------------------------------------------------------------------ #
     def _schedules(self):
         """Return (lambda_DANA, gate_gain). gain=0 => exact LightGCN++."""
-        if self._epoch < self.warmup:
+        if not self.gate_enabled or self._epoch < self.warmup:
             return 0.0, 0.0
         t = min(1.0, (self._epoch - self.warmup + 1) / float(max(1, self.anneal)))
-        return (t if self.use_dana else 0.0), t
+        return (t if self.use_dana else 0.0), self.gain_max * t
 
     def set_epoch(self, epoch):
         self._epoch = int(epoch)
 
+    def disable_gate(self):
+        """Safety switch: return to the exact LightGCN++ code path."""
+        self.gate_enabled = False
+        self._alpha = None
+
+    def enable_gate(self):
+        self.gate_enabled = True
+
     def _mean_project(self, alpha):
-        """Pin the graph-average pooling vector to a_base (two fixed-point sweeps)."""
-        for _ in range(2):
-            alpha = (alpha - alpha.mean(dim=0, keepdim=True) + self.a_base)
+        """Pin the (side-wise) average pooling vector to a_base.
+
+        side_proj=False keeps the v4 global projection; side_proj=True runs
+        two fixed-point sweeps on users and items separately, which prevents
+        a user/item side drift when their degree distributions differ.
+        """
+        for _ in range(3 if self.side_proj else 2):
+            if self.side_proj:
+                u, i = alpha[:self.num_users], alpha[self.num_users:]
+                wu, wi = self.focus[:self.num_users], self.focus[self.num_users:]
+                wu = wu / (wu.mean() + 1e-8)
+                wi = wi / (wi.mean() + 1e-8)
+                u = u - wu.unsqueeze(1) * (u.mean(dim=0, keepdim=True) - self.a_base)
+                i = i - wi.unsqueeze(1) * (i.mean(dim=0, keepdim=True) - self.a_base)
+                alpha = torch.cat([u, i], dim=0)
+            else:
+                wg = self.focus / (self.focus.mean() + 1e-8)
+                alpha = alpha - wg.unsqueeze(1) * \
+                    (alpha.mean(dim=0, keepdim=True) - self.a_base)
             alpha = alpha.clamp(min=1e-4)
             alpha = alpha / alpha.sum(dim=1, keepdim=True)
         return alpha
@@ -452,38 +519,60 @@ class AdaPoolLightGCN(LightGCN):
             err = float((v - base).abs().max())
             self.out_anchor.fill_(torch.median(base.norm(dim=1)))
 
-            # MPP must hold even for a large, saturating gate perturbation
-            a = torch.softmax(self.log_a_base + (self.d_max if self.d_max > 0 else 1.0)
-                              * torch.randn(self.n_nodes, self.L,
-                                            device=self.a_base.device), dim=1)
+            # MPP must hold even for a large, saturating gate perturbation.
+            # Deterministic (no RNG consumption -> training trajectory stable).
+            t = torch.linspace(-1.0, 1.0, self.n_nodes * self.L,
+                               device=self.a_base.device).reshape(self.n_nodes, self.L)
+            a = torch.softmax(self.log_a_base + (self.d_max if self.d_max > 0 else 1.0) * t,
+                              dim=1)
             a = self._mean_project(a) if self.proj_mean else a
-            proj_err = float((a.mean(dim=0) - self.a_base).abs().max())
+            if self.proj_mean and self.side_proj:
+                proj_err = max(float((a[:self.num_users].mean(0) - self.a_base).abs().max()),
+                               float((a[self.num_users:].mean(0) - self.a_base).abs().max()))
+            else:
+                proj_err = float((a.mean(0) - self.a_base).abs().max())
 
             # epoch == warmup must not produce a forward jump
             self._epoch = self.warmup
             u, i, _, _ = self.computer()
             boundary_err = float((torch.cat([u, i], dim=0) - base).abs().max())
+
+            # safety switch must return to the exact baseline code path even
+            # at an epoch where the gate would be fully annealed
+            self._epoch = self.warmup + self.anneal + 10
+            lam_off, gain_off = self._schedules()
+            self.disable_gate()
+            u, i, _, _ = self.computer()
+            off_err = float((torch.cat([u, i], dim=0) - base).abs().max())
+            self.enable_gate()
             self._epoch = saved_epoch
         if was_training:
             self.train()
         self._alpha = None
-        oks = (err < 1e-5, proj_err < (1e-4 if self.proj_mean else 1.0),
-               boundary_err < 1e-3)
+        oks = (err < 1e-5,
+               proj_err < (1e-4 if self.proj_mean else 1.0),
+               boundary_err < 1e-3,
+               off_err < 1e-5 and lam_off == 0.0,
+               abs(gain_off - self.gain_max) < 1e-6)
         print(f"[AdaPool] self-test gain=0 vs ++ : max|diff|={err:.3e} "
               f"-> {'PASS' if oks[0] else 'FAIL'}", flush=True)
         print(f"[AdaPool] self-test mean-projection: max|mean(a)-a_base|={proj_err:.3e} "
               f"-> {'PASS' if oks[1] else 'FAIL'}", flush=True)
         print(f"[AdaPool] self-test warmup-boundary: max|diff|={boundary_err:.3e} "
               f"-> {'PASS' if oks[2] else 'FAIL'}", flush=True)
+        print(f"[AdaPool] self-test safety-switch: max|diff|={off_err:.3e} "
+              f"-> {'PASS' if oks[3] else 'FAIL'}", flush=True)
+        print(f"[AdaPool] self-test gain-cap: {gain_off:.3f} (cap={self.gain_max:.3f}) "
+              f"-> {'PASS' if oks[4] else 'FAIL'}", flush=True)
         return all(oks)
 
-    def _diag_once(self, out=None):
+    def _diag_once(self, out=None, layers=None):
         if not (self.diag and self.training):
             return
         if self._epoch % 50 != 0 or self._diag_epoch == self._epoch:
             return
         self._diag_epoch = self._epoch
-        self._print_diag(out)
+        self._print_diag(out, layers)
 
     def parameter_groups(self, lr, weight_decay=0.0):
         gate_ids = {id(p) for p in self.gate.parameters()} \
@@ -522,14 +611,18 @@ class AdaPoolLightGCN(LightGCN):
         delta = gain * self.z_scale * z
         if self.d_max > 0:
             delta = self.d_max * torch.tanh(delta / self.d_max)  # smooth trust region
+        if self.gate_low_only and self.focus_k > 0:
+            # concentrate the (small) residual freedom on low-degree nodes;
+            # high-degree nodes dominate recall@20 and should stay near a_base
+            delta = delta * self.focus.unsqueeze(1)
         alpha = torch.softmax(self.log_a_base + delta, dim=1)
         if self.proj_mean:
             alpha = self._mean_project(alpha)
         return alpha
 
     def computer(self):
-        # ---- structural baseline equivalence during warm-up ----
-        if self._epoch < self.warmup:
+        # ---- structural baseline equivalence during warm-up / after rollback ----
+        if not self.gate_enabled or self._epoch < self.warmup:
             self._alpha = None
             self._diag_once()
             return super(AdaPoolLightGCN, self).computer()
@@ -576,10 +669,10 @@ class AdaPoolLightGCN(LightGCN):
         self._alpha = alpha
         _users, _items = torch.split(layers, [self.num_users, self.num_items])
         users, items = torch.split(out, [self.num_users, self.num_items])
-        self._diag_once(out)
+        self._diag_once(out, layers)
         return users, items, _users, _items
 
-    def _print_diag(self, out=None):
+    def _print_diag(self, out=None, layers=None):
         with torch.no_grad():
             a = self._alpha.detach() if self._alpha is not None \
                 else self.a_base.expand(self.n_nodes, -1)
@@ -595,12 +688,21 @@ class AdaPoolLightGCN(LightGCN):
             am = a - a.mean(dim=0, keepdim=True)
             rho = (am * sm.unsqueeze(1)).sum(0) / ((am.norm(dim=0) + 1e-8) * (sm.norm() + 1e-8))
             e0 = torch.cat([self.embedding_user.weight, self.embedding_item.weight])
-            scale = f"||out||={torch.median(out.norm(dim=1)):.3f}" if out is not None else ""
+            scale = ''
+            if out is not None:
+                scale = f"||out||={torch.median(out.norm(dim=1)):.3f} "
+                if layers is not None:
+                    ref = torch.einsum('l,nld->nd', self.a_base, layers)
+                    rn = torch.median(ref.norm(dim=1))
+                    scale += f"||ref||={rn:.3f} ratio={torch.median(out.norm(dim=1))/rn:.3f} "
+            mu = a[:self.num_users].mean(0).cpu().numpy().round(3)
+            mi = a[self.num_users:].mean(0).cpu().numpy().round(3)
             print(f"[AdaPoolDiag ep{self._epoch + 1}] gain={self._schedules()[1]:.2f} "
                   f"meanA={a.mean(0).cpu().numpy().round(3)} "
+                  f"meanU={mu} meanI={mi} "
                   f"slope={self.degree_slope.detach().cpu().numpy().round(3)} "
                   f"rho={rho.cpu().numpy().round(2)} "
-                  f"||E0||={torch.median(e0.norm(dim=1)):.3f} {scale} "
+                  f"||E0||={torch.median(e0.norm(dim=1)):.3f} {scale}"
                   f"a0range=[{a[:,0].min():.3f},{a[:,0].max():.3f}] " + ' '.join(parts),
                   flush=True)
 
@@ -633,7 +735,7 @@ class AdaPoolLightGCN(LightGCN):
         return torch.clamp(rho_k.abs() - self.rho0, min=0.0).pow(2).mean()
 
     def _gate_regularizers(self):
-        if self._epoch < self.warmup or self._alpha is None:
+        if not self.gate_enabled or self._epoch < self.warmup or self._alpha is None:
             return torch.zeros((), device=self.embedding_user.weight.device)
         alpha = self._alpha
         zero = torch.zeros((), device=alpha.device)

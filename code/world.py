@@ -87,6 +87,13 @@ config['norm_out'] = args.norm_out
 config['d_max'] = args.d_max
 config['proj_mean'] = args.proj_mean
 config['use_rho'] = args.use_rho
+config['gain_max'] = args.gain_max
+config['side_proj'] = args.side_proj
+config['focus_k'] = args.focus_k
+config['gate_low_only'] = args.gate_low_only
+config['gate_safe'] = args.gate_safe
+config['gate_patience'] = args.gate_patience
+config['gate_tol'] = args.gate_tol
 
 GPU = torch.cuda.is_available()
 device = torch.device(f'cuda:{args.gpu}' if GPU else "cpu")

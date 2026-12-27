@@ -40,15 +40,15 @@ def parse_args():
     parser.add_argument('--patience', type=int, default=200,
                         help='validation checks without improvement before early stop')
 
-    # ---- AdaPool v4 defaults ----
-    # v3.1 failure: an unbounded gate logit moved the GLOBAL pooling ratio from
-    # gamma=0.2 to a0~0.865 and inflated ||out|| 3.6x -> MF-like collapse.
-    # v4 pins the graph-average alpha to a_base (MPP) and bounds the logit
-    # perturbation by d_max, so the gate only redistributes across nodes.
+    # ---- AdaPool v5 defaults ----
+    # v4: MPP + trust region stopped the v3.1 collapse, but unfreezing a
+    # full-strength gate at ep400 still cost ~0.011 recall vs the converged
+    # ++ baseline (0.171 vs 0.18250 at ep950). v5 makes the gate a small,
+    # validation-safe residual on top of a *converged* baseline.
     parser.add_argument('--gate_m', type=int, default=16)
-    # The ++ baseline needs ~950 epochs to converge on Gowalla; unfreeze the
-    # gate only after the embedding has reached a near-baseline solution.
-    parser.add_argument('--warmup', type=int, default=400)
+    # The ++ baseline reaches its Gowalla peak around ep950; keep the exact
+    # baseline path until then, then refine with the gate.
+    parser.add_argument('--warmup', type=int, default=900)
     parser.add_argument('--anneal', type=int, default=100)
     parser.add_argument('--pi_min', type=float, default=0.3)   # unused (kept for v1 scripts)
     parser.add_argument('--tau_min', type=float, default=0.8)   # unused (kept for v1 scripts)
@@ -88,5 +88,21 @@ def parse_args():
                         help='verify baseline nesting / projection / boundary at startup')
     parser.add_argument('--norm_out', type=int, default=0,
                         help='anneal in an output-norm guard (anti scale-game)')
+
+    # ---- v5: low-disturbance residual gate + validation-driven safety switch ----
+    parser.add_argument('--gain_max', type=float, default=0.3,
+                        help='upper bound of the gate gain (1.0 = full v4 strength)')
+    parser.add_argument('--side_proj', type=int, default=1,
+                        help='mean-preserving projection per side (users/items)')
+    parser.add_argument('--focus_k', type=float, default=1.0,
+                        help='sharpness of the low-degree focus sigmoid(-k*s)')
+    parser.add_argument('--gate_low_only', type=int, default=1,
+                        help='concentrate adaptive freedom on low-degree nodes')
+    parser.add_argument('--gate_safe', type=int, default=1,
+                        help='restore a warm-up snapshot if the gate hurts validation')
+    parser.add_argument('--gate_patience', type=int, default=10,
+                        help='validation checks below the reference before rollback')
+    parser.add_argument('--gate_tol', type=float, default=0.0,
+                        help='allowed validation ndcg@20 deterioration before counting')
 
     return parser.parse_args()
