@@ -1077,4 +1077,3 @@ EPOCH[125/2000] loss0.101-|Sample:3.83|
 [TEST]
 {'precision': array([0.23458927, 0.18752898]), 'recall': array([0.26012174, 0.38406105]), 'ndcg': array([0.32501126, 0.35133981])}
 Early Stopping
-(lightgcn) lintianzhen@MacBookPro code % 

@@ -84,6 +84,9 @@ config['eta_max'] = args.eta_max
 config['gate_spectral_norm'] = args.gate_spectral_norm
 config['selftest'] = args.selftest
 config['norm_out'] = args.norm_out
+config['d_max'] = args.d_max
+config['proj_mean'] = args.proj_mean
+config['use_rho'] = args.use_rho
 
 GPU = torch.cuda.is_available()
 device = torch.device(f'cuda:{args.gpu}' if GPU else "cpu")

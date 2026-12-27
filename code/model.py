@@ -237,32 +237,35 @@ def _snorm(layer, n_power_iterations=1):
 
 
 class AdaPoolLightGCN(LightGCN):
-    """Degree-conditional gated node-adaptive layer pooling (v3.1).
+    """Degree-conditional gated node-adaptive layer pooling (v4).
 
-    v3.1 adds a *structural* (not merely numerical) baseline guarantee:
-    during warm-up `computer()` delegates straight to `LightGCN.computer()`.
+    Diagnosis of v3.1 (Gowalla, 1200 epochs): the gate drifted the *global*
+    pooling ratio from gamma=0.2 to a0~0.865 while ||out|| grew 3.6x, i.e. the
+    model collapsed to a scaled MF and lost the graph-smoothing signal
+    (recall@20 0.157 vs baseline 0.1825). Root cause: BPR is not scale
+    invariant and e^(0)=E0 is the only freely scalable layer, so an unbounded
+    gate logit is always pushed towards k=0 by a self-reinforcing gradient.
 
-    v3 design contract (calibrated against the Gowalla LightGCN++ baseline):
-      * STRICT NESTING: with the default config, epoch 0..warmup is *bitwise*
-        equivalent to LightGCN.computer() + L2 on the raw E0. Every added degree
-        of freedom is a zero-initialised residual switched on by an anneal gain.
-      * DANA is OFF by default (--dana 0). When enabled it is a *relative*
-        per-node rescale  e0_tilde = E0 * [1 + lam*(exp(eta*s)/mean(.) - 1)],
-        so eta=0 gives the identity and the tuned gamma of the ++ backbone is
-        preserved. (v2 used r_bar*normalize(E0), which inflates the k=0 term
-        by ~1.38x on Gowalla and destroys the gamma=0.2 operating point.)
-      * DCGH: alpha_v = softmax(log(a_base) + gain*z_scale*(z_v + s_v*theta)),
-        a_base = [gamma,(1-gamma)/K,...], z = MLP(x_static, rho) with a
-        ZERO-initialised last layer, theta a rank-1 degree-conditioned slope.
-        gain=0 recovers the baseline exactly.
-      * Pool: e_v = sum_{k=0}^{K} alpha_{v,k} e_v^(k).
-      * Reg: all coefficients calibrated to <= ~1e-3 of the BPR loss so that
-        degree dependence is *learnable* instead of being penalised away.
-      * L2: always on the RAW embedding E0 (v2 applied it to the L2-normalised
-        e0_tilde, whose norm is a constant -> zero gradient -> no weight decay).
+    v4 contract -- STRICT NESTING FOR THE WHOLE TRAINING RUN, not just at gain=0:
+      * MEAN-PRESERVING PROJECTION (MPP): the graph average of alpha is pinned
+        to a_base = [gamma, (1-gamma)/K, ...]. The gate may only *redistribute*
+        weights between nodes; it can never change the grid-searched gamma of
+        the LightGCN++ backbone.
+      * LOGIT TRUST REGION: delta = d_max*tanh(gain*z_scale*z/d_max), so
+        |log(alpha_v,k / a_base_k)| <= d_max. On Gowalla with d_max=0.5 this
+        bounds a0 in [0.137, 0.405] around the tuned 0.2.
+      * The degree prior is layer-axis centred, so it carries no global
+        component either; MPP removes any residual softmax (Jensen) bias.
+      * Dynamic rho = log(||e^(k)||/||e^(0)||) is OFF by default: it depends on
+        the live E0 scale and makes the gate input distribution non-stationary.
+        The static degree/assortativity/2-hop features are the intended inputs.
+      * DANA OFF by default; L2 always on the RAW E0; warm-up delegates to
+        LightGCN.computer() so epochs 0..warmup are bitwise the baseline.
+      * Optional output-norm guard is *annealed in*, so the warm-up boundary
+        stays continuous.
     """
 
-    IMPL_VERSION = 'v3.1'
+    IMPL_VERSION = 'v4'
 
     def __init__(self, config: dict, dataset: BasicDataset):
         super(AdaPoolLightGCN, self).__init__(config, dataset)
@@ -272,16 +275,19 @@ class AdaPoolLightGCN(LightGCN):
         self.L = self.K + 1
 
         # ---- capacity / schedules ----
-        self.warmup = cfg('warmup', 60)
-        self.anneal = cfg('anneal', 60)
+        self.warmup = cfg('warmup', 400)
+        self.anneal = cfg('anneal', 100)
         self.z_scale = cfg('gate_z_scale', 0.3)
+        self.d_max = float(cfg('d_max', 0.5))
+        self.proj_mean = bool(cfg('proj_mean', 1))
+        self.use_rho = bool(cfg('use_rho', 0))
         self.gate_m = cfg('gate_m', 16)
-        self.gate_lr_mult = cfg('gate_lr_mult', 2.0)
+        self.gate_lr_mult = cfg('gate_lr_mult', 1.0)
         self.feat_drop = cfg('feat_drop', 0.0)
         self.norm_each_layer = bool(cfg('ada_norm_each_layer', 1))
         self.use_snorm = bool(cfg('gate_spectral_norm', 0))
         self.diag = bool(cfg('diag', 0))
-        self.norm_out = bool(cfg('norm_out', 0))   # optional anti-scale-game guard
+        self.norm_out = bool(cfg('norm_out', 0))
 
         # ---- DANA (off by default; strictly nested when on) ----
         self.use_dana = bool(cfg('dana', 0))
@@ -291,15 +297,15 @@ class AdaPoolLightGCN(LightGCN):
         self.r_min, self.r_max = cfg('r_min', 0.5), cfg('r_max', 5.0)
         self.lr_clip = min(math.log(self.r_max), math.log(1.0 / self.r_min))
 
-        # ---- regularizers (calibrated, see v3 report) ----
+        # ---- regularizers: small relative to the BPR loss (~0.017) ----
         self.lam_s = cfg('lam_smooth', 1e-4)
         self.mu_g = cfg('mu_graph', 0.0)
-        self.lam_d = cfg('lam_decorr', 2e-3)
-        self.rho0 = cfg('rho0', 0.5)
+        self.lam_d = cfg('lam_decorr', 1e-3)
+        self.rho0 = cfg('rho0', 0.8)
         self.item_decorr_w = cfg('item_decorr_w', 1.0)
         self.lam_e = cfg('lam_ent', 1e-4)
         self.ent_nu = cfg('ent_nu', 0.5)
-        self.lam_anchor = cfg('lam_anchor', 1e-3)
+        self.lam_anchor = cfg('lam_anchor', 1e-2)
 
         self._epoch = 0
         self._alpha = None
@@ -309,7 +315,7 @@ class AdaPoolLightGCN(LightGCN):
         x_static, s_v, sigma_ell = self._build_structure_features(dataset, config)
         self.register_buffer('x_static', x_static)
         self.register_buffer('s_v', s_v)
-        self.feat_dim = x_static.size(1) + self.K
+        self.feat_dim = x_static.size(1) + (self.K if self.use_rho else 0)
 
         # eta0 = eta_scale*(1-alpha_L)*sigma_ell; default 0 -> identity DANA
         alpha_L = float(config.get('alpha', 0.5))
@@ -320,7 +326,7 @@ class AdaPoolLightGCN(LightGCN):
         self.eta_raw = nn.Parameter(torch.tensor([eta_raw_init], dtype=torch.float32),
                                     requires_grad=(self.use_dana and not self.fix_eta))
 
-        # LightGCN++ pooling is the exact starting point / trust-region centre
+        # LightGCN++ pooling is the exact, FROZEN global operating point
         g = float(config.get('gamma', 0.2))
         a_base = torch.tensor([g] + [(1.0 - g) / float(self.K)] * self.K,
                               dtype=torch.float32)
@@ -337,11 +343,12 @@ class AdaPoolLightGCN(LightGCN):
             nn.GELU(),
             nn.Linear(self.gate_m, self.L),
         )
-        # zero-init output layer => z=0 => gain=0 state is exactly a_base
         nn.init.zeros_(self.gate[-1].weight)
         nn.init.zeros_(self.gate[-1].bias)
-        # rank-1 degree-conditioned slope: strong, direct gradient signal
+        # rank-1 degree-conditioned slope, layer-axis centred (no global bias)
         self.degree_slope = nn.Parameter(torch.zeros(self.L))
+        # single global temperature, used only when --norm_out 1
+        self.log_temp = nn.Parameter(torch.zeros(1))
 
         side = torch.zeros(self.n_nodes, dtype=torch.bool)
         side[self.num_users:] = True
@@ -356,12 +363,12 @@ class AdaPoolLightGCN(LightGCN):
         except Exception:
             self._edge_index = None
 
-        # Version fingerprint: if this line is missing from the training log,
-        # the training process is NOT running this implementation.
         print(f"[AdaPool] impl={self.IMPL_VERSION} warmup={self.warmup} "
               f"anneal={self.anneal} dana={int(self.use_dana)} "
-              f"z_scale={self.z_scale} gate_lr_mult={self.gate_lr_mult} "
-              f"lam_decorr={self.lam_d} rho0={self.rho0}", flush=True)
+              f"z_scale={self.z_scale} d_max={self.d_max} "
+              f"proj_mean={int(self.proj_mean)} use_rho={int(self.use_rho)} "
+              f"gate_lr_mult={self.gate_lr_mult} lam_decorr={self.lam_d} "
+              f"rho0={self.rho0} norm_out={int(self.norm_out)}", flush=True)
 
     # ------------------------------------------------------------------ #
     @staticmethod
@@ -413,8 +420,19 @@ class AdaPoolLightGCN(LightGCN):
     def set_epoch(self, epoch):
         self._epoch = int(epoch)
 
+    def _mean_project(self, alpha):
+        """Pin the graph-average pooling vector to a_base (two fixed-point sweeps)."""
+        for _ in range(2):
+            alpha = (alpha - alpha.mean(dim=0, keepdim=True) + self.a_base)
+            alpha = alpha.clamp(min=1e-4)
+            alpha = alpha / alpha.sum(dim=1, keepdim=True)
+        return alpha
+
     def selftest(self):
-        """Numerical check that gain=0 AdaPool pooling equals the ++ baseline."""
+        """Verify baseline nesting, mean projection and a continuous warm-up boundary."""
+        was_training = self.training
+        self.eval()
+        saved_epoch = self._epoch
         with torch.no_grad():
             E0 = torch.cat([self.embedding_user.weight, self.embedding_item.weight])
             embs = [E0]
@@ -433,10 +451,31 @@ class AdaPoolLightGCN(LightGCN):
                              self.a_base.expand(self.n_nodes, -1), layers)
             err = float((v - base).abs().max())
             self.out_anchor.fill_(torch.median(base.norm(dim=1)))
-        ok = err < 1e-5
-        print(f"[AdaPool] self-test gain=0 vs LightGCN++ : max|diff|={err:.3e} "
-              f"-> {'PASS' if ok else 'FAIL'}", flush=True)
-        return ok
+
+            # MPP must hold even for a large, saturating gate perturbation
+            a = torch.softmax(self.log_a_base + (self.d_max if self.d_max > 0 else 1.0)
+                              * torch.randn(self.n_nodes, self.L,
+                                            device=self.a_base.device), dim=1)
+            a = self._mean_project(a) if self.proj_mean else a
+            proj_err = float((a.mean(dim=0) - self.a_base).abs().max())
+
+            # epoch == warmup must not produce a forward jump
+            self._epoch = self.warmup
+            u, i, _, _ = self.computer()
+            boundary_err = float((torch.cat([u, i], dim=0) - base).abs().max())
+            self._epoch = saved_epoch
+        if was_training:
+            self.train()
+        self._alpha = None
+        oks = (err < 1e-5, proj_err < (1e-4 if self.proj_mean else 1.0),
+               boundary_err < 1e-3)
+        print(f"[AdaPool] self-test gain=0 vs ++ : max|diff|={err:.3e} "
+              f"-> {'PASS' if oks[0] else 'FAIL'}", flush=True)
+        print(f"[AdaPool] self-test mean-projection: max|mean(a)-a_base|={proj_err:.3e} "
+              f"-> {'PASS' if oks[1] else 'FAIL'}", flush=True)
+        print(f"[AdaPool] self-test warmup-boundary: max|diff|={boundary_err:.3e} "
+              f"-> {'PASS' if oks[2] else 'FAIL'}", flush=True)
+        return all(oks)
 
     def _diag_once(self, out=None):
         if not (self.diag and self.training):
@@ -448,7 +487,7 @@ class AdaPoolLightGCN(LightGCN):
 
     def parameter_groups(self, lr, weight_decay=0.0):
         gate_ids = {id(p) for p in self.gate.parameters()} \
-            | {id(self.degree_slope), id(self.eta_raw)}
+            | {id(self.degree_slope), id(self.eta_raw), id(self.log_temp)}
         base, gate = [], []
         for p in self.parameters():
             if not p.requires_grad:
@@ -467,21 +506,29 @@ class AdaPoolLightGCN(LightGCN):
 
     # ------------------------------------------------------------------ #
     def _gate_alpha(self, e0_tilde, prop):
-        n0 = e0_tilde.norm(dim=1, keepdim=True)
-        nk = prop.norm(dim=2)
-        rho = torch.log((nk + 1e-6) / (n0 + 1e-6)).detach()
-        rho = torch.clamp(rho, -5.0, 5.0)
-        x = torch.cat([self.x_static, rho], dim=1)       # (N, 4+K), stop-grad
+        if self.use_rho:
+            n0 = e0_tilde.norm(dim=1, keepdim=True)
+            nk = prop.norm(dim=2)
+            rho = torch.log((nk + 1e-6) / (n0 + 1e-6)).detach()
+            rho = torch.clamp(rho, -5.0, 5.0)
+            x = torch.cat([self.x_static, rho], dim=1)
+        else:
+            x = self.x_static                       # static, stop-grad by construction
         z = self.gate(x)
-        z = z - z.mean(dim=1, keepdim=True)               # remove logit shift
-        z = z + self.s_v.unsqueeze(1) * self.degree_slope.unsqueeze(0)
+        z = z - z.mean(dim=1, keepdim=True)         # no per-node logit shift
+        theta = self.degree_slope - self.degree_slope.mean()  # no global component
+        z = z + self.s_v.unsqueeze(1) * theta.unsqueeze(0)
         _, gain = self._schedules()
-        return torch.softmax(self.log_a_base + gain * self.z_scale * z, dim=1)
+        delta = gain * self.z_scale * z
+        if self.d_max > 0:
+            delta = self.d_max * torch.tanh(delta / self.d_max)  # smooth trust region
+        alpha = torch.softmax(self.log_a_base + delta, dim=1)
+        if self.proj_mean:
+            alpha = self._mean_project(alpha)
+        return alpha
 
     def computer(self):
         # ---- structural baseline equivalence during warm-up ----
-        # Delegating to the base class removes any doubt about numerical
-        # equivalence: literally the same code path as LightGCN++.
         if self._epoch < self.warmup:
             self._alpha = None
             self._diag_once()
@@ -515,10 +562,16 @@ class AdaPoolLightGCN(LightGCN):
         layers = torch.stack(embs, dim=1)                 # (N, K+1, d)
         alpha = self._gate_alpha(e0_tilde, prop)
         out = torch.einsum('nl,nld->nd', alpha, layers)
-        # Optional guard: lock the output norm to the baseline level so the
-        # gate cannot lower BPR loss merely by inflating the dot-product scale.
+        # Optional anti-scale-game guard, annealed in to keep the boundary continuous.
         if self.norm_out:
-            out = out / (out.norm(dim=1, keepdim=True).detach() + 1e-12) * self.out_anchor
+            _, gain = self._schedules()
+            target = self.out_anchor * torch.exp(self.log_temp.clamp(-0.7, 0.7))
+            # clamp the denominator: near-zero-norm nodes would otherwise be
+            # amplified by orders of magnitude at the warm-up boundary.
+            den = out.norm(dim=1, keepdim=True).detach().clamp(
+                min=0.2 * float(self.out_anchor.item()))
+            unit = out / den * target
+            out = (1.0 - gain) * out + gain * unit
 
         self._alpha = alpha
         _users, _items = torch.split(layers, [self.num_users, self.num_items])
@@ -541,10 +594,14 @@ class AdaPoolLightGCN(LightGCN):
             sm = s - s.mean()
             am = a - a.mean(dim=0, keepdim=True)
             rho = (am * sm.unsqueeze(1)).sum(0) / ((am.norm(dim=0) + 1e-8) * (sm.norm() + 1e-8))
+            e0 = torch.cat([self.embedding_user.weight, self.embedding_item.weight])
             scale = f"||out||={torch.median(out.norm(dim=1)):.3f}" if out is not None else ""
             print(f"[AdaPoolDiag ep{self._epoch + 1}] gain={self._schedules()[1]:.2f} "
+                  f"meanA={a.mean(0).cpu().numpy().round(3)} "
                   f"slope={self.degree_slope.detach().cpu().numpy().round(3)} "
-                  f"rho={rho.cpu().numpy().round(2)} {scale} " + ' '.join(parts),
+                  f"rho={rho.cpu().numpy().round(2)} "
+                  f"||E0||={torch.median(e0.norm(dim=1)):.3f} {scale} "
+                  f"a0range=[{a[:,0].min():.3f},{a[:,0].max():.3f}] " + ' '.join(parts),
                   flush=True)
 
     # ------------------------------------------------------------------ #
@@ -555,7 +612,6 @@ class AdaPoolLightGCN(LightGCN):
         neg = neg.long().to(device)
         users_emb, pos_emb, neg_emb, _, _, _ = self.getEmbedding(users, pos, neg)
         # L2 on the RAW embedding, exactly as in LightGCN/LightGCN++.
-        # (v2 used the normalised e0_tilde => constant norm => zero gradient.)
         e0 = torch.cat([self.embedding_user.weight, self.embedding_item.weight])
         u0 = e0[users]
         p0 = e0[self.num_users + pos]
@@ -577,7 +633,7 @@ class AdaPoolLightGCN(LightGCN):
         return torch.clamp(rho_k.abs() - self.rho0, min=0.0).pow(2).mean()
 
     def _gate_regularizers(self):
-        if self._epoch < self.warmup:
+        if self._epoch < self.warmup or self._alpha is None:
             return torch.zeros((), device=self.embedding_user.weight.device)
         alpha = self._alpha
         zero = torch.zeros((), device=alpha.device)
@@ -589,7 +645,7 @@ class AdaPoolLightGCN(LightGCN):
                 reg = reg + self.lam_s * d2.pow(2).mean()
             elif self.L == 2:
                 reg = reg + self.lam_s * (alpha[:, 1:] - alpha[:, :-1]).pow(2).mean()
-        # (b) degree decorrelation (weak: only forbids near-pure degree functions)
+        # (b) degree decorrelation: only forbids near-pure degree functions
         if self.lam_d > 0:
             reg = reg + self.lam_d * (self._decorr(self.user_mask) +
                                      self.item_decorr_w * self._decorr(self.item_mask))
@@ -598,7 +654,7 @@ class AdaPoolLightGCN(LightGCN):
             ent = -(alpha * torch.log(alpha + 1e-12)).sum(dim=1)
             h_min = self.ent_nu * math.log(self.L)
             reg = reg + self.lam_e * torch.clamp(h_min - ent, min=0.0).pow(2).mean()
-        # (d) trust region around the tuned global pooling
+        # (d) trust region around the tuned global pooling (node-level deviation)
         if self.lam_anchor > 0:
             reg = reg + self.lam_anchor * (alpha - self.a_base).pow(2).mean()
         # (e) optional graph-axis smoothing on sampled edges

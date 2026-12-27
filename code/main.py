@@ -38,7 +38,9 @@ if world.args.model == 'adapool':
                f'_anchor{world.args.lam_anchor}_eta{world.args.eta_scale}'
                f'_dana{world.args.dana}_w{world.args.warmup}_a{world.args.anneal}'
                f'_dec{world.args.lam_decorr}_rho{world.args.rho0}'
-               f'_no{world.args.norm_out}_nl{world.args.layer}')
+               f'_no{world.args.norm_out}_nl{world.args.layer}'
+               f'_v4_d{world.args.d_max}_pm{world.args.proj_mean}'
+               f'_rho{int(world.args.use_rho)}')
 
 log_path = f'logs/{config}.txt'
 emb_path = f'embs/{config}.pkl'

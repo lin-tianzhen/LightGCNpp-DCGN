@@ -37,46 +37,56 @@ def parse_args():
     parser.add_argument('--beta', type=float, default=-0.1)
     parser.add_argument('--gamma', type=float, default=0.2)
 
-    parser.add_argument('--patience', type=int, default=60,
+    parser.add_argument('--patience', type=int, default=200,
                         help='validation checks without improvement before early stop')
 
-    # ---- AdaPool v3 defaults: strict baseline nesting, weak regularizers ----
+    # ---- AdaPool v4 defaults ----
+    # v3.1 failure: an unbounded gate logit moved the GLOBAL pooling ratio from
+    # gamma=0.2 to a0~0.865 and inflated ||out|| 3.6x -> MF-like collapse.
+    # v4 pins the graph-average alpha to a_base (MPP) and bounds the logit
+    # perturbation by d_max, so the gate only redistributes across nodes.
     parser.add_argument('--gate_m', type=int, default=16)
-    # v3.1: the ++ baseline needs ~950 epochs to converge on Gowalla; unfreeze
-    # the gate only after the embedding has reached a near-baseline solution.
-    parser.add_argument('--warmup', type=int, default=300)
+    # The ++ baseline needs ~950 epochs to converge on Gowalla; unfreeze the
+    # gate only after the embedding has reached a near-baseline solution.
+    parser.add_argument('--warmup', type=int, default=400)
     parser.add_argument('--anneal', type=int, default=100)
     parser.add_argument('--pi_min', type=float, default=0.3)   # unused (kept for v1 scripts)
     parser.add_argument('--tau_min', type=float, default=0.8)   # unused (kept for v1 scripts)
     parser.add_argument('--lam_smooth', type=float, default=1e-4)
     parser.add_argument('--mu_graph', type=float, default=0.0)
-    parser.add_argument('--lam_decorr', type=float, default=2e-3)
-    parser.add_argument('--rho0', type=float, default=0.5)
+    parser.add_argument('--lam_decorr', type=float, default=1e-3)
+    parser.add_argument('--rho0', type=float, default=0.8)
     parser.add_argument('--lam_ent', type=float, default=1e-4)
     parser.add_argument('--ent_nu', type=float, default=0.5)
     parser.add_argument('--feat_drop', type=float, default=0.0)
     parser.add_argument('--r_min', type=float, default=0.5)
     parser.add_argument('--r_max', type=float, default=5.0)
-    parser.add_argument('--rbar_mom', type=float, default=0.9)  # unused in v3
+    parser.add_argument('--rbar_mom', type=float, default=0.9)  # unused in v4
     parser.add_argument('--use_2hop', type=int, default=1)
     parser.add_argument('--ada_norm_each_layer', type=int, default=1)
 
     parser.add_argument('--gate_z_scale', type=float, default=0.3)
-    parser.add_argument('--gate_lr_mult', type=float, default=2.0)
+    parser.add_argument('--gate_lr_mult', type=float, default=1.0)
+    parser.add_argument('--d_max', type=float, default=0.5,
+                        help='trust region on the pooling logit perturbation')
+    parser.add_argument('--proj_mean', type=int, default=1,
+                        help='pin graph-average alpha to a_base (mean-preserving projection)')
+    parser.add_argument('--use_rho', type=int, default=0,
+                        help='use dynamic cross-layer norm ratio as gate input (unstable, off)')
     parser.add_argument('--fix_eta', type=int, default=0)
     parser.add_argument('--eta_scale', type=float, default=0.0)
-    parser.add_argument('--lam_anchor', type=float, default=1e-3)
+    parser.add_argument('--lam_anchor', type=float, default=1e-2)
     parser.add_argument('--item_decorr_w', type=float, default=1.0)
 
-    # DANA is an ablation switch in v3 (OFF by default, eta=0 => identity)
+    # DANA is an ablation switch (OFF by default, eta=0 => identity)
     parser.add_argument('--dana', type=int, default=0)
     parser.add_argument('--eta_max', type=float, default=1.0)
     parser.add_argument('--gate_spectral_norm', type=int, default=0)
     parser.add_argument('--diag', type=int, default=0,
                         help='print gate/degree diagnostics every 50 epochs')
     parser.add_argument('--selftest', type=int, default=1,
-                        help='verify gain=0 pooling equals the ++ baseline at startup')
+                        help='verify baseline nesting / projection / boundary at startup')
     parser.add_argument('--norm_out', type=int, default=0,
-                        help='lock final embedding norm to the baseline level (anti scale-game)')
+                        help='anneal in an output-norm guard (anti scale-game)')
 
     return parser.parse_args()

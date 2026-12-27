@@ -1,0 +1,1026 @@
+EPOCH[145/1000] loss0.019-|Sample:6.80|
+EPOCH[146/1000] loss0.019-|Sample:6.61|
+EPOCH[147/1000] loss0.019-|Sample:6.69|
+EPOCH[148/1000] loss0.019-|Sample:6.47|
+EPOCH[149/1000] loss0.018-|Sample:6.66|
+EPOCH[150/1000] loss0.019-|Sample:6.70|
+[TEST]
+{'precision': array([0.02620626]), 'recall': array([0.05849599]), 'ndcg': array([0.04800155])}
+EPOCH[151/1000] loss0.018-|Sample:6.58|
+EPOCH[152/1000] loss0.018-|Sample:6.61|
+EPOCH[153/1000] loss0.018-|Sample:6.66|
+EPOCH[154/1000] loss0.018-|Sample:6.72|
+EPOCH[155/1000] loss0.018-|Sample:6.63|
+EPOCH[156/1000] loss0.018-|Sample:6.44|
+EPOCH[157/1000] loss0.018-|Sample:6.67|
+EPOCH[158/1000] loss0.018-|Sample:6.49|
+EPOCH[159/1000] loss0.018-|Sample:6.75|
+EPOCH[160/1000] loss0.018-|Sample:6.66|
+[TEST]
+{'precision': array([0.02621732]), 'recall': array([0.05852055]), 'ndcg': array([0.04799678])}
+EPOCH[161/1000] loss0.018-|Sample:6.57|
+EPOCH[162/1000] loss0.018-|Sample:6.73|
+EPOCH[163/1000] loss0.018-|Sample:6.70|
+EPOCH[164/1000] loss0.018-|Sample:6.71|
+EPOCH[165/1000] loss0.018-|Sample:6.68|
+EPOCH[166/1000] loss0.018-|Sample:6.48|
+EPOCH[167/1000] loss0.018-|Sample:6.67|
+EPOCH[168/1000] loss0.018-|Sample:6.57|
+EPOCH[169/1000] loss0.018-|Sample:6.72|
+EPOCH[170/1000] loss0.018-|Sample:6.58|
+[TEST]
+{'precision': array([0.02638468]), 'recall': array([0.05889942]), 'ndcg': array([0.04820498])}
+EPOCH[171/1000] loss0.017-|Sample:6.64|
+EPOCH[172/1000] loss0.017-|Sample:6.71|
+EPOCH[173/1000] loss0.017-|Sample:6.59|
+EPOCH[174/1000] loss0.017-|Sample:6.59|
+EPOCH[175/1000] loss0.017-|Sample:6.64|
+EPOCH[176/1000] loss0.017-|Sample:6.47|
+EPOCH[177/1000] loss0.017-|Sample:6.78|
+EPOCH[178/1000] loss0.017-|Sample:6.54|
+EPOCH[179/1000] loss0.017-|Sample:6.63|
+EPOCH[180/1000] loss0.017-|Sample:6.63|
+[TEST]
+{'precision': array([0.02631205]), 'recall': array([0.05853572]), 'ndcg': array([0.04815549])}
+EPOCH[181/1000] loss0.017-|Sample:6.74|
+EPOCH[182/1000] loss0.017-|Sample:6.81|
+EPOCH[183/1000] loss0.017-|Sample:6.60|
+EPOCH[184/1000] loss0.017-|Sample:6.69|
+EPOCH[185/1000] loss0.017-|Sample:6.74|
+EPOCH[186/1000] loss0.017-|Sample:6.66|
+EPOCH[187/1000] loss0.017-|Sample:6.84|
+EPOCH[188/1000] loss0.017-|Sample:6.54|
+EPOCH[189/1000] loss0.017-|Sample:6.65|
+EPOCH[190/1000] loss0.017-|Sample:6.59|
+[TEST]
+{'precision': array([0.02628837]), 'recall': array([0.05858911]), 'ndcg': array([0.04810617])}
+EPOCH[191/1000] loss0.016-|Sample:6.73|
+EPOCH[192/1000] loss0.017-|Sample:6.66|
+EPOCH[193/1000] loss0.016-|Sample:6.60|
+EPOCH[194/1000] loss0.017-|Sample:6.68|
+EPOCH[195/1000] loss0.016-|Sample:6.74|
+EPOCH[196/1000] loss0.016-|Sample:6.63|
+EPOCH[197/1000] loss0.017-|Sample:6.86|
+EPOCH[198/1000] loss0.016-|Sample:6.53|
+EPOCH[199/1000] loss0.016-|Sample:6.71|
+EPOCH[200/1000] loss0.016-|Sample:6.70|
+[TEST]
+{'precision': array([0.02625679]), 'recall': array([0.0583534]), 'ndcg': array([0.04807043])}
+EPOCH[201/1000] loss0.016-|Sample:6.71|
+EPOCH[202/1000] loss0.016-|Sample:6.75|
+EPOCH[203/1000] loss0.016-|Sample:6.56|
+EPOCH[204/1000] loss0.016-|Sample:6.61|
+EPOCH[205/1000] loss0.016-|Sample:6.77|
+EPOCH[206/1000] loss0.016-|Sample:6.55|
+EPOCH[207/1000] loss0.016-|Sample:6.59|
+EPOCH[208/1000] loss0.016-|Sample:6.39|
+EPOCH[209/1000] loss0.016-|Sample:6.64|
+EPOCH[210/1000] loss0.016-|Sample:6.66|
+[TEST]
+{'precision': array([0.02629626]), 'recall': array([0.05836592]), 'ndcg': array([0.04816889])}
+EPOCH[211/1000] loss0.016-|Sample:6.58|
+EPOCH[212/1000] loss0.016-|Sample:6.65|
+EPOCH[213/1000] loss0.016-|Sample:6.60|
+EPOCH[214/1000] loss0.016-|Sample:6.81|
+EPOCH[215/1000] loss0.016-|Sample:6.77|
+EPOCH[216/1000] loss0.016-|Sample:6.48|
+EPOCH[217/1000] loss0.016-|Sample:6.72|
+EPOCH[218/1000] loss0.016-|Sample:6.48|
+EPOCH[219/1000] loss0.016-|Sample:6.81|
+EPOCH[220/1000] loss0.016-|Sample:6.80|
+[TEST]
+{'precision': array([0.02627416]), 'recall': array([0.05834084]), 'ndcg': array([0.04816852])}
+EPOCH[221/1000] loss0.016-|Sample:6.60|
+EPOCH[222/1000] loss0.016-|Sample:6.65|
+EPOCH[223/1000] loss0.016-|Sample:6.69|
+EPOCH[224/1000] loss0.016-|Sample:6.75|
+EPOCH[225/1000] loss0.016-|Sample:6.69|
+EPOCH[226/1000] loss0.016-|Sample:6.54|
+EPOCH[227/1000] loss0.016-|Sample:6.73|
+EPOCH[228/1000] loss0.016-|Sample:6.58|
+EPOCH[229/1000] loss0.016-|Sample:6.72|
+EPOCH[230/1000] loss0.016-|Sample:6.60|
+[TEST]
+{'precision': array([0.02618258]), 'recall': array([0.05831665]), 'ndcg': array([0.04806625])}
+EPOCH[231/1000] loss0.016-|Sample:6.56|
+EPOCH[232/1000] loss0.016-|Sample:6.75|
+EPOCH[233/1000] loss0.016-|Sample:6.65|
+EPOCH[234/1000] loss0.015-|Sample:6.73|
+EPOCH[235/1000] loss0.016-|Sample:6.66|
+EPOCH[236/1000] loss0.016-|Sample:6.47|
+EPOCH[237/1000] loss0.015-|Sample:6.67|
+EPOCH[238/1000] loss0.016-|Sample:6.64|
+EPOCH[239/1000] loss0.015-|Sample:6.75|
+EPOCH[240/1000] loss0.016-|Sample:6.56|
+[TEST]
+{'precision': array([0.02628205]), 'recall': array([0.05844528]), 'ndcg': array([0.04814942])}
+EPOCH[241/1000] loss0.015-|Sample:6.54|
+EPOCH[242/1000] loss0.015-|Sample:6.72|
+EPOCH[243/1000] loss0.015-|Sample:6.61|
+EPOCH[244/1000] loss0.015-|Sample:6.60|
+EPOCH[245/1000] loss0.015-|Sample:6.62|
+EPOCH[246/1000] loss0.015-|Sample:6.41|
+EPOCH[247/1000] loss0.015-|Sample:6.65|
+EPOCH[248/1000] loss0.015-|Sample:6.52|
+EPOCH[249/1000] loss0.015-|Sample:6.63|
+EPOCH[250/1000] loss0.015-|Sample:6.59|
+[TEST]
+{'precision': array([0.02633258]), 'recall': array([0.0583477]), 'ndcg': array([0.04802426])}
+EPOCH[251/1000] loss0.015-|Sample:6.65|
+EPOCH[252/1000] loss0.015-|Sample:6.72|
+EPOCH[253/1000] loss0.015-|Sample:6.66|
+EPOCH[254/1000] loss0.015-|Sample:6.61|
+EPOCH[255/1000] loss0.015-|Sample:6.65|
+EPOCH[256/1000] loss0.015-|Sample:6.45|
+EPOCH[257/1000] loss0.015-|Sample:6.76|
+EPOCH[258/1000] loss0.015-|Sample:6.56|
+EPOCH[259/1000] loss0.015-|Sample:6.59|
+EPOCH[260/1000] loss0.015-|Sample:6.54|
+[TEST]
+{'precision': array([0.02648099]), 'recall': array([0.05855794]), 'ndcg': array([0.04803233])}
+EPOCH[261/1000] loss0.015-|Sample:6.64|
+EPOCH[262/1000] loss0.015-|Sample:6.61|
+EPOCH[263/1000] loss0.015-|Sample:6.50|
+EPOCH[264/1000] loss0.015-|Sample:6.58|
+EPOCH[265/1000] loss0.015-|Sample:6.67|
+EPOCH[266/1000] loss0.015-|Sample:6.51|
+EPOCH[267/1000] loss0.015-|Sample:6.74|
+EPOCH[268/1000] loss0.015-|Sample:6.46|
+EPOCH[269/1000] loss0.015-|Sample:6.60|
+EPOCH[270/1000] loss0.015-|Sample:6.55|
+[TEST]
+{'precision': array([0.02628363]), 'recall': array([0.05818503]), 'ndcg': array([0.04766961])}
+EPOCH[271/1000] loss0.015-|Sample:6.64|
+EPOCH[272/1000] loss0.015-|Sample:6.60|
+EPOCH[273/1000] loss0.015-|Sample:6.61|
+EPOCH[274/1000] loss0.015-|Sample:6.62|
+EPOCH[275/1000] loss0.015-|Sample:6.71|
+EPOCH[276/1000] loss0.015-|Sample:6.52|
+EPOCH[277/1000] loss0.015-|Sample:6.67|
+EPOCH[278/1000] loss0.015-|Sample:6.43|
+EPOCH[279/1000] loss0.015-|Sample:6.60|
+EPOCH[280/1000] loss0.015-|Sample:6.57|
+[TEST]
+{'precision': array([0.02640363]), 'recall': array([0.05854502]), 'ndcg': array([0.04807125])}
+EPOCH[281/1000] loss0.015-|Sample:6.54|
+EPOCH[282/1000] loss0.015-|Sample:6.55|
+EPOCH[283/1000] loss0.015-|Sample:6.50|
+EPOCH[284/1000] loss0.015-|Sample:6.67|
+EPOCH[285/1000] loss0.015-|Sample:6.72|
+EPOCH[286/1000] loss0.015-|Sample:6.49|
+EPOCH[287/1000] loss0.015-|Sample:6.61|
+EPOCH[288/1000] loss0.015-|Sample:6.42|
+EPOCH[289/1000] loss0.015-|Sample:6.60|
+EPOCH[290/1000] loss0.015-|Sample:6.64|
+[TEST]
+{'precision': array([0.02636731]), 'recall': array([0.058378]), 'ndcg': array([0.0479816])}
+EPOCH[291/1000] loss0.015-|Sample:6.53|
+EPOCH[292/1000] loss0.015-|Sample:6.61|
+EPOCH[293/1000] loss0.015-|Sample:6.55|
+EPOCH[294/1000] loss0.015-|Sample:6.76|
+EPOCH[295/1000] loss0.015-|Sample:6.73|
+EPOCH[296/1000] loss0.015-|Sample:6.44|
+EPOCH[297/1000] loss0.015-|Sample:6.61|
+EPOCH[298/1000] loss0.015-|Sample:6.40|
+EPOCH[299/1000] loss0.015-|Sample:6.66|
+EPOCH[300/1000] loss0.015-|Sample:6.62|
+[TEST]
+{'precision': array([0.02637678]), 'recall': array([0.05825537]), 'ndcg': array([0.04798131])}
+EPOCH[301/1000] loss0.014-|Sample:6.50|
+EPOCH[302/1000] loss0.015-|Sample:6.56|
+EPOCH[303/1000] loss0.015-|Sample:6.60|
+EPOCH[304/1000] loss0.015-|Sample:7.07|
+EPOCH[305/1000] loss0.015-|Sample:6.62|
+EPOCH[306/1000] loss0.015-|Sample:6.45|
+EPOCH[307/1000] loss0.015-|Sample:6.63|
+EPOCH[308/1000] loss0.015-|Sample:6.49|
+EPOCH[309/1000] loss0.015-|Sample:6.74|
+EPOCH[310/1000] loss0.015-|Sample:6.65|
+[TEST]
+{'precision': array([0.02640836]), 'recall': array([0.05840216]), 'ndcg': array([0.04804205])}
+EPOCH[311/1000] loss0.014-|Sample:6.53|
+EPOCH[312/1000] loss0.015-|Sample:6.69|
+EPOCH[313/1000] loss0.015-|Sample:6.64|
+EPOCH[314/1000] loss0.015-|Sample:6.60|
+EPOCH[315/1000] loss0.015-|Sample:6.63|
+EPOCH[316/1000] loss0.014-|Sample:6.42|
+EPOCH[317/1000] loss0.015-|Sample:6.65|
+EPOCH[318/1000] loss0.015-|Sample:6.48|
+EPOCH[319/1000] loss0.014-|Sample:6.65|
+EPOCH[320/1000] loss0.014-|Sample:6.50|
+[TEST]
+{'precision': array([0.02641941]), 'recall': array([0.0585212]), 'ndcg': array([0.04817601])}
+EPOCH[321/1000] loss0.014-|Sample:6.62|
+EPOCH[322/1000] loss0.014-|Sample:6.69|
+EPOCH[323/1000] loss0.014-|Sample:6.58|
+EPOCH[324/1000] loss0.014-|Sample:6.59|
+EPOCH[325/1000] loss0.014-|Sample:6.61|
+EPOCH[326/1000] loss0.014-|Sample:6.44|
+EPOCH[327/1000] loss0.014-|Sample:6.72|
+EPOCH[328/1000] loss0.015-|Sample:6.55|
+EPOCH[329/1000] loss0.014-|Sample:6.66|
+EPOCH[330/1000] loss0.014-|Sample:6.54|
+[TEST]
+{'precision': array([0.02623942]), 'recall': array([0.05805355]), 'ndcg': array([0.04815558])}
+EPOCH[331/1000] loss0.014-|Sample:6.68|
+EPOCH[332/1000] loss0.014-|Sample:6.70|
+EPOCH[333/1000] loss0.014-|Sample:6.55|
+EPOCH[334/1000] loss0.014-|Sample:6.61|
+EPOCH[335/1000] loss0.014-|Sample:6.63|
+EPOCH[336/1000] loss0.014-|Sample:6.55|
+EPOCH[337/1000] loss0.014-|Sample:6.76|
+EPOCH[338/1000] loss0.014-|Sample:6.40|
+EPOCH[339/1000] loss0.014-|Sample:6.57|
+EPOCH[340/1000] loss0.014-|Sample:6.50|
+[TEST]
+{'precision': array([0.02624889]), 'recall': array([0.05803525]), 'ndcg': array([0.0480095])}
+EPOCH[341/1000] loss0.014-|Sample:6.66|
+EPOCH[342/1000] loss0.014-|Sample:6.59|
+EPOCH[343/1000] loss0.014-|Sample:6.53|
+EPOCH[344/1000] loss0.014-|Sample:6.56|
+EPOCH[345/1000] loss0.014-|Sample:6.64|
+EPOCH[346/1000] loss0.014-|Sample:6.58|
+EPOCH[347/1000] loss0.014-|Sample:6.76|
+EPOCH[348/1000] loss0.014-|Sample:6.42|
+EPOCH[349/1000] loss0.014-|Sample:6.60|
+EPOCH[350/1000] loss0.014-|Sample:6.54|
+[TEST]
+{'precision': array([0.02628995]), 'recall': array([0.05803912]), 'ndcg': array([0.04805733])}
+EPOCH[351/1000] loss0.014-|Sample:6.64|
+EPOCH[352/1000] loss0.014-|Sample:6.60|
+EPOCH[353/1000] loss0.014-|Sample:6.56|
+EPOCH[354/1000] loss0.014-|Sample:6.59|
+EPOCH[355/1000] loss0.014-|Sample:6.77|
+EPOCH[356/1000] loss0.014-|Sample:6.49|
+EPOCH[357/1000] loss0.014-|Sample:6.59|
+EPOCH[358/1000] loss0.014-|Sample:6.39|
+EPOCH[359/1000] loss0.014-|Sample:6.57|
+EPOCH[360/1000] loss0.014-|Sample:6.62|
+[TEST]
+{'precision': array([0.02643047]), 'recall': array([0.05838326]), 'ndcg': array([0.04829247])}
+EPOCH[361/1000] loss0.014-|Sample:6.54|
+EPOCH[362/1000] loss0.014-|Sample:6.57|
+EPOCH[363/1000] loss0.014-|Sample:6.50|
+EPOCH[364/1000] loss0.014-|Sample:6.59|
+EPOCH[365/1000] loss0.014-|Sample:6.74|
+EPOCH[366/1000] loss0.014-|Sample:6.56|
+EPOCH[367/1000] loss0.014-|Sample:6.65|
+EPOCH[368/1000] loss0.014-|Sample:6.44|
+EPOCH[369/1000] loss0.014-|Sample:6.62|
+EPOCH[370/1000] loss0.014-|Sample:6.64|
+[TEST]
+{'precision': array([0.02636889]), 'recall': array([0.05839901]), 'ndcg': array([0.04819018])}
+EPOCH[371/1000] loss0.014-|Sample:6.53|
+EPOCH[372/1000] loss0.014-|Sample:6.59|
+EPOCH[373/1000] loss0.014-|Sample:6.61|
+EPOCH[374/1000] loss0.014-|Sample:6.70|
+EPOCH[375/1000] loss0.014-|Sample:6.67|
+EPOCH[376/1000] loss0.014-|Sample:6.40|
+EPOCH[377/1000] loss0.014-|Sample:6.60|
+EPOCH[378/1000] loss0.014-|Sample:6.42|
+EPOCH[379/1000] loss0.014-|Sample:6.64|
+EPOCH[380/1000] loss0.014-|Sample:6.65|
+[TEST]
+{'precision': array([0.02637047]), 'recall': array([0.05826681]), 'ndcg': array([0.04831873])}
+EPOCH[381/1000] loss0.014-|Sample:6.51|
+EPOCH[382/1000] loss0.014-|Sample:6.55|
+EPOCH[383/1000] loss0.014-|Sample:6.55|
+EPOCH[384/1000] loss0.014-|Sample:6.68|
+EPOCH[385/1000] loss0.014-|Sample:6.66|
+EPOCH[386/1000] loss0.014-|Sample:6.52|
+EPOCH[387/1000] loss0.014-|Sample:6.61|
+EPOCH[388/1000] loss0.014-|Sample:6.42|
+EPOCH[389/1000] loss0.014-|Sample:6.70|
+EPOCH[390/1000] loss0.014-|Sample:6.62|
+[TEST]
+{'precision': array([0.02642257]), 'recall': array([0.05838694]), 'ndcg': array([0.04825787])}
+EPOCH[391/1000] loss0.014-|Sample:6.53|
+EPOCH[392/1000] loss0.014-|Sample:6.68|
+EPOCH[393/1000] loss0.014-|Sample:6.61|
+EPOCH[394/1000] loss0.014-|Sample:6.59|
+EPOCH[395/1000] loss0.014-|Sample:6.60|
+EPOCH[396/1000] loss0.014-|Sample:6.48|
+EPOCH[397/1000] loss0.014-|Sample:6.62|
+EPOCH[398/1000] loss0.014-|Sample:6.49|
+EPOCH[399/1000] loss0.014-|Sample:6.66|
+EPOCH[400/1000] loss0.014-|Sample:6.57|
+[TEST]
+{'precision': array([0.02630258]), 'recall': array([0.05806444]), 'ndcg': array([0.04795788])}
+EPOCH[401/1000] loss0.014-|Sample:6.50|
+EPOCH[402/1000] loss0.014-|Sample:6.66|
+EPOCH[403/1000] loss0.014-|Sample:6.64|
+EPOCH[404/1000] loss0.014-|Sample:6.58|
+EPOCH[405/1000] loss0.014-|Sample:6.62|
+EPOCH[406/1000] loss0.014-|Sample:6.42|
+EPOCH[407/1000] loss0.014-|Sample:6.71|
+EPOCH[408/1000] loss0.014-|Sample:6.50|
+EPOCH[409/1000] loss0.014-|Sample:6.60|
+EPOCH[410/1000] loss0.014-|Sample:6.59|
+[TEST]
+{'precision': array([0.02641468]), 'recall': array([0.05836976]), 'ndcg': array([0.04806254])}
+EPOCH[411/1000] loss0.014-|Sample:6.65|
+EPOCH[412/1000] loss0.014-|Sample:6.65|
+EPOCH[413/1000] loss0.014-|Sample:6.49|
+EPOCH[414/1000] loss0.014-|Sample:6.56|
+EPOCH[415/1000] loss0.014-|Sample:6.60|
+EPOCH[416/1000] loss0.014-|Sample:6.44|
+EPOCH[417/1000] loss0.014-|Sample:6.71|
+EPOCH[418/1000] loss0.014-|Sample:6.51|
+EPOCH[419/1000] loss0.014-|Sample:6.60|
+EPOCH[420/1000] loss0.014-|Sample:6.50|
+[TEST]
+{'precision': array([0.02635468]), 'recall': array([0.0580746]), 'ndcg': array([0.04811697])}
+EPOCH[421/1000] loss0.014-|Sample:6.62|
+EPOCH[422/1000] loss0.014-|Sample:6.70|
+EPOCH[423/1000] loss0.014-|Sample:6.52|
+EPOCH[424/1000] loss0.014-|Sample:6.58|
+EPOCH[425/1000] loss0.014-|Sample:6.61|
+EPOCH[426/1000] loss0.014-|Sample:6.54|
+EPOCH[427/1000] loss0.014-|Sample:6.74|
+EPOCH[428/1000] loss0.014-|Sample:6.45|
+EPOCH[429/1000] loss0.014-|Sample:6.60|
+EPOCH[430/1000] loss0.014-|Sample:6.52|
+[TEST]
+{'precision': array([0.02635152]), 'recall': array([0.05815291]), 'ndcg': array([0.04798813])}
+EPOCH[431/1000] loss0.014-|Sample:6.60|
+EPOCH[432/1000] loss0.014-|Sample:6.56|
+EPOCH[433/1000] loss0.014-|Sample:6.53|
+EPOCH[434/1000] loss0.014-|Sample:6.57|
+EPOCH[435/1000] loss0.014-|Sample:6.66|
+EPOCH[436/1000] loss0.014-|Sample:6.49|
+EPOCH[437/1000] loss0.014-|Sample:6.68|
+EPOCH[438/1000] loss0.014-|Sample:6.40|
+EPOCH[439/1000] loss0.014-|Sample:6.56|
+EPOCH[440/1000] loss0.014-|Sample:6.49|
+[TEST]
+{'precision': array([0.0264052]), 'recall': array([0.05827769]), 'ndcg': array([0.04796903])}
+EPOCH[441/1000] loss0.014-|Sample:6.65|
+EPOCH[442/1000] loss0.014-|Sample:6.58|
+EPOCH[443/1000] loss0.014-|Sample:6.53|
+EPOCH[444/1000] loss0.014-|Sample:6.61|
+EPOCH[445/1000] loss0.014-|Sample:6.72|
+EPOCH[446/1000] loss0.014-|Sample:6.52|
+EPOCH[447/1000] loss0.014-|Sample:6.64|
+EPOCH[448/1000] loss0.014-|Sample:6.42|
+EPOCH[449/1000] loss0.014-|Sample:6.59|
+EPOCH[450/1000] loss0.014-|Sample:6.58|
+[TEST]
+{'precision': array([0.02625521]), 'recall': array([0.05809009]), 'ndcg': array([0.04783896])}
+EPOCH[451/1000] loss0.014-|Sample:6.50|
+EPOCH[452/1000] loss0.014-|Sample:6.56|
+EPOCH[453/1000] loss0.014-|Sample:6.54|
+EPOCH[454/1000] loss0.014-|Sample:6.61|
+EPOCH[455/1000] loss0.014-|Sample:6.66|
+EPOCH[456/1000] loss0.014-|Sample:6.54|
+EPOCH[457/1000] loss0.014-|Sample:6.59|
+EPOCH[458/1000] loss0.014-|Sample:6.41|
+EPOCH[459/1000] loss0.014-|Sample:6.56|
+EPOCH[460/1000] loss0.014-|Sample:6.60|
+[TEST]
+{'precision': array([0.02629152]), 'recall': array([0.05818866]), 'ndcg': array([0.04799996])}
+EPOCH[461/1000] loss0.014-|Sample:6.53|
+EPOCH[462/1000] loss0.014-|Sample:6.58|
+EPOCH[463/1000] loss0.014-|Sample:6.50|
+EPOCH[464/1000] loss0.014-|Sample:6.65|
+EPOCH[465/1000] loss0.014-|Sample:6.72|
+EPOCH[466/1000] loss0.014-|Sample:6.46|
+EPOCH[467/1000] loss0.014-|Sample:6.58|
+EPOCH[468/1000] loss0.014-|Sample:6.38|
+EPOCH[469/1000] loss0.014-|Sample:6.65|
+EPOCH[470/1000] loss0.014-|Sample:6.61|
+[TEST]
+{'precision': array([0.02627889]), 'recall': array([0.05799919]), 'ndcg': array([0.04797124])}
+EPOCH[471/1000] loss0.014-|Sample:6.50|
+EPOCH[472/1000] loss0.014-|Sample:6.55|
+EPOCH[473/1000] loss0.014-|Sample:6.58|
+EPOCH[474/1000] loss0.014-|Sample:6.64|
+EPOCH[475/1000] loss0.014-|Sample:6.70|
+EPOCH[476/1000] loss0.014-|Sample:6.41|
+EPOCH[477/1000] loss0.014-|Sample:6.58|
+EPOCH[478/1000] loss0.014-|Sample:6.43|
+EPOCH[479/1000] loss0.014-|Sample:6.66|
+EPOCH[480/1000] loss0.014-|Sample:6.62|
+[TEST]
+{'precision': array([0.02631837]), 'recall': array([0.05796005]), 'ndcg': array([0.0479177])}
+EPOCH[481/1000] loss0.014-|Sample:6.53|
+EPOCH[482/1000] loss0.013-|Sample:6.60|
+EPOCH[483/1000] loss0.014-|Sample:6.66|
+EPOCH[484/1000] loss0.014-|Sample:6.65|
+EPOCH[485/1000] loss0.014-|Sample:6.64|
+EPOCH[486/1000] loss0.014-|Sample:6.39|
+EPOCH[487/1000] loss0.014-|Sample:6.62|
+EPOCH[488/1000] loss0.013-|Sample:6.51|
+EPOCH[489/1000] loss0.014-|Sample:6.73|
+EPOCH[490/1000] loss0.014-|Sample:6.57|
+[TEST]
+{'precision': array([0.02639415]), 'recall': array([0.05818899]), 'ndcg': array([0.04816643])}
+EPOCH[491/1000] loss0.014-|Sample:6.56|
+EPOCH[492/1000] loss0.014-|Sample:6.73|
+EPOCH[493/1000] loss0.014-|Sample:6.65|
+EPOCH[494/1000] loss0.014-|Sample:6.68|
+EPOCH[495/1000] loss0.014-|Sample:6.70|
+EPOCH[496/1000] loss0.013-|Sample:6.48|
+EPOCH[497/1000] loss0.014-|Sample:6.65|
+EPOCH[498/1000] loss0.014-|Sample:6.61|
+EPOCH[499/1000] loss0.014-|Sample:6.77|
+EPOCH[500/1000] loss0.014-|Sample:6.64|
+[TEST]
+{'precision': array([0.02647625]), 'recall': array([0.05829417]), 'ndcg': array([0.04832234])}
+EPOCH[501/1000] loss0.014-|Sample:6.62|
+EPOCH[502/1000] loss0.014-|Sample:6.73|
+EPOCH[503/1000] loss0.014-|Sample:6.61|
+EPOCH[504/1000] loss0.014-|Sample:6.64|
+EPOCH[505/1000] loss0.014-|Sample:6.65|
+EPOCH[506/1000] loss0.013-|Sample:6.46|
+EPOCH[507/1000] loss0.013-|Sample:6.77|
+EPOCH[508/1000] loss0.013-|Sample:6.58|
+EPOCH[509/1000] loss0.014-|Sample:6.67|
+EPOCH[510/1000] loss0.014-|Sample:6.60|
+[TEST]
+{'precision': array([0.02642415]), 'recall': array([0.05838866]), 'ndcg': array([0.0483487])}
+EPOCH[511/1000] loss0.014-|Sample:6.66|
+EPOCH[512/1000] loss0.013-|Sample:6.78|
+EPOCH[513/1000] loss0.013-|Sample:6.66|
+EPOCH[514/1000] loss0.014-|Sample:6.65|
+EPOCH[515/1000] loss0.014-|Sample:6.63|
+EPOCH[516/1000] loss0.013-|Sample:6.52|
+EPOCH[517/1000] loss0.013-|Sample:6.76|
+EPOCH[518/1000] loss0.014-|Sample:6.59|
+EPOCH[519/1000] loss0.014-|Sample:6.65|
+EPOCH[520/1000] loss0.014-|Sample:6.59|
+[TEST]
+{'precision': array([0.02639889]), 'recall': array([0.0582038]), 'ndcg': array([0.04817157])}
+EPOCH[521/1000] loss0.013-|Sample:6.65|
+EPOCH[522/1000] loss0.014-|Sample:6.72|
+EPOCH[523/1000] loss0.014-|Sample:6.57|
+EPOCH[524/1000] loss0.013-|Sample:6.59|
+EPOCH[525/1000] loss0.014-|Sample:6.66|
+EPOCH[526/1000] loss0.014-|Sample:6.60|
+EPOCH[527/1000] loss0.014-|Sample:6.75|
+EPOCH[528/1000] loss0.014-|Sample:6.51|
+EPOCH[529/1000] loss0.014-|Sample:6.65|
+EPOCH[530/1000] loss0.014-|Sample:6.59|
+[TEST]
+{'precision': array([0.02623311]), 'recall': array([0.05791951]), 'ndcg': array([0.04809874])}
+EPOCH[531/1000] loss0.013-|Sample:6.67|
+EPOCH[532/1000] loss0.014-|Sample:6.67|
+EPOCH[533/1000] loss0.013-|Sample:6.54|
+EPOCH[534/1000] loss0.013-|Sample:6.59|
+EPOCH[535/1000] loss0.013-|Sample:6.60|
+EPOCH[536/1000] loss0.014-|Sample:6.49|
+EPOCH[537/1000] loss0.013-|Sample:6.65|
+EPOCH[538/1000] loss0.013-|Sample:6.39|
+EPOCH[539/1000] loss0.013-|Sample:6.54|
+EPOCH[540/1000] loss0.014-|Sample:6.50|
+[TEST]
+{'precision': array([0.02628995]), 'recall': array([0.05803045]), 'ndcg': array([0.04819373])}
+EPOCH[541/1000] loss0.013-|Sample:6.56|
+EPOCH[542/1000] loss0.013-|Sample:6.52|
+EPOCH[543/1000] loss0.014-|Sample:6.47|
+EPOCH[544/1000] loss0.013-|Sample:6.61|
+EPOCH[545/1000] loss0.013-|Sample:6.69|
+EPOCH[546/1000] loss0.013-|Sample:6.53|
+EPOCH[547/1000] loss0.014-|Sample:6.68|
+EPOCH[548/1000] loss0.013-|Sample:6.44|
+EPOCH[549/1000] loss0.013-|Sample:6.56|
+EPOCH[550/1000] loss0.013-|Sample:6.58|
+[TEST]
+{'precision': array([0.02640205]), 'recall': array([0.05835237]), 'ndcg': array([0.0483506])}
+EPOCH[551/1000] loss0.013-|Sample:6.59|
+EPOCH[552/1000] loss0.013-|Sample:6.58|
+EPOCH[553/1000] loss0.013-|Sample:6.49|
+EPOCH[554/1000] loss0.013-|Sample:6.62|
+EPOCH[555/1000] loss0.013-|Sample:6.74|
+EPOCH[556/1000] loss0.013-|Sample:6.52|
+EPOCH[557/1000] loss0.013-|Sample:6.61|
+EPOCH[558/1000] loss0.013-|Sample:6.39|
+EPOCH[559/1000] loss0.013-|Sample:6.58|
+EPOCH[560/1000] loss0.013-|Sample:6.60|
+[TEST]
+{'precision': array([0.0264431]), 'recall': array([0.05854536]), 'ndcg': array([0.04838504])}
+EPOCH[561/1000] loss0.013-|Sample:6.57|
+EPOCH[562/1000] loss0.013-|Sample:6.59|
+EPOCH[563/1000] loss0.013-|Sample:6.52|
+EPOCH[564/1000] loss0.013-|Sample:6.68|
+EPOCH[565/1000] loss0.013-|Sample:6.71|
+EPOCH[566/1000] loss0.013-|Sample:6.50|
+EPOCH[567/1000] loss0.013-|Sample:6.67|
+EPOCH[568/1000] loss0.013-|Sample:6.45|
+EPOCH[569/1000] loss0.013-|Sample:6.61|
+EPOCH[570/1000] loss0.013-|Sample:6.65|
+[TEST]
+{'precision': array([0.02659941]), 'recall': array([0.05878931]), 'ndcg': array([0.04857057])}
+EPOCH[571/1000] loss0.013-|Sample:6.55|
+EPOCH[572/1000] loss0.013-|Sample:6.59|
+EPOCH[573/1000] loss0.013-|Sample:6.61|
+EPOCH[574/1000] loss0.014-|Sample:6.73|
+EPOCH[575/1000] loss0.013-|Sample:6.71|
+EPOCH[576/1000] loss0.013-|Sample:6.43|
+EPOCH[577/1000] loss0.014-|Sample:6.58|
+EPOCH[578/1000] loss0.013-|Sample:6.38|
+EPOCH[579/1000] loss0.013-|Sample:6.61|
+EPOCH[580/1000] loss0.013-|Sample:6.60|
+[TEST]
+{'precision': array([0.02662941]), 'recall': array([0.05891207]), 'ndcg': array([0.04854208])}
+EPOCH[581/1000] loss0.013-|Sample:6.49|
+EPOCH[582/1000] loss0.013-|Sample:6.56|
+EPOCH[583/1000] loss0.013-|Sample:6.59|
+EPOCH[584/1000] loss0.013-|Sample:6.63|
+EPOCH[585/1000] loss0.013-|Sample:6.66|
+EPOCH[586/1000] loss0.013-|Sample:6.40|
+EPOCH[587/1000] loss0.013-|Sample:6.59|
+EPOCH[588/1000] loss0.013-|Sample:6.41|
+EPOCH[589/1000] loss0.013-|Sample:6.66|
+EPOCH[590/1000] loss0.013-|Sample:6.64|
+[TEST]
+{'precision': array([0.02655204]), 'recall': array([0.05868894]), 'ndcg': array([0.04850727])}
+EPOCH[591/1000] loss0.013-|Sample:6.48|
+EPOCH[592/1000] loss0.014-|Sample:6.64|
+EPOCH[593/1000] loss0.013-|Sample:6.60|
+EPOCH[594/1000] loss0.013-|Sample:6.59|
+EPOCH[595/1000] loss0.013-|Sample:6.63|
+EPOCH[596/1000] loss0.013-|Sample:6.39|
+EPOCH[597/1000] loss0.013-|Sample:6.58|
+EPOCH[598/1000] loss0.013-|Sample:6.45|
+EPOCH[599/1000] loss0.013-|Sample:6.64|
+EPOCH[600/1000] loss0.013-|Sample:6.53|
+[TEST]
+{'precision': array([0.02647152]), 'recall': array([0.05847915]), 'ndcg': array([0.04836051])}
+EPOCH[601/1000] loss0.013-|Sample:6.51|
+EPOCH[602/1000] loss0.013-|Sample:6.64|
+EPOCH[603/1000] loss0.013-|Sample:6.60|
+EPOCH[604/1000] loss0.013-|Sample:6.54|
+EPOCH[605/1000] loss0.013-|Sample:6.58|
+EPOCH[606/1000] loss0.013-|Sample:6.41|
+EPOCH[607/1000] loss0.013-|Sample:6.65|
+EPOCH[608/1000] loss0.013-|Sample:6.52|
+EPOCH[609/1000] loss0.013-|Sample:6.66|
+EPOCH[610/1000] loss0.013-|Sample:6.56|
+[TEST]
+{'precision': array([0.02668782]), 'recall': array([0.05891425]), 'ndcg': array([0.04869818])}
+EPOCH[611/1000] loss0.013-|Sample:6.63|
+EPOCH[612/1000] loss0.013-|Sample:6.66|
+EPOCH[613/1000] loss0.013-|Sample:6.53|
+EPOCH[614/1000] loss0.013-|Sample:6.59|
+EPOCH[615/1000] loss0.013-|Sample:6.60|
+EPOCH[616/1000] loss0.013-|Sample:6.45|
+EPOCH[617/1000] loss0.013-|Sample:6.67|
+EPOCH[618/1000] loss0.013-|Sample:6.48|
+EPOCH[619/1000] loss0.013-|Sample:6.57|
+EPOCH[620/1000] loss0.013-|Sample:6.50|
+[TEST]
+{'precision': array([0.02644152]), 'recall': array([0.05843692]), 'ndcg': array([0.04837033])}
+EPOCH[621/1000] loss0.013-|Sample:6.60|
+EPOCH[622/1000] loss0.013-|Sample:6.63|
+EPOCH[623/1000] loss0.013-|Sample:6.49|
+EPOCH[624/1000] loss0.013-|Sample:6.56|
+EPOCH[625/1000] loss0.013-|Sample:6.58|
+EPOCH[626/1000] loss0.013-|Sample:6.56|
+EPOCH[627/1000] loss0.013-|Sample:6.71|
+EPOCH[628/1000] loss0.013-|Sample:6.45|
+EPOCH[629/1000] loss0.013-|Sample:6.59|
+EPOCH[630/1000] loss0.013-|Sample:6.53|
+[TEST]
+{'precision': array([0.02655204]), 'recall': array([0.05870681]), 'ndcg': array([0.04854212])}
+EPOCH[631/1000] loss0.013-|Sample:6.60|
+EPOCH[632/1000] loss0.013-|Sample:6.61|
+EPOCH[633/1000] loss0.013-|Sample:6.48|
+EPOCH[634/1000] loss0.013-|Sample:6.57|
+EPOCH[635/1000] loss0.013-|Sample:6.70|
+EPOCH[636/1000] loss0.013-|Sample:6.49|
+EPOCH[637/1000] loss0.013-|Sample:6.61|
+EPOCH[638/1000] loss0.013-|Sample:6.38|
+EPOCH[639/1000] loss0.013-|Sample:6.56|
+EPOCH[640/1000] loss0.013-|Sample:6.51|
+[TEST]
+{'precision': array([0.02653783]), 'recall': array([0.05867122]), 'ndcg': array([0.04852422])}
+EPOCH[641/1000] loss0.013-|Sample:6.53|
+EPOCH[642/1000] loss0.013-|Sample:6.61|
+EPOCH[643/1000] loss0.013-|Sample:6.52|
+EPOCH[644/1000] loss0.013-|Sample:6.56|
+EPOCH[645/1000] loss0.013-|Sample:6.73|
+EPOCH[646/1000] loss0.013-|Sample:6.54|
+EPOCH[647/1000] loss0.013-|Sample:6.61|
+EPOCH[648/1000] loss0.013-|Sample:6.40|
+EPOCH[649/1000] loss0.013-|Sample:6.60|
+EPOCH[650/1000] loss0.013-|Sample:6.61|
+[TEST]
+{'precision': array([0.02667361]), 'recall': array([0.05895274]), 'ndcg': array([0.04874739])}
+EPOCH[651/1000] loss0.013-|Sample:6.53|
+EPOCH[652/1000] loss0.013-|Sample:6.55|
+EPOCH[653/1000] loss0.013-|Sample:6.49|
+EPOCH[654/1000] loss0.013-|Sample:6.64|
+EPOCH[655/1000] loss0.013-|Sample:6.68|
+EPOCH[656/1000] loss0.013-|Sample:6.39|
+EPOCH[657/1000] loss0.013-|Sample:6.61|
+EPOCH[658/1000] loss0.013-|Sample:6.36|
+EPOCH[659/1000] loss0.013-|Sample:6.56|
+EPOCH[660/1000] loss0.013-|Sample:6.59|
+[TEST]
+{'precision': array([0.02670835]), 'recall': array([0.05902268]), 'ndcg': array([0.04886184])}
+EPOCH[661/1000] loss0.013-|Sample:6.52|
+EPOCH[662/1000] loss0.013-|Sample:6.56|
+EPOCH[663/1000] loss0.013-|Sample:6.67|
+EPOCH[664/1000] loss0.013-|Sample:6.69|
+EPOCH[665/1000] loss0.013-|Sample:6.64|
+EPOCH[666/1000] loss0.013-|Sample:6.39|
+EPOCH[667/1000] loss0.013-|Sample:6.62|
+EPOCH[668/1000] loss0.013-|Sample:6.43|
+EPOCH[669/1000] loss0.013-|Sample:6.68|
+EPOCH[670/1000] loss0.013-|Sample:6.63|
+[TEST]
+{'precision': array([0.02667993]), 'recall': array([0.0590339]), 'ndcg': array([0.04891626])}
+EPOCH[671/1000] loss0.013-|Sample:6.47|
+EPOCH[672/1000] loss0.013-|Sample:6.63|
+EPOCH[673/1000] loss0.013-|Sample:6.64|
+EPOCH[674/1000] loss0.013-|Sample:6.62|
+EPOCH[675/1000] loss0.013-|Sample:6.58|
+EPOCH[676/1000] loss0.013-|Sample:6.38|
+EPOCH[677/1000] loss0.013-|Sample:6.57|
+EPOCH[678/1000] loss0.013-|Sample:6.45|
+EPOCH[679/1000] loss0.013-|Sample:6.63|
+EPOCH[680/1000] loss0.013-|Sample:6.48|
+[TEST]
+{'precision': array([0.02653151]), 'recall': array([0.05870646]), 'ndcg': array([0.04876814])}
+EPOCH[681/1000] loss0.013-|Sample:6.51|
+EPOCH[682/1000] loss0.013-|Sample:6.66|
+EPOCH[683/1000] loss0.013-|Sample:6.58|
+EPOCH[684/1000] loss0.013-|Sample:6.57|
+EPOCH[685/1000] loss0.013-|Sample:6.58|
+EPOCH[686/1000] loss0.013-|Sample:6.39|
+EPOCH[687/1000] loss0.013-|Sample:6.66|
+EPOCH[688/1000] loss0.013-|Sample:6.54|
+EPOCH[689/1000] loss0.013-|Sample:6.62|
+EPOCH[690/1000] loss0.013-|Sample:6.48|
+[TEST]
+{'precision': array([0.02648257]), 'recall': array([0.0589031]), 'ndcg': array([0.04864855])}
+EPOCH[691/1000] loss0.013-|Sample:6.54|
+EPOCH[692/1000] loss0.013-|Sample:6.65|
+EPOCH[693/1000] loss0.013-|Sample:6.57|
+EPOCH[694/1000] loss0.013-|Sample:6.55|
+EPOCH[695/1000] loss0.013-|Sample:6.60|
+EPOCH[696/1000] loss0.013-|Sample:6.39|
+EPOCH[697/1000] loss0.013-|Sample:6.67|
+EPOCH[698/1000] loss0.013-|Sample:6.56|
+EPOCH[699/1000] loss0.013-|Sample:6.63|
+EPOCH[700/1000] loss0.013-|Sample:6.56|
+[TEST]
+{'precision': array([0.02655678]), 'recall': array([0.05866748]), 'ndcg': array([0.04866202])}
+EPOCH[701/1000] loss0.013-|Sample:6.55|
+EPOCH[702/1000] loss0.013-|Sample:6.67|
+EPOCH[703/1000] loss0.013-|Sample:6.55|
+EPOCH[704/1000] loss0.013-|Sample:6.56|
+EPOCH[705/1000] loss0.013-|Sample:6.57|
+EPOCH[706/1000] loss0.013-|Sample:6.50|
+EPOCH[707/1000] loss0.013-|Sample:6.67|
+EPOCH[708/1000] loss0.013-|Sample:6.38|
+EPOCH[709/1000] loss0.013-|Sample:6.54|
+EPOCH[710/1000] loss0.013-|Sample:6.49|
+[TEST]
+{'precision': array([0.02673045]), 'recall': array([0.05896102]), 'ndcg': array([0.04882104])}
+EPOCH[711/1000] loss0.013-|Sample:6.61|
+EPOCH[712/1000] loss0.013-|Sample:6.62|
+EPOCH[713/1000] loss0.013-|Sample:6.49|
+EPOCH[714/1000] loss0.013-|Sample:6.51|
+EPOCH[715/1000] loss0.013-|Sample:6.57|
+EPOCH[716/1000] loss0.013-|Sample:6.53|
+EPOCH[717/1000] loss0.013-|Sample:6.66|
+EPOCH[718/1000] loss0.013-|Sample:6.42|
+EPOCH[719/1000] loss0.013-|Sample:6.57|
+EPOCH[720/1000] loss0.013-|Sample:6.52|
+[TEST]
+{'precision': array([0.0265773]), 'recall': array([0.05852527]), 'ndcg': array([0.04848382])}
+EPOCH[721/1000] loss0.013-|Sample:6.65|
+EPOCH[722/1000] loss0.013-|Sample:6.52|
+EPOCH[723/1000] loss0.013-|Sample:6.49|
+EPOCH[724/1000] loss0.013-|Sample:6.55|
+EPOCH[725/1000] loss0.013-|Sample:6.68|
+EPOCH[726/1000] loss0.013-|Sample:6.44|
+EPOCH[727/1000] loss0.013-|Sample:6.59|
+EPOCH[728/1000] loss0.013-|Sample:6.39|
+EPOCH[729/1000] loss0.013-|Sample:6.56|
+EPOCH[730/1000] loss0.013-|Sample:6.53|
+[TEST]
+{'precision': array([0.02659625]), 'recall': array([0.05867204]), 'ndcg': array([0.04856478])}
+EPOCH[731/1000] loss0.013-|Sample:6.53|
+EPOCH[732/1000] loss0.013-|Sample:6.55|
+EPOCH[733/1000] loss0.013-|Sample:6.47|
+EPOCH[734/1000] loss0.013-|Sample:6.53|
+EPOCH[735/1000] loss0.013-|Sample:6.70|
+EPOCH[736/1000] loss0.013-|Sample:6.52|
+EPOCH[737/1000] loss0.013-|Sample:6.60|
+EPOCH[738/1000] loss0.013-|Sample:6.39|
+EPOCH[739/1000] loss0.013-|Sample:6.60|
+EPOCH[740/1000] loss0.013-|Sample:6.65|
+[TEST]
+{'precision': array([0.02672414]), 'recall': array([0.05900041]), 'ndcg': array([0.04892578])}
+EPOCH[741/1000] loss0.013-|Sample:6.48|
+EPOCH[742/1000] loss0.013-|Sample:6.54|
+EPOCH[743/1000] loss0.013-|Sample:6.50|
+EPOCH[744/1000] loss0.013-|Sample:6.66|
+EPOCH[745/1000] loss0.013-|Sample:6.69|
+EPOCH[746/1000] loss0.013-|Sample:6.39|
+EPOCH[747/1000] loss0.013-|Sample:6.59|
+EPOCH[748/1000] loss0.013-|Sample:6.39|
+EPOCH[749/1000] loss0.013-|Sample:6.60|
+EPOCH[750/1000] loss0.013-|Sample:6.61|
+[TEST]
+{'precision': array([0.02660572]), 'recall': array([0.0588058]), 'ndcg': array([0.04881289])}
+EPOCH[751/1000] loss0.013-|Sample:6.49|
+EPOCH[752/1000] loss0.013-|Sample:6.51|
+EPOCH[753/1000] loss0.013-|Sample:6.54|
+EPOCH[754/1000] loss0.013-|Sample:6.69|
+EPOCH[755/1000] loss0.013-|Sample:6.69|
+EPOCH[756/1000] loss0.013-|Sample:6.42|
+EPOCH[757/1000] loss0.013-|Sample:6.62|
+EPOCH[758/1000] loss0.013-|Sample:6.43|
+EPOCH[759/1000] loss0.013-|Sample:6.64|
+EPOCH[760/1000] loss0.013-|Sample:6.59|
+[TEST]
+{'precision': array([0.02670045]), 'recall': array([0.05908042]), 'ndcg': array([0.04887306])}
+EPOCH[761/1000] loss0.013-|Sample:6.47|
+EPOCH[762/1000] loss0.013-|Sample:6.56|
+EPOCH[763/1000] loss0.013-|Sample:6.59|
+EPOCH[764/1000] loss0.013-|Sample:6.63|
+EPOCH[765/1000] loss0.013-|Sample:6.60|
+EPOCH[766/1000] loss0.013-|Sample:6.41|
+EPOCH[767/1000] loss0.013-|Sample:6.59|
+EPOCH[768/1000] loss0.013-|Sample:6.45|
+EPOCH[769/1000] loss0.013-|Sample:6.65|
+EPOCH[770/1000] loss0.013-|Sample:6.58|
+[TEST]
+{'precision': array([0.02665782]), 'recall': array([0.05890128]), 'ndcg': array([0.04880331])}
+EPOCH[771/1000] loss0.013-|Sample:6.46|
+EPOCH[772/1000] loss0.013-|Sample:6.61|
+EPOCH[773/1000] loss0.013-|Sample:6.60|
+EPOCH[774/1000] loss0.013-|Sample:6.58|
+EPOCH[775/1000] loss0.013-|Sample:6.57|
+EPOCH[776/1000] loss0.013-|Sample:6.40|
+EPOCH[777/1000] loss0.013-|Sample:6.58|
+EPOCH[778/1000] loss0.013-|Sample:6.54|
+EPOCH[779/1000] loss0.013-|Sample:6.70|
+EPOCH[780/1000] loss0.013-|Sample:6.53|
+[TEST]
+{'precision': array([0.02675414]), 'recall': array([0.05914165]), 'ndcg': array([0.04892828])}
+EPOCH[781/1000] loss0.013-|Sample:6.57|
+EPOCH[782/1000] loss0.013-|Sample:6.66|
+EPOCH[783/1000] loss0.013-|Sample:6.52|
+EPOCH[784/1000] loss0.013-|Sample:6.58|
+EPOCH[785/1000] loss0.013-|Sample:6.59|
+EPOCH[786/1000] loss0.013-|Sample:6.39|
+EPOCH[787/1000] loss0.013-|Sample:6.69|
+EPOCH[788/1000] loss0.013-|Sample:6.48|
+EPOCH[789/1000] loss0.013-|Sample:6.61|
+EPOCH[790/1000] loss0.013-|Sample:6.51|
+[TEST]
+{'precision': array([0.02666572]), 'recall': array([0.05902858]), 'ndcg': array([0.04892934])}
+EPOCH[791/1000] loss0.013-|Sample:6.55|
+EPOCH[792/1000] loss0.013-|Sample:6.64|
+EPOCH[793/1000] loss0.013-|Sample:6.48|
+EPOCH[794/1000] loss0.013-|Sample:6.54|
+EPOCH[795/1000] loss0.013-|Sample:6.59|
+EPOCH[796/1000] loss0.013-|Sample:6.52|
+EPOCH[797/1000] loss0.013-|Sample:6.71|
+EPOCH[798/1000] loss0.013-|Sample:6.48|
+EPOCH[799/1000] loss0.013-|Sample:6.58|
+EPOCH[800/1000] loss0.013-|Sample:6.50|
+[TEST]
+{'precision': array([0.02669256]), 'recall': array([0.05909588]), 'ndcg': array([0.04879016])}
+EPOCH[801/1000] loss0.013-|Sample:6.58|
+EPOCH[802/1000] loss0.013-|Sample:6.58|
+EPOCH[803/1000] loss0.013-|Sample:6.53|
+EPOCH[804/1000] loss0.013-|Sample:6.55|
+EPOCH[805/1000] loss0.013-|Sample:6.65|
+EPOCH[806/1000] loss0.013-|Sample:6.64|
+EPOCH[807/1000] loss0.013-|Sample:6.71|
+EPOCH[808/1000] loss0.013-|Sample:6.48|
+EPOCH[809/1000] loss0.013-|Sample:6.59|
+EPOCH[810/1000] loss0.013-|Sample:6.49|
+[TEST]
+{'precision': array([0.02667519]), 'recall': array([0.05911987]), 'ndcg': array([0.0486897])}
+EPOCH[811/1000] loss0.013-|Sample:6.62|
+EPOCH[812/1000] loss0.013-|Sample:6.55|
+EPOCH[813/1000] loss0.013-|Sample:6.48|
+EPOCH[814/1000] loss0.013-|Sample:6.53|
+EPOCH[815/1000] loss0.013-|Sample:6.69|
+EPOCH[816/1000] loss0.013-|Sample:6.48|
+EPOCH[817/1000] loss0.013-|Sample:6.60|
+EPOCH[818/1000] loss0.013-|Sample:6.38|
+EPOCH[819/1000] loss0.013-|Sample:6.54|
+EPOCH[820/1000] loss0.013-|Sample:6.54|
+[TEST]
+{'precision': array([0.02676203]), 'recall': array([0.0592699]), 'ndcg': array([0.04901839])}
+EPOCH[821/1000] loss0.013-|Sample:6.52|
+EPOCH[822/1000] loss0.013-|Sample:6.54|
+EPOCH[823/1000] loss0.013-|Sample:6.52|
+EPOCH[824/1000] loss0.013-|Sample:6.55|
+EPOCH[825/1000] loss0.013-|Sample:6.81|
+EPOCH[826/1000] loss0.013-|Sample:6.46|
+EPOCH[827/1000] loss0.013-|Sample:6.61|
+EPOCH[828/1000] loss0.013-|Sample:6.38|
+EPOCH[829/1000] loss0.013-|Sample:6.54|
+EPOCH[830/1000] loss0.013-|Sample:6.58|
+[TEST]
+{'precision': array([0.02670519]), 'recall': array([0.05903708]), 'ndcg': array([0.04898011])}
+EPOCH[831/1000] loss0.013-|Sample:6.47|
+EPOCH[832/1000] loss0.013-|Sample:6.54|
+EPOCH[833/1000] loss0.013-|Sample:6.48|
+EPOCH[834/1000] loss0.013-|Sample:6.66|
+EPOCH[835/1000] loss0.013-|Sample:6.69|
+EPOCH[836/1000] loss0.013-|Sample:6.40|
+EPOCH[837/1000] loss0.013-|Sample:6.57|
+EPOCH[838/1000] loss0.013-|Sample:6.34|
+EPOCH[839/1000] loss0.013-|Sample:6.64|
+EPOCH[840/1000] loss0.013-|Sample:6.60|
+[TEST]
+{'precision': array([0.02678729]), 'recall': array([0.05920359]), 'ndcg': array([0.04887317])}
+EPOCH[841/1000] loss0.013-|Sample:6.47|
+EPOCH[842/1000] loss0.013-|Sample:6.55|
+EPOCH[843/1000] loss0.013-|Sample:6.53|
+EPOCH[844/1000] loss0.013-|Sample:6.60|
+EPOCH[845/1000] loss0.013-|Sample:6.62|
+EPOCH[846/1000] loss0.013-|Sample:6.41|
+EPOCH[847/1000] loss0.013-|Sample:6.58|
+EPOCH[848/1000] loss0.013-|Sample:6.48|
+EPOCH[849/1000] loss0.013-|Sample:6.65|
+EPOCH[850/1000] loss0.013-|Sample:6.62|
+[TEST]
+{'precision': array([0.02669098]), 'recall': array([0.05911458]), 'ndcg': array([0.04866396])}
+EPOCH[851/1000] loss0.013-|Sample:6.45|
+EPOCH[852/1000] loss0.013-|Sample:6.55|
+EPOCH[853/1000] loss0.013-|Sample:6.56|
+EPOCH[854/1000] loss0.013-|Sample:6.62|
+EPOCH[855/1000] loss0.013-|Sample:6.54|
+EPOCH[856/1000] loss0.013-|Sample:6.37|
+EPOCH[857/1000] loss0.013-|Sample:6.55|
+EPOCH[858/1000] loss0.013-|Sample:6.55|
+EPOCH[859/1000] loss0.013-|Sample:6.66|
+EPOCH[860/1000] loss0.013-|Sample:6.51|
+[TEST]
+{'precision': array([0.02669888]), 'recall': array([0.05891965]), 'ndcg': array([0.04881754])}
+EPOCH[861/1000] loss0.013-|Sample:6.50|
+EPOCH[862/1000] loss0.013-|Sample:6.58|
+EPOCH[863/1000] loss0.013-|Sample:6.64|
+EPOCH[864/1000] loss0.013-|Sample:6.69|
+EPOCH[865/1000] loss0.013-|Sample:6.60|
+EPOCH[866/1000] loss0.013-|Sample:6.43|
+EPOCH[867/1000] loss0.013-|Sample:6.57|
+EPOCH[868/1000] loss0.013-|Sample:6.44|
+EPOCH[869/1000] loss0.013-|Sample:6.66|
+EPOCH[870/1000] loss0.013-|Sample:6.47|
+[TEST]
+{'precision': array([0.02667835]), 'recall': array([0.05889078]), 'ndcg': array([0.04872554])}
+EPOCH[871/1000] loss0.013-|Sample:6.52|
+EPOCH[872/1000] loss0.013-|Sample:6.62|
+EPOCH[873/1000] loss0.013-|Sample:6.55|
+EPOCH[874/1000] loss0.013-|Sample:6.51|
+EPOCH[875/1000] loss0.013-|Sample:6.54|
+EPOCH[876/1000] loss0.013-|Sample:6.38|
+EPOCH[877/1000] loss0.013-|Sample:6.66|
+EPOCH[878/1000] loss0.013-|Sample:6.47|
+EPOCH[879/1000] loss0.013-|Sample:6.59|
+EPOCH[880/1000] loss0.013-|Sample:6.52|
+[TEST]
+{'precision': array([0.0266073]), 'recall': array([0.05905542]), 'ndcg': array([0.04868467])}
+EPOCH[881/1000] loss0.013-|Sample:6.58|
+EPOCH[882/1000] loss0.013-|Sample:6.67|
+EPOCH[883/1000] loss0.013-|Sample:6.58|
+EPOCH[884/1000] loss0.013-|Sample:6.59|
+EPOCH[885/1000] loss0.013-|Sample:6.60|
+EPOCH[886/1000] loss0.013-|Sample:6.42|
+EPOCH[887/1000] loss0.013-|Sample:6.67|
+EPOCH[888/1000] loss0.013-|Sample:6.49|
+EPOCH[889/1000] loss0.013-|Sample:6.53|
+EPOCH[890/1000] loss0.013-|Sample:6.47|
+[TEST]
+{'precision': array([0.02679045]), 'recall': array([0.05955408]), 'ndcg': array([0.04891508])}
+EPOCH[891/1000] loss0.013-|Sample:6.56|
+EPOCH[892/1000] loss0.013-|Sample:6.57|
+EPOCH[893/1000] loss0.013-|Sample:6.46|
+EPOCH[894/1000] loss0.013-|Sample:6.50|
+EPOCH[895/1000] loss0.013-|Sample:6.58|
+EPOCH[896/1000] loss0.013-|Sample:6.43|
+EPOCH[897/1000] loss0.013-|Sample:6.68|
+EPOCH[898/1000] loss0.013-|Sample:6.35|
+EPOCH[899/1000] loss0.013-|Sample:6.54|
+EPOCH[900/1000] loss0.013-|Sample:6.46|
+[TEST]
+{'precision': array([0.02681413]), 'recall': array([0.05946459]), 'ndcg': array([0.0488529])}
+EPOCH[901/1000] loss0.013-|Sample:6.58|
+EPOCH[902/1000] loss0.013-|Sample:6.53|
+EPOCH[903/1000] loss0.013-|Sample:6.51|
+EPOCH[904/1000] loss0.013-|Sample:6.61|
+EPOCH[905/1000] loss0.013-|Sample:6.72|
+EPOCH[906/1000] loss0.013-|Sample:6.54|
+EPOCH[907/1000] loss0.013-|Sample:6.70|
+EPOCH[908/1000] loss0.013-|Sample:6.45|
+EPOCH[909/1000] loss0.013-|Sample:6.59|
+EPOCH[910/1000] loss0.013-|Sample:6.54|
+[TEST]
+{'precision': array([0.02680308]), 'recall': array([0.05952032]), 'ndcg': array([0.04885625])}
+EPOCH[911/1000] loss0.013-|Sample:6.62|
+EPOCH[912/1000] loss0.013-|Sample:6.54|
+EPOCH[913/1000] loss0.013-|Sample:6.49|
+EPOCH[914/1000] loss0.013-|Sample:6.62|
+EPOCH[915/1000] loss0.013-|Sample:6.73|
+EPOCH[916/1000] loss0.013-|Sample:6.55|
+EPOCH[917/1000] loss0.013-|Sample:6.76|
+EPOCH[918/1000] loss0.013-|Sample:6.41|
+EPOCH[919/1000] loss0.013-|Sample:6.56|
+EPOCH[920/1000] loss0.013-|Sample:6.58|
+[TEST]
+{'precision': array([0.02679992]), 'recall': array([0.05923758]), 'ndcg': array([0.04883588])}
+EPOCH[921/1000] loss0.013-|Sample:6.65|
+EPOCH[922/1000] loss0.013-|Sample:6.61|
+EPOCH[923/1000] loss0.013-|Sample:6.54|
+EPOCH[924/1000] loss0.013-|Sample:6.58|
+EPOCH[925/1000] loss0.013-|Sample:6.70|
+EPOCH[926/1000] loss0.013-|Sample:6.59|
+EPOCH[927/1000] loss0.013-|Sample:6.65|
+EPOCH[928/1000] loss0.013-|Sample:6.45|
+EPOCH[929/1000] loss0.013-|Sample:6.62|
+EPOCH[930/1000] loss0.013-|Sample:6.57|
+[TEST]
+{'precision': array([0.02679203]), 'recall': array([0.05931621]), 'ndcg': array([0.04898567])}
+EPOCH[931/1000] loss0.013-|Sample:6.50|
+EPOCH[932/1000] loss0.013-|Sample:6.62|
+EPOCH[933/1000] loss0.013-|Sample:6.55|
+EPOCH[934/1000] loss0.013-|Sample:6.62|
+EPOCH[935/1000] loss0.013-|Sample:6.73|
+EPOCH[936/1000] loss0.013-|Sample:6.54|
+EPOCH[937/1000] loss0.013-|Sample:6.60|
+EPOCH[938/1000] loss0.013-|Sample:6.46|
+EPOCH[939/1000] loss0.013-|Sample:6.60|
+EPOCH[940/1000] loss0.013-|Sample:6.66|
+[TEST]
+{'precision': array([0.02674151]), 'recall': array([0.05919669]), 'ndcg': array([0.04877881])}
+EPOCH[941/1000] loss0.013-|Sample:6.60|
+EPOCH[942/1000] loss0.013-|Sample:6.63|
+EPOCH[943/1000] loss0.013-|Sample:6.50|
+EPOCH[944/1000] loss0.013-|Sample:6.67|
+EPOCH[945/1000] loss0.013-|Sample:6.76|
+EPOCH[946/1000] loss0.013-|Sample:6.53|
+EPOCH[947/1000] loss0.013-|Sample:6.66|
+EPOCH[948/1000] loss0.013-|Sample:6.43|
+EPOCH[949/1000] loss0.013-|Sample:6.58|
+EPOCH[950/1000] loss0.013-|Sample:6.70|
+[TEST]
+{'precision': array([0.02680782]), 'recall': array([0.05926226]), 'ndcg': array([0.04891737])}
+EPOCH[951/1000] loss0.013-|Sample:6.56|
+EPOCH[952/1000] loss0.013-|Sample:6.61|
+EPOCH[953/1000] loss0.013-|Sample:6.54|
+EPOCH[954/1000] loss0.013-|Sample:6.69|
+EPOCH[955/1000] loss0.013-|Sample:6.70|
+EPOCH[956/1000] loss0.013-|Sample:6.53|
+EPOCH[957/1000] loss0.013-|Sample:6.64|
+EPOCH[958/1000] loss0.013-|Sample:6.44|
+EPOCH[959/1000] loss0.013-|Sample:6.63|
+EPOCH[960/1000] loss0.013-|Sample:6.66|
+[TEST]
+{'precision': array([0.02673993]), 'recall': array([0.05944535]), 'ndcg': array([0.0490934])}
+EPOCH[961/1000] loss0.013-|Sample:6.52|
+EPOCH[962/1000] loss0.013-|Sample:6.59|
+EPOCH[963/1000] loss0.013-|Sample:6.58|
+EPOCH[964/1000] loss0.013-|Sample:6.62|
+EPOCH[965/1000] loss0.013-|Sample:6.68|
+EPOCH[966/1000] loss0.013-|Sample:6.36|
+EPOCH[967/1000] loss0.013-|Sample:6.56|
+EPOCH[968/1000] loss0.013-|Sample:6.36|
+EPOCH[969/1000] loss0.013-|Sample:6.71|
+EPOCH[970/1000] loss0.013-|Sample:6.68|
+[TEST]
+{'precision': array([0.02667677]), 'recall': array([0.05920366]), 'ndcg': array([0.04890352])}
+EPOCH[971/1000] loss0.013-|Sample:6.51|
+EPOCH[972/1000] loss0.013-|Sample:6.58|
+EPOCH[973/1000] loss0.013-|Sample:6.62|
+EPOCH[974/1000] loss0.013-|Sample:6.67|
+EPOCH[975/1000] loss0.013-|Sample:6.77|
+EPOCH[976/1000] loss0.013-|Sample:6.47|
+EPOCH[977/1000] loss0.013-|Sample:6.58|
+EPOCH[978/1000] loss0.013-|Sample:6.48|
+EPOCH[979/1000] loss0.013-|Sample:6.79|
+EPOCH[980/1000] loss0.013-|Sample:6.66|
+[TEST]
+{'precision': array([0.02679835]), 'recall': array([0.05954342]), 'ndcg': array([0.04903494])}
+EPOCH[981/1000] loss0.013-|Sample:6.57|
+EPOCH[982/1000] loss0.013-|Sample:6.60|
+EPOCH[983/1000] loss0.013-|Sample:6.63|
+EPOCH[984/1000] loss0.013-|Sample:6.66|
+EPOCH[985/1000] loss0.013-|Sample:6.64|
+EPOCH[986/1000] loss0.013-|Sample:6.42|
+EPOCH[987/1000] loss0.013-|Sample:6.62|
+EPOCH[988/1000] loss0.013-|Sample:6.54|
+EPOCH[989/1000] loss0.013-|Sample:6.70|
+EPOCH[990/1000] loss0.013-|Sample:6.71|
+[TEST]
+{'precision': array([0.02675572]), 'recall': array([0.05953081]), 'ndcg': array([0.04897552])}
+EPOCH[991/1000] loss0.013-|Sample:6.61|
+EPOCH[992/1000] loss0.013-|Sample:6.70|
+EPOCH[993/1000] loss0.013-|Sample:6.75|
+EPOCH[994/1000] loss0.013-|Sample:6.74|
+EPOCH[995/1000] loss0.013-|Sample:6.68|
+EPOCH[996/1000] loss0.013-|Sample:6.50|
+EPOCH[997/1000] loss0.013-|Sample:6.72|
+EPOCH[998/1000] loss0.013-|Sample:6.60|
+EPOCH[999/1000] loss0.013-|Sample:6.74|
+EPOCH[1000/1000] loss0.013-|Sample:6.59|
