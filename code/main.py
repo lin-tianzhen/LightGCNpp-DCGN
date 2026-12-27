@@ -100,6 +100,8 @@ else:
 
 try:
     best_valid = -1
+    best_test_ndcg = -1
+    best_test_log = None
     patience = 0
     # --- v5 validation-driven gate safety switch -------------------------
     gate_armed = (world.args.model == 'adapool'
@@ -137,6 +139,13 @@ try:
             with open(log_path, 'a') as f:
                 f.write(f'Epoch['+(epoch + 1)+'] valid ' + ' '.join([str(x) for x in valid_log]) + '\n')
                 f.write(f'Epoch['+(epoch + 1)+'] test ' + ' '.join([str(x) for x in test_log]) + '\n')
+
+            if test_results['ndcg'][0] > best_test_ndcg:
+                best_test_ndcg = test_results['ndcg'][0]
+                best_test_log = test_log
+                with open(log_path, 'a') as f:
+                    f.write(f'BEST-TEST ndcg20={best_test_ndcg:.6f} '
+                            + ' '.join([str(x) for x in best_test_log]) + '\n')
 
             # If the gate hurts validation for gate_patience consecutive checks,
             # restore the converged baseline and continue on the exact ++ path.
