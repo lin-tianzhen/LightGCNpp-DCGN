@@ -135,8 +135,8 @@ try:
             test_log = [test_results['ndcg'][0], test_results['ndcg'][1], test_results['recall'][0], test_results['recall'][1], test_results['precision'][0], test_results['precision'][1]]
             
             with open(log_path, 'a') as f:
-                f.write(f'valid ' + ' '.join([str(x) for x in valid_log]) + '\n')
-                f.write(f'test ' + ' '.join([str(x) for x in test_log]) + '\n')
+                f.write(f'Epoch['+(epoch + 1)+'] valid ' + ' '.join([str(x) for x in valid_log]) + '\n')
+                f.write(f'Epoch['+(epoch + 1)+'] test ' + ' '.join([str(x) for x in test_log]) + '\n')
 
             # If the gate hurts validation for gate_patience consecutive checks,
             # restore the converged baseline and continue on the exact ++ path.
