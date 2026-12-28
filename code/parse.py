@@ -37,7 +37,7 @@ def parse_args():
     parser.add_argument('--beta', type=float, default=-0.1)
     parser.add_argument('--gamma', type=float, default=0.2)
 
-    parser.add_argument('--patience', type=int, default=200,
+    parser.add_argument('--patience', type=int, default=100,
                         help='validation checks without improvement before early stop')
 
     # ---- AdaPool v5 defaults ----
@@ -82,7 +82,7 @@ def parse_args():
     parser.add_argument('--dana', type=int, default=0)
     parser.add_argument('--eta_max', type=float, default=1.0)
     parser.add_argument('--gate_spectral_norm', type=int, default=0)
-    parser.add_argument('--diag', type=int, default=0,
+    parser.add_argument('--diag', type=int, default=1,
                         help='print gate/degree diagnostics every 50 epochs')
     parser.add_argument('--selftest', type=int, default=1,
                         help='verify baseline nesting / projection / boundary at startup')
@@ -98,7 +98,7 @@ def parse_args():
                         help='sharpness of the low-degree focus sigmoid(-k*s)')
     parser.add_argument('--gate_low_only', type=int, default=1,
                         help='concentrate adaptive freedom on low-degree nodes')
-    parser.add_argument('--gate_safe', type=int, default=1,
+    parser.add_argument('--gate_safe', type=int, default=0,
                         help='restore a warm-up snapshot if the gate hurts validation')
     parser.add_argument('--gate_patience', type=int, default=10,
                         help='validation checks below the reference before rollback')

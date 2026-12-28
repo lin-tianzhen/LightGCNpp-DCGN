@@ -230,6 +230,9 @@ try:
             if test_results['ndcg'][0] > best_test_ndcg:
                 best_test_ndcg = test_results['ndcg'][0]
                 best_test_log = test_log
+                cprint(f'BEST-TEST ndcg20={best_test_ndcg:.6f} '
+                            + ' '.join([str(x) for x in best_test_log]) + '\n')
+
                 with open(log_path, 'a') as f:
                     f.write(f'BEST-TEST ndcg20={best_test_ndcg:.6f} '
                             + ' '.join([str(x) for x in best_test_log]) + '\n')
