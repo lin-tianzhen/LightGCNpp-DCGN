@@ -313,7 +313,7 @@ class AdaPoolLightGCN(LightGCN):
         stays continuous.
     """
 
-    IMPL_VERSION = 'v6'
+    IMPL_VERSION = 'v7'
 
     def __init__(self, config: dict, dataset: BasicDataset):
         super(AdaPoolLightGCN, self).__init__(config, dataset)
@@ -341,6 +341,10 @@ class AdaPoolLightGCN(LightGCN):
         self.calib_on = False
         self.calib_gamma = float(config.get('gamma', 0.2))
         self.calib_eta = 0.0
+        # v7: degree-conditional layer tilt and user/item side offset.
+        # Both default to 0 -> bitwise the v6 head -> bitwise LightGCN++.
+        self.calib_lam = 0.0
+        self.calib_side = 0.0
         self.calib_clip = float(cfg('cap_clip', 1.0))
         self.gate_m = cfg('gate_m', 16)
         self.gate_lr_mult = cfg('gate_lr_mult', 1.0)
@@ -500,10 +504,16 @@ class AdaPoolLightGCN(LightGCN):
         self.gate_enabled = True
 
     # ---- v6 validation-calibrated pooling head --------------------------
-    def set_calibration(self, gamma, eta):
-        """Select the static degree-conditional pooling operating point."""
+    def set_calibration(self, gamma, eta, lam=0.0, side_delta=0.0):
+        """Select the static degree-conditional pooling operating point.
+
+        `lam` (layer tilt) and `side_delta` (user/item offset) are v7 knobs;
+        both default to zero for strict v6 nesting.
+        """
         self.calib_gamma = float(gamma)
         self.calib_eta = float(eta)
+        self.calib_lam = float(lam)
+        self.calib_side = float(side_delta)
         self.calib_on = True
 
     def disable_calibration(self):
@@ -512,19 +522,45 @@ class AdaPoolLightGCN(LightGCN):
     def calib_alpha(self):
         """(N, K+1) mean-preserving node-adaptive pooling weights.
 
-        Identical to cap_calib.alpha_of, kept here so computer() can use the
-        head during an optional calibrated fine-tuning phase as well.
+        Identical to cap_calib.alpha_of (verified by work/verify_v7.py), kept
+        here so computer() can use the head during an optional calibrated
+        fine-tuning phase as well.  With calib_lam=calib_side=0 this is exactly
+        the v6 head.
         """
         with torch.no_grad():
-            r = torch.exp(torch.clamp(self.calib_eta * self.s_v,
+            s = self.s_v
+            r = torch.exp(torch.clamp(self.calib_eta * s,
                                       -self.calib_clip, self.calib_clip))
             r = r / r.mean()
             g = self.calib_gamma
             a0 = (g * r).clamp(min=1e-4, max=0.95)
             for _ in range(3):   # mean-preserving projection, see cap_calib
                 a0 = (a0 - a0.mean() + g).clamp(min=1e-4, max=0.95)
-            ak = (1.0 - a0) / float(self.K)
-            return torch.stack([a0] + [ak] * self.K, dim=1)
+
+            lam, sd = self.calib_lam, self.calib_side
+            if sd != 0.0:
+                nu, ni = self.num_users, self.num_items
+                du, di = sd, -sd * nu / float(ni)
+                gu, gi = g + du, g + di
+                for _ in range(3):
+                    u = (a0[:nu] - a0[:nu].mean() + gu).clamp(min=1e-4, max=0.95)
+                    i = (a0[nu:] - a0[nu:].mean() + gi).clamp(min=1e-4, max=0.95)
+                    a0 = torch.cat([u, i], dim=0)
+
+            if lam == 0.0 and sd == 0.0:
+                ak = (1.0 - a0) / float(self.K)
+                return torch.stack([a0] + [ak] * self.K, dim=1)
+
+            t = torch.linspace(-1.0, 1.0, self.K, device=s.device, dtype=s.dtype)
+            w = torch.softmax(lam * s.unsqueeze(1) * t.unsqueeze(0), dim=1)
+            mass = (1.0 - a0).unsqueeze(1)
+            ak = mass * w
+            target_k = (1.0 - a0.mean()) / float(self.K)
+            for _ in range(3):
+                ak = (ak - ak.mean(dim=0, keepdim=True)
+                      + target_k).clamp(min=1e-4)
+                ak = ak / ak.sum(dim=1, keepdim=True) * mass
+            return torch.cat([a0.unsqueeze(1), ak], dim=1)
 
     def _mean_project(self, alpha):
         """Pin the (side-wise) average pooling vector to a_base.
@@ -598,7 +634,21 @@ class AdaPoolLightGCN(LightGCN):
             u, i, _, _ = self.computer()
             calib_err = float((torch.cat([u, i], dim=0) - base).abs().max())
             calib_mean_err = float((self.calib_alpha().mean(0) - self.a_base).abs().max())
+            # v7: the two new degrees of freedom must be genuinely wired in,
+            # while keeping every row on the simplex and the layer-axis mean
+            # pinned to a_base (no global layer preference introduced).
+            self.set_calibration(self.gamma, 0.0, 0.4, 0.05)
+            a7 = self.calib_alpha()
+            tilt_err = float((a7 - self.a_base.expand(self.n_nodes, -1)).abs().max())
+            simplex_err = float((a7.sum(1) - 1.0).abs().max())
+            mean7_err = float((a7.mean(0) - self.a_base).abs().max())
             self.disable_calibration()
+            # Reset the stored point: [AdaPoolDiag] prints it even when the
+            # head is off, and must not show the self-test's probe values.
+            self.calib_gamma = self.gamma
+            self.calib_eta = 0.0
+            self.calib_lam = 0.0
+            self.calib_side = 0.0
 
             # safety switch must return to the exact baseline code path even
             # at an epoch where the gate would be fully annealed
@@ -618,7 +668,8 @@ class AdaPoolLightGCN(LightGCN):
                off_err < 1e-5 and lam_off == 0.0,
                abs(gain_off - self.gain_max) < 1e-6,
                calib_err < 1e-5,
-               calib_mean_err < 1e-5)
+               calib_mean_err < 1e-5,
+               tilt_err > 1e-3 and simplex_err < 1e-5 and mean7_err < 5e-3)
         print(f"[AdaPool] self-test gain=0 vs ++ : max|diff|={err:.3e} "
               f"-> {'PASS' if oks[0] else 'FAIL'}", flush=True)
         print(f"[AdaPool] self-test mean-projection: max|mean(a)-a_base|={proj_err:.3e} "
@@ -633,6 +684,9 @@ class AdaPoolLightGCN(LightGCN):
               f"-> {'PASS' if oks[5] else 'FAIL'}", flush=True)
         print(f"[AdaPool] self-test v6-calib mean: max|mean(a)-a_base|={calib_mean_err:.3e} "
               f"-> {'PASS' if oks[6] else 'FAIL'}", flush=True)
+        print(f"[AdaPool] self-test v7-tilt: spread={tilt_err:.3e} "
+              f"simplex_err={simplex_err:.3e} mean_err={mean7_err:.3e} "
+              f"-> {'PASS' if oks[7] else 'FAIL'}", flush=True)
         return all(oks)
 
     def _diag_once(self, out=None, layers=None):
@@ -782,6 +836,9 @@ class AdaPoolLightGCN(LightGCN):
             mu = a[:self.num_users].mean(0).cpu().numpy().round(3)
             mi = a[self.num_users:].mean(0).cpu().numpy().round(3)
             print(f"[AdaPoolDiag ep{self._epoch + 1}] gain={self._schedules()[1]:.2f} "
+                  f"calib={int(self.calib_on)}(g={self.calib_gamma:.3f},"
+                  f"eta={self.calib_eta:+.2f},lam={self.calib_lam:+.2f},"
+                  f"side={self.calib_side:+.3f}) "
                   f"meanA={a.mean(0).cpu().numpy().round(3)} "
                   f"meanU={mu} meanI={mi} "
                   f"slope={self.degree_slope.detach().cpu().numpy().round(3)} "

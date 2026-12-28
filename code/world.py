@@ -109,6 +109,14 @@ config['cap_clip'] = args.cap_clip
 config['cap_train'] = args.cap_train
 config['cap_save'] = args.cap_save
 
+# v7: layer tilt / side-specific gamma grids, and grid verbosity
+config['cap_grid_lam'] = args.cap_grid_lam
+config['cap_grid_side'] = args.cap_grid_side
+config['cap_verbose'] = args.cap_verbose
+config['cap_target_recall'] = args.cap_target_recall
+config['cap_target_ndcg'] = args.cap_target_ndcg
+config['cap_ckpt'] = args.cap_ckpt
+
 GPU = torch.cuda.is_available()
 device = torch.device(f'cuda:{args.gpu}' if GPU else "cpu")
 CORES = multiprocessing.cpu_count() // 2

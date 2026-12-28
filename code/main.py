@@ -29,6 +29,12 @@ if not os.path.exists('logs'):
 if not os.path.exists('embs'):
     os.mkdir('embs')
 
+# Short fingerprint of the v7 grids (raw grid strings exceed the 255-byte
+# filesystem name limit and broke log/checkpoint writes at ep5).
+_v7_tag = hashlib.md5(
+    (str(world.args.cap_grid_lam) + '|' +
+     str(world.args.cap_grid_side)).encode()).hexdigest()[:8]
+
 config = f'{world.args.dataset}_seed{world.args.seed}_{world.args.model}_dim{world.args.recdim}_lr{world.args.lr}_dec{world.args.decay}_alpha{world.args.alpha}_beta{world.args.beta}_gamma{world.args.gamma}'
 
 if world.args.model == 'lgn':
@@ -48,7 +54,8 @@ if world.args.model == 'adapool':
                f'_gs{int(world.args.gate_safe)}_gp{world.args.gate_patience}'
                f'_v6_cap{int(world.args.cap_on)}_s{world.args.cap_start}'
                f'_e{world.args.cap_every}_m{world.args.cap_metric}'
-               f'_u{world.args.cap_probe_users}_ct{int(world.args.cap_train)}')
+               f'_u{world.args.cap_probe_users}_ct{int(world.args.cap_train)}'
+               f'_v7_{_v7_tag}')
 
 log_path = f'logs/{config}.txt'
 emb_path = f'embs/{config}.pkl'
@@ -104,9 +111,11 @@ if world.args.model == 'adapool' and world.config.get('selftest', 0):
 cap_on = (world.args.model == 'adapool'
           and world.config.get('cap_on', 0)
           and hasattr(Recmodel, 'set_calibration'))
-cap_gamma_grid, cap_eta_grid = cap_calib.default_grids(
-    world.config['cap_grid_gamma'], world.config['cap_grid_eta'])
-cap_state = {'gamma': float(world.config['gamma']), 'eta': 0.0, 'applied': False}
+cap_gamma_grid, cap_eta_grid, cap_lam_grid, cap_side_grid = cap_calib.default_grids(
+    world.config['cap_grid_gamma'], world.config['cap_grid_eta'],
+    world.config['cap_grid_lam'], world.config['cap_grid_side'])
+cap_state = {'gamma': float(world.config['gamma']), 'eta': 0.0,
+             'lam': 0.0, 'side': 0.0, 'applied': False}
 if cap_on:
     # Keep the BPR training path structurally equal to the ++ baseline;
     # the v5 gate is the ablation counterpart, not a second active mechanism.
@@ -116,6 +125,7 @@ if cap_on:
           f"probe_users={world.config['cap_probe_users']} "
           f"metric={world.config['cap_metric']} tol={world.config['cap_tol']} "
           f"gamma_grid={cap_gamma_grid} eta_grid={cap_eta_grid} "
+          f"lam_grid={cap_lam_grid} side_grid={cap_side_grid} "
           f"train_through_head={world.config['cap_train']}", flush=True)
 
 bpr = utils.BPRLoss(Recmodel, world.config)
@@ -177,6 +187,8 @@ try:
                 Recmodel.eval()
                 try:
                     _layers = cap_calib.layer_stack(Recmodel)
+                    # v7: compare against the CURRENTLY APPLIED point, not
+                    # the fixed backbone gamma (v6 reported spurious gains).
                     _res = cap_calib.coordinate_search(
                         Recmodel, dataset, _layers,
                         cap_gamma_grid, cap_eta_grid,
@@ -184,24 +196,55 @@ try:
                         metric=world.config['cap_metric'],
                         tol=world.config['cap_tol'],
                         ndcg_slack=world.config['cap_ndcg_slack'],
-                        base_gamma=world.config['gamma'])
+                        base_gamma=cap_state['gamma'],
+                        base_eta=cap_state['eta'],
+                        base_lam=cap_state['lam'],
+                        base_side=cap_state['side'],
+                        lam_grid=cap_lam_grid, side_grid=cap_side_grid,
+                        verbose=bool(world.config['cap_verbose']))
                     if _res['applied']:
-                        Recmodel.set_calibration(_res['gamma'], _res['eta'])
+                        Recmodel.set_calibration(_res['gamma'], _res['eta'],
+                                                 _res['lam'], _res['side'])
                         cap_state = {'gamma': _res['gamma'], 'eta': _res['eta'],
+                                     'lam': _res['lam'], 'side': _res['side'],
                                      'applied': True}
                     elif world.config['cap_train']:
                         Recmodel.set_calibration(float(world.config['gamma']), 0.0)
                         cap_state = {'gamma': float(world.config['gamma']),
-                                     'eta': 0.0, 'applied': False}
+                                     'eta': 0.0, 'lam': 0.0, 'side': 0.0,
+                                     'applied': False}
                     else:
                         cap_state = {'gamma': float(world.config['gamma']),
-                                     'eta': 0.0, 'applied': False}
+                                     'eta': 0.0, 'lam': 0.0, 'side': 0.0,
+                                     'applied': False}
+                    # Observability: the v6 [AdaPoolDiag] line prints the
+                    # DISABLED gate's alpha, so it cannot show whether the
+                    # calibrated head is degree-adaptive.  Print the real a0
+                    # spread by degree quartile on every calibration event.
+                    _spread = ''
+                    if cap_state['applied'] or world.config['cap_train']:
+                        try:
+                            _a = Recmodel.calib_alpha()
+                            _s = Recmodel.s_v
+                            _q = torch.quantile(_s, torch.tensor(
+                                [0.25, 0.5, 0.75], device=_s.device))
+                            _bid = torch.bucketize(_s, _q)
+                            _parts = [f"{_a[_bid == b, 0].mean():.3f}"
+                                      if bool((_bid == b).any()) else "na"
+                                      for b in range(4)]
+                            _spread = (f" a0q=[{','.join(_parts)}] "
+                                       f"a0range=[{_a[:,0].min():.3f},"
+                                       f"{_a[:,0].max():.3f}]")
+                        except Exception:
+                            pass
                     _msg = (f"[Calib] ep{epoch+1} "
                             f"gamma={cap_state['gamma']:.3f} eta={cap_state['eta']:+.3f} "
+                            f"lam={cap_state['lam']:+.3f} side={cap_state['side']:+.3f} "
                             f"applied={int(cap_state['applied'])} "
                             f"val recall@20 {_res['base_recall']:.5f}->{_res['val_recall']:.5f} "
                             f"ndcg@20 {_res['base_ndcg']:.5f}->{_res['val_ndcg']:.5f} "
-                            f"gain={_res['gain']:+.5f} on {_res['n_users']} val users")
+                            f"gain={_res['gain']:+.5f} on {_res['n_users']} val users"
+                            f"{_spread}")
                     print(_msg, flush=True)
                     with open(log_path, 'a') as f:
                         f.write(_msg + '\n')

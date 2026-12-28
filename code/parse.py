@@ -138,4 +138,22 @@ def parse_args():
     parser.add_argument('--cap_ckpt', type=str, default='',
                         help='checkpoint for the standalone cap_probe.py sweep')
 
+    # ---- v7: two extra, strictly nested degrees of freedom ---------------
+    # The v6 1600-epoch log: 11 calibrations, eta never != 0, gamma' toggled
+    # 0.20<->0.25, and the test-set mean recall in applied windows (0.17517)
+    # was NOT above non-applied windows (0.17529).  The 2-DoF head is too
+    # small and the 3000-user probe too noisy.  Defaults keep v6 behaviour.
+    parser.add_argument('--cap_grid_lam', type=str, default='0.0',
+                        help='grid for the degree-conditional LAYER tilt; '
+                             '0.0 reproduces v6')
+    parser.add_argument('--cap_grid_side', type=str, default='0.0',
+                        help='grid for the user/item gamma offset; '
+                             '0.0 reproduces v6')
+    parser.add_argument('--cap_verbose', type=int, default=0,
+                        help='print the top validation candidates each calibration')
+    parser.add_argument('--cap_target_recall', type=float, default=0.18,
+                        help='cap_probe.py target recall@20 marker')
+    parser.add_argument('--cap_target_ndcg', type=float, default=0.15,
+                        help='cap_probe.py target ndcg@20 marker')
+
     return parser.parse_args()
