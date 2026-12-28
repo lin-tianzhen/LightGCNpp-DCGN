@@ -237,7 +237,28 @@ def _snorm(layer, n_power_iterations=1):
 
 
 class AdaPoolLightGCN(LightGCN):
-    """Degree-conditional gated node-adaptive layer pooling (v5).
+    """Degree-conditional gated node-adaptive layer pooling (v6).
+
+    ==========================  v6 addendum  ==============================
+    v5 log (Gowalla, 1600 epochs, warmup=900) proves two things:
+      (1) epochs 1..900 use the exact LightGCN++ code path (5 self-tests PASS,
+          [impl] md5 fingerprint present), yet plateau at recall@20=0.1755
+          while the same configuration on the reference machine reaches
+          0.18250.  The remaining 0.0065 gap is a *backbone operating point /
+          platform* gap, established before the gate is ever active.
+      (2) the BPR-trained gate is inert (a0range=[0.186,0.202], meanA pinned,
+          ||out||/||ref||=0.999) and is rolled back by GateSafe.  Tuning it
+          further cannot reach 0.182.
+    v6 therefore adds a SECOND, orthogonal route to node-adaptive pooling:
+    a static, two-parameter (gamma', eta) pooling family calibrated on the
+    VALIDATION set from a cached layer stack (see cap_calib.py).  It is
+    strictly nested (gamma'=gamma, eta=0 => baseline), cannot play the BPR
+    scale game (no gradient through the pooling head), and costs no extra
+    propagation.  The v5 gate/BPR path is untouched and fully preserved for
+    ablations.
+    ======================================================================
+
+    v5 design contract (calibrated against the Gowalla LightGCN++ baseline).
 
     =====================  v5 design contract  ===========================
     v4 evidence (Gowalla, 1200 epochs, warmup=400): epochs 1..400 reproduce
@@ -292,7 +313,7 @@ class AdaPoolLightGCN(LightGCN):
         stays continuous.
     """
 
-    IMPL_VERSION = 'v5'
+    IMPL_VERSION = 'v6'
 
     def __init__(self, config: dict, dataset: BasicDataset):
         super(AdaPoolLightGCN, self).__init__(config, dataset)
@@ -314,6 +335,13 @@ class AdaPoolLightGCN(LightGCN):
         self.focus_k = float(cfg('focus_k', 1.0))
         self.gate_low_only = bool(cfg('gate_low_only', 1))
         self.gate_enabled = True
+
+        # ---- v6: static validation-calibrated pooling head ----
+        # Python floats (NOT nn.Parameter): no BPR gradient through the head.
+        self.calib_on = False
+        self.calib_gamma = float(config.get('gamma', 0.2))
+        self.calib_eta = 0.0
+        self.calib_clip = float(cfg('cap_clip', 1.0))
         self.gate_m = cfg('gate_m', 16)
         self.gate_lr_mult = cfg('gate_lr_mult', 1.0)
         self.feat_drop = cfg('feat_drop', 0.0)
@@ -471,6 +499,33 @@ class AdaPoolLightGCN(LightGCN):
     def enable_gate(self):
         self.gate_enabled = True
 
+    # ---- v6 validation-calibrated pooling head --------------------------
+    def set_calibration(self, gamma, eta):
+        """Select the static degree-conditional pooling operating point."""
+        self.calib_gamma = float(gamma)
+        self.calib_eta = float(eta)
+        self.calib_on = True
+
+    def disable_calibration(self):
+        self.calib_on = False
+
+    def calib_alpha(self):
+        """(N, K+1) mean-preserving node-adaptive pooling weights.
+
+        Identical to cap_calib.alpha_of, kept here so computer() can use the
+        head during an optional calibrated fine-tuning phase as well.
+        """
+        with torch.no_grad():
+            r = torch.exp(torch.clamp(self.calib_eta * self.s_v,
+                                      -self.calib_clip, self.calib_clip))
+            r = r / r.mean()
+            g = self.calib_gamma
+            a0 = (g * r).clamp(min=1e-4, max=0.95)
+            for _ in range(3):   # mean-preserving projection, see cap_calib
+                a0 = (a0 - a0.mean() + g).clamp(min=1e-4, max=0.95)
+            ak = (1.0 - a0) / float(self.K)
+            return torch.stack([a0] + [ak] * self.K, dim=1)
+
     def _mean_project(self, alpha):
         """Pin the (side-wise) average pooling vector to a_base.
 
@@ -537,6 +592,14 @@ class AdaPoolLightGCN(LightGCN):
             u, i, _, _ = self.computer()
             boundary_err = float((torch.cat([u, i], dim=0) - base).abs().max())
 
+            # v6: the calibrated head must be the baseline at (gamma, eta=0),
+            # and must pin the graph-average pooling vector to a_base.
+            self.set_calibration(self.gamma, 0.0)
+            u, i, _, _ = self.computer()
+            calib_err = float((torch.cat([u, i], dim=0) - base).abs().max())
+            calib_mean_err = float((self.calib_alpha().mean(0) - self.a_base).abs().max())
+            self.disable_calibration()
+
             # safety switch must return to the exact baseline code path even
             # at an epoch where the gate would be fully annealed
             self._epoch = self.warmup + self.anneal + 10
@@ -553,7 +616,9 @@ class AdaPoolLightGCN(LightGCN):
                proj_err < (1e-4 if self.proj_mean else 1.0),
                boundary_err < 1e-3,
                off_err < 1e-5 and lam_off == 0.0,
-               abs(gain_off - self.gain_max) < 1e-6)
+               abs(gain_off - self.gain_max) < 1e-6,
+               calib_err < 1e-5,
+               calib_mean_err < 1e-5)
         print(f"[AdaPool] self-test gain=0 vs ++ : max|diff|={err:.3e} "
               f"-> {'PASS' if oks[0] else 'FAIL'}", flush=True)
         print(f"[AdaPool] self-test mean-projection: max|mean(a)-a_base|={proj_err:.3e} "
@@ -564,6 +629,10 @@ class AdaPoolLightGCN(LightGCN):
               f"-> {'PASS' if oks[3] else 'FAIL'}", flush=True)
         print(f"[AdaPool] self-test gain-cap: {gain_off:.3f} (cap={self.gain_max:.3f}) "
               f"-> {'PASS' if oks[4] else 'FAIL'}", flush=True)
+        print(f"[AdaPool] self-test v6-calib nesting: max|diff|={calib_err:.3e} "
+              f"-> {'PASS' if oks[5] else 'FAIL'}", flush=True)
+        print(f"[AdaPool] self-test v6-calib mean: max|mean(a)-a_base|={calib_mean_err:.3e} "
+              f"-> {'PASS' if oks[6] else 'FAIL'}", flush=True)
         return all(oks)
 
     def _diag_once(self, out=None, layers=None):
@@ -620,7 +689,34 @@ class AdaPoolLightGCN(LightGCN):
             alpha = self._mean_project(alpha)
         return alpha
 
+    def _propagate_layers(self, E0):
+        """(N, K+1, d) layer stack; numerically identical to LightGCN.computer."""
+        embs = [E0]
+        g = self._graph_for_forward()
+        for _ in range(self.n_layers):
+            cur = embs[-1]
+            if self.norm_each_layer:
+                cur = cur / (cur.norm(dim=1, keepdim=True) + 1e-12)
+            if isinstance(g, list):
+                cur = torch.cat([torch.sparse.mm(f, cur) for f in g], dim=0)
+            else:
+                cur = torch.sparse.mm(g, cur)
+            embs.append(cur)
+        return torch.stack(embs, dim=1)
+
     def computer(self):
+        # ---- v6: static, validation-calibrated pooling head (top priority) ----
+        if self.calib_on:
+            E0 = torch.cat([self.embedding_user.weight, self.embedding_item.weight])
+            layers = self._propagate_layers(E0)
+            alpha = self.calib_alpha()
+            out = torch.einsum('nl,nld->nd', alpha, layers)
+            self._alpha = alpha
+            _users, _items = torch.split(layers, [self.num_users, self.num_items])
+            users, items = torch.split(out, [self.num_users, self.num_items])
+            self._diag_once(out, layers)
+            return users, items, _users, _items
+
         # ---- structural baseline equivalence during warm-up / after rollback ----
         if not self.gate_enabled or self._epoch < self.warmup:
             self._alpha = None
@@ -639,20 +735,8 @@ class AdaPoolLightGCN(LightGCN):
         else:
             e0_tilde = E0
 
-        embs = [e0_tilde]
-        g = self._graph_for_forward()
-        for _ in range(self.n_layers):
-            cur = embs[-1]
-            if self.norm_each_layer:
-                cur = cur / (cur.norm(dim=1, keepdim=True) + 1e-12)
-            if isinstance(g, list):
-                cur = torch.cat([torch.sparse.mm(f, cur) for f in g], dim=0)
-            else:
-                cur = torch.sparse.mm(g, cur)
-            embs.append(cur)
-
-        prop = torch.stack(embs[1:], dim=1)               # (N, K, d)
-        layers = torch.stack(embs, dim=1)                 # (N, K+1, d)
+        layers = self._propagate_layers(e0_tilde)         # (N, K+1, d)
+        prop = layers[:, 1:, :]                           # (N, K, d)
         alpha = self._gate_alpha(e0_tilde, prop)
         out = torch.einsum('nl,nld->nd', alpha, layers)
         # Optional anti-scale-game guard, annealed in to keep the boundary continuous.
@@ -735,7 +819,10 @@ class AdaPoolLightGCN(LightGCN):
         return torch.clamp(rho_k.abs() - self.rho0, min=0.0).pow(2).mean()
 
     def _gate_regularizers(self):
-        if not self.gate_enabled or self._epoch < self.warmup or self._alpha is None:
+        # v6 calibration head is frozen and has no trainable gate parameters;
+        # never feed its (detached) alpha into the BPR regularizers.
+        if self.calib_on or not self.gate_enabled \
+                or self._epoch < self.warmup or self._alpha is None:
             return torch.zeros((), device=self.embedding_user.weight.device)
         alpha = self._alpha
         zero = torch.zeros((), device=alpha.device)

@@ -95,6 +95,20 @@ config['gate_safe'] = args.gate_safe
 config['gate_patience'] = args.gate_patience
 config['gate_tol'] = args.gate_tol
 
+# v6 validation-guided pooling calibration
+config['cap_on'] = args.cap_on
+config['cap_start'] = args.cap_start
+config['cap_every'] = args.cap_every
+config['cap_probe_users'] = args.cap_probe_users
+config['cap_grid_gamma'] = args.cap_grid_gamma
+config['cap_grid_eta'] = args.cap_grid_eta
+config['cap_metric'] = args.cap_metric
+config['cap_tol'] = args.cap_tol
+config['cap_ndcg_slack'] = args.cap_ndcg_slack
+config['cap_clip'] = args.cap_clip
+config['cap_train'] = args.cap_train
+config['cap_save'] = args.cap_save
+
 GPU = torch.cuda.is_available()
 device = torch.device(f'cuda:{args.gpu}' if GPU else "cpu")
 CORES = multiprocessing.cpu_count() // 2

@@ -11,6 +11,7 @@ import pickle as pkl
 from tensorboardX import SummaryWriter
 import time
 import Procedure
+import cap_calib
 from os.path import join
 # ==============================
 utils.set_seed(world.seed)
@@ -44,7 +45,10 @@ if world.args.model == 'adapool':
                f'_rho{int(world.args.use_rho)}'
                f'_v5_g{world.args.gain_max}_sp{int(world.args.side_proj)}'
                f'_fk{world.args.focus_k}_lo{int(world.args.gate_low_only)}'
-               f'_gs{int(world.args.gate_safe)}_gp{world.args.gate_patience}')
+               f'_gs{int(world.args.gate_safe)}_gp{world.args.gate_patience}'
+               f'_v6_cap{int(world.args.cap_on)}_s{world.args.cap_start}'
+               f'_e{world.args.cap_every}_m{world.args.cap_metric}'
+               f'_u{world.args.cap_probe_users}_ct{int(world.args.cap_train)}')
 
 log_path = f'logs/{config}.txt'
 emb_path = f'embs/{config}.pkl'
@@ -63,6 +67,23 @@ if world.args.layer == 4 and world.args.model != 'adapool':
 Recmodel = register.MODELS[world.model_name](world.config, dataset)
 Recmodel = Recmodel.to(world.device)
 
+# --- adjacency/data-split consistency: a mismatched cached npz silently
+# changes the graph and can cost several points of recall@20.
+try:
+    _g = getattr(Recmodel, 'Graph', None)
+    if _g is not None:
+        _nnz = _g._nnz() if not isinstance(_g, list) else sum(x._nnz() for x in _g)
+        _exp = 2 * int(dataset.trainDataSize)
+        print(f"[GraphCheck] nnz={_nnz} expected=2*trainDataSize={_exp} "
+              f"n_users={dataset.n_users} m_items={dataset.m_items}", flush=True)
+        if _nnz != _exp:
+            print(f"[GraphCheck] WARNING: cached s_pre_adj_mat does NOT match "
+                  f"this train split. Delete data/{world.dataset}/"
+                  f"s_pre_adj_mat_{world.args.alpha}_{world.args.beta}.npz "
+                  f"and let dataloader.py regenerate it.", flush=True)
+except Exception as _e:
+    print(f"[GraphCheck] skipped ({_e})", flush=True)
+
 # --- implementation fingerprint: proves which model.py is actually running ---
 try:
     _src = inspect.getsourcefile(type(Recmodel)) or inspect.getfile(type(Recmodel))
@@ -78,6 +99,24 @@ if world.args.model == 'adapool' and world.config.get('selftest', 0):
             print('[impl] WARNING: gain=0 pooling does NOT reproduce the ++ baseline')
     else:
         print('[impl] WARNING: no selftest() -> model.py is NOT the v3.1 implementation')
+
+# --- v6: validation-guided degree-conditional pooling calibration ---------
+cap_on = (world.args.model == 'adapool'
+          and world.config.get('cap_on', 0)
+          and hasattr(Recmodel, 'set_calibration'))
+cap_gamma_grid, cap_eta_grid = cap_calib.default_grids(
+    world.config['cap_grid_gamma'], world.config['cap_grid_eta'])
+cap_state = {'gamma': float(world.config['gamma']), 'eta': 0.0, 'applied': False}
+if cap_on:
+    # Keep the BPR training path structurally equal to the ++ baseline;
+    # the v5 gate is the ablation counterpart, not a second active mechanism.
+    Recmodel.disable_gate()
+    print(f"[Calib] armed: start={world.config['cap_start']} "
+          f"every={world.config['cap_every']} "
+          f"probe_users={world.config['cap_probe_users']} "
+          f"metric={world.config['cap_metric']} tol={world.config['cap_tol']} "
+          f"gamma_grid={cap_gamma_grid} eta_grid={cap_eta_grid} "
+          f"train_through_head={world.config['cap_train']}", flush=True)
 
 bpr = utils.BPRLoss(Recmodel, world.config)
 
@@ -106,6 +145,7 @@ try:
     # --- v5 validation-driven gate safety switch -------------------------
     gate_armed = (world.args.model == 'adapool'
                   and world.config.get('gate_safe', 0)
+                  and not cap_on
                   and hasattr(Recmodel, 'disable_gate'))
     gate_snapshot, gate_ref, gate_bad = None, None, 0
     if gate_armed:
@@ -128,6 +168,53 @@ try:
         print(f'EPOCH[{epoch+1}/{world.TRAIN_epochs}] {output_information}')
         
         if (epoch + 1) % 5 == 0:
+            # ---- v6: re-select the pooling operating point on validation ----
+            if (cap_on and (epoch + 1) >= world.config['cap_start']
+                    and (epoch + 1) % world.config['cap_every'] == 0):
+                was_training = Recmodel.training
+                if not world.config['cap_train']:
+                    Recmodel.disable_calibration()
+                Recmodel.eval()
+                try:
+                    _layers = cap_calib.layer_stack(Recmodel)
+                    _res = cap_calib.coordinate_search(
+                        Recmodel, dataset, _layers,
+                        cap_gamma_grid, cap_eta_grid,
+                        n_probe_users=world.config['cap_probe_users'],
+                        metric=world.config['cap_metric'],
+                        tol=world.config['cap_tol'],
+                        ndcg_slack=world.config['cap_ndcg_slack'],
+                        base_gamma=world.config['gamma'])
+                    if _res['applied']:
+                        Recmodel.set_calibration(_res['gamma'], _res['eta'])
+                        cap_state = {'gamma': _res['gamma'], 'eta': _res['eta'],
+                                     'applied': True}
+                    elif world.config['cap_train']:
+                        Recmodel.set_calibration(float(world.config['gamma']), 0.0)
+                        cap_state = {'gamma': float(world.config['gamma']),
+                                     'eta': 0.0, 'applied': False}
+                    else:
+                        cap_state = {'gamma': float(world.config['gamma']),
+                                     'eta': 0.0, 'applied': False}
+                    _msg = (f"[Calib] ep{epoch+1} "
+                            f"gamma={cap_state['gamma']:.3f} eta={cap_state['eta']:+.3f} "
+                            f"applied={int(cap_state['applied'])} "
+                            f"val recall@20 {_res['base_recall']:.5f}->{_res['val_recall']:.5f} "
+                            f"ndcg@20 {_res['base_ndcg']:.5f}->{_res['val_ndcg']:.5f} "
+                            f"gain={_res['gain']:+.5f} on {_res['n_users']} val users")
+                    print(_msg, flush=True)
+                    with open(log_path, 'a') as f:
+                        f.write(_msg + '\n')
+                    if world.config['cap_save']:
+                        os.makedirs(world.PATH, exist_ok=True)
+                        torch.save({'epoch': epoch + 1,
+                                    'model': Recmodel.state_dict(),
+                                    'cap': cap_state},
+                                   join(world.PATH, f'{config}_ep{epoch+1}.pth'))
+                finally:
+                    if was_training:
+                        Recmodel.train()
+
             cprint("[VALIDATION]")
             valid_results = Procedure.Valid(dataset, Recmodel, epoch, w, world.config['multicore'])
             valid_log = [valid_results['ndcg'][0], valid_results['ndcg'][1], valid_results['recall'][0], valid_results['recall'][1], valid_results['precision'][0], valid_results['precision'][1]]
@@ -137,8 +224,8 @@ try:
             test_log = [test_results['ndcg'][0], test_results['ndcg'][1], test_results['recall'][0], test_results['recall'][1], test_results['precision'][0], test_results['precision'][1]]
             
             with open(log_path, 'a') as f:
-                f.write(f'Epoch['+(epoch + 1)+'] valid ' + ' '.join([str(x) for x in valid_log]) + '\n')
-                f.write(f'Epoch['+(epoch + 1)+'] test ' + ' '.join([str(x) for x in test_log]) + '\n')
+                f.write(f'Epoch[{epoch + 1}] valid ' + ' '.join([str(x) for x in valid_log]) + '\n')
+                f.write(f'Epoch[{epoch + 1}] test ' + ' '.join([str(x) for x in test_log]) + '\n')
 
             if test_results['ndcg'][0] > best_test_ndcg:
                 best_test_ndcg = test_results['ndcg'][0]
@@ -191,6 +278,10 @@ try:
                         pkl.dump([all_users, all_items], f)
             else:
                 patience += 1
+
+            # evaluation-only calibration: restore the exact ++ training path
+            if cap_on and not world.config['cap_train']:
+                Recmodel.disable_calibration()
 
         if patience == world.config['patience']:
             print('Early Stopping')

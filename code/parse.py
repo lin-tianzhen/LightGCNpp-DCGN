@@ -105,4 +105,37 @@ def parse_args():
     parser.add_argument('--gate_tol', type=float, default=0.0,
                         help='allowed validation ndcg@20 deterioration before counting')
 
+    # ---- v6: validation-guided degree-conditional pooling calibration ----
+    # The v5 log shows epochs 1..warmup are bitwise the ++ baseline yet plateau
+    # at 0.1755 on the training machine (reference machine: 0.18250), while the
+    # BPR-trained gate contributes ~0.  Calibration re-selects the *pooling
+    # operating point* (gamma' and the degree slope eta on e^(0)) on validation,
+    # using a cached layer stack: no extra propagation, no BPR scale game.
+    parser.add_argument('--cap_on', type=int, default=1,
+                        help='enable validation-guided pooling calibration')
+    parser.add_argument('--cap_start', type=int, default=300,
+                        help='first epoch (1-based) to calibrate')
+    parser.add_argument('--cap_every', type=int, default=100,
+                        help='epochs between calibrations')
+    parser.add_argument('--cap_probe_users', type=int, default=3000,
+                        help='validation users used for the coordinate search')
+    parser.add_argument('--cap_grid_gamma', type=str,
+                        default='0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40')
+    parser.add_argument('--cap_grid_eta', type=str,
+                        default='-0.60,-0.30,0.0,0.30,0.60')
+    parser.add_argument('--cap_metric', type=str, default='recall',
+                        help='selection metric: recall | ndcg | sum')
+    parser.add_argument('--cap_tol', type=float, default=1e-3,
+                        help='minimum validation gain over the baseline point')
+    parser.add_argument('--cap_ndcg_slack', type=float, default=1e-3,
+                        help='maximum allowed validation ndcg@20 drop')
+    parser.add_argument('--cap_clip', type=float, default=1.0,
+                        help='clip on eta*s_v in the norm-alignment factor')
+    parser.add_argument('--cap_train', type=int, default=0,
+                        help='also keep the calibrated pooling during BPR training')
+    parser.add_argument('--cap_save', type=int, default=1,
+                        help='save a model checkpoint at each calibration epoch')
+    parser.add_argument('--cap_ckpt', type=str, default='',
+                        help='checkpoint for the standalone cap_probe.py sweep')
+
     return parser.parse_args()
