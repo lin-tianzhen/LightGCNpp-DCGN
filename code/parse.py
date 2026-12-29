@@ -169,10 +169,17 @@ def parse_args():
     parser.add_argument('--cap_target_ndcg', type=float, default=0.15,
                         help='cap_probe.py target ndcg@20 marker')
 
-    # ---- v8: scale-decoupled node-adaptive pooling (AdaPool-SD) ----------
-    parser.add_argument('--sd_norm_score', type=int, default=1,
-                        help='AdaPool-SD: L2-normalise final embeddings before '
-                             'scoring (cosine BPR). 1 = on (the core fix)')
+    # ---- v8/v9: scale-decoupled node-adaptive pooling (AdaPool-SD) ----------
+    parser.add_argument('--sd_au_gamma', type=float, default=0.3,
+                        help='AdaPool-SD objective: >=0 uses DirectAU '
+                             '(alignment + uniformity) with balance g; '
+                             '<0 falls back to BPR')
+    parser.add_argument('--sd_n_samples', type=int, default=2048,
+                        help='AdaPool-SD DirectAU: random embedding sample size '
+                             'for the uniformity estimate')
+    parser.add_argument('--sd_norm_score', type=int, default=0,
+                        help='AdaPool-SD BPR fallback: 1 = cosine BPR (ablation, '
+                             'destroys ranking), 0 = inner-product BPR (safe)')
     parser.add_argument('--sd_norm_layers', type=int, default=0,
                         help='AdaPool-SD: L2-normalise each layer before pooling '
                              '(directional pooling ablation). 0 = off')

@@ -1,52 +1,35 @@
 """
 AdaPool-SD: Scale-Decoupled node-adaptive layer pooling for LightGCN++.
 
-This module adds ONE model class on top of model.py's AdaPoolLightGCN (v7).
-It is intentionally kept in a separate file so the existing v7 code path stays
-untouched; register.py wires it in as `--model adapoolsd`.
+v9 revision
+-----------
+v8 used *cosine BPR* as the scale-invariant scoring and it failed badly:
+Gowalla recall@20 dropped to ~0.067 at epoch 30 (baseline reaches ~0.139 at
+epoch 5).  Root cause: cosine similarity alone loses discriminative power on a
+~41k-item space.  Without any term that pushes embeddings APART (uniformity),
+all embeddings concentrate on a small cap of the hypersphere, the pairwise
+cosine margins collapse, and top-20 ranking becomes noise (the log shows the
+loss stuck at ~0.35 and recall flat).
 
-Why this class exists (carried over from the v3.1..v7 run history)
-------------------------------------------------------------------
-Plain BPR makes the node-adaptive pooling head unlearnable: BPR is not
-scale-invariant, and e^(0) (the ego embedding) is the only freely-scalable
-layer.  The gradient therefore always pushes the ego pooling weight a_0 -> 1
-(the "scale game"), which collapses the graph-smoothing signal.  v4/v5 stopped
-the collapse with a mean-preserving projection + trust region + low-degree
-focus, but those same safeguards froze the gate so it contributed ~0 (the v5
-log reports a0range = [0.186, 0.202]).  The v6/v7 validation-calibration grid
-then selected eta=0, lam=0 -- i.e. the degree-conditional and layer-tilt
-degrees of freedom carried no signal -- and only re-fit the *global* gamma
-0.2 -> 0.25, which is plain hyper-parameter tuning rather than a model change.
+v9 therefore makes the scale-invariant objective the DIRECTAU one (Yu et al.,
+KDD 2022): alignment (positive user-item pairs have high cosine) + UNIFORMITY
+(all embeddings are spread over the sphere).  Uniformity is exactly the missing
+term that makes cosine-based ranking discriminative.  This objective is
+scale-invariant by construction (embeddings are L2-normalised before scoring),
+so the node-adaptive pooling head can finally learn per-node, per-layer weights
+without the BPR "scale game" (a_0 -> 1) that made v5's gate inert -- while the
+uniformity term stops the other collapse (everything -> one point).
 
-AdaPool-SD removes the scale game at its source instead of fighting it:
+- sd_au_gamma >= 0  -> DirectAU:  L = (1-g) * align + g * uniform.
+  Default 0.5.  This is the v9 default (cosine BPR is no longer the default).
+- sd_au_gamma < 0   -> BPR fallback (exact LightGCN++ inner-product path when
+  sd_norm_score=0).  sd_norm_score=1 keeps the v8 cosine-BPR as an ablation.
 
-  1. SCALE-INVARIANT SCORING (sd_norm_score=1).  The final node representation
-     is scored with cosine similarity (L2-normalised before every dot product).
-     Inflating ||z_v|| no longer helps BPR, so the hyper-network must actually
-     learn *directions* -- which is exactly where the per-node layer-weight
-     signal lives.
-
-  2. FULL-STRENGTH GATE (warmup=0, gain_max=1, gate_low_only=0).  With the
-     scale game gone, the gain cap and the low-degree focus are no longer
-     needed; the gate trains at full strength from epoch 0, starting from the
-     exact LightGCN++ operating point (zero-init => alpha = a_base).
-
-  3. NORM AS INFORMATION, NOT FREEDOM (sd_use_rho=1).  The detached cross-layer
-     norm ratios rho_vk = log(||e_v^k|| / ||e_v^0||) are fed to the gate as
-     features, so it can see how "smoothed" each layer is for node v and set
-     the layer weights accordingly -- without being able to turn rho into a
-     scoring advantage through scale.
-
-  4. OPTIONAL DIRECTIONAL POOLING (sd_norm_layers=1).  Each layer is
-     L2-normalised before the weighted sum, making z_v = sum_k a_vk * e_v^k /
-     ||e_v^k|| a spherical convex combination.  Default is OFF because it
-     changes the layer-magnitude balance that LightGCN++'s gamma was calibrated
-     for; it is the stronger "pure direction" ablation.
-
-The mean-preserving projection and the smoothing / degree-decorrelation /
-entropy regularisers are kept, so the method remains a *node-adaptive
-redistribution* of a frozen global pooling budget, not a global layer-weight
-re-fit.
+The gate is full-strength from epoch 0 (warmup=0, gain_max=1, no low-degree
+restriction) and starts at the exact LightGCN++ operating point (zero-init =>
+alpha = a_base).  Mean-preserving projection + smoothing/decorrelation/entropy
+regularisers are kept, so it remains a *node-adaptive redistribution* of a
+frozen global pooling budget.
 """
 
 import torch
@@ -57,13 +40,11 @@ from dataloader import BasicDataset
 
 
 class AdaPoolSDLightGCN(AdaPoolLightGCN):
-    IMPL_VERSION = 'v8-sd'
+    IMPL_VERSION = 'v9-directau'
 
     def __init__(self, config: dict, dataset: BasicDataset):
         # Shallow-copy so we never mutate world.config.
         config = dict(config)
-        # SD operating point.  These intentionally OVERWRITE the v7 CLI
-        # defaults (which were tuned to fight the scale game, not to learn).
         config.update({
             'warmup': 0,            # gate active from epoch 0 (no inert warmup)
             'anneal': 1,
@@ -73,14 +54,22 @@ class AdaPoolSDLightGCN(AdaPoolLightGCN):
             'gate_low_only': 0,     # no low-degree restriction
             'focus_k': 0.0,
             'use_rho': int(config.get('sd_use_rho', 1)),
+            'au_gamma': float(config.get('sd_au_gamma', 0.3)),
         })
         super().__init__(config, dataset)
-        self.sd_norm_score = bool(config.get('sd_norm_score', 1))
+        self.sd_norm_score = bool(config.get('sd_norm_score', 0))
         self.sd_norm_layers = bool(config.get('sd_norm_layers', 0))
-        print(f"[AdaPoolSD] impl={self.IMPL_VERSION} warmup={self.warmup} "
-              f"gain_max={self.gain_max} z_scale={self.z_scale} d_max={self.d_max} "
-              f"use_rho={int(self.use_rho)} norm_score={int(self.sd_norm_score)} "
-              f"norm_layers={int(self.sd_norm_layers)}", flush=True)
+        self.sd_n_samples = int(config.get('sd_n_samples', 2048))
+        # Eval scoring must match the training objective.
+        self.cosine_eval = (self.au_gamma >= 0) or self.sd_norm_score
+        obj = (f"DirectAU(g={self.au_gamma:.2f},n={self.sd_n_samples})"
+               if self.au_gamma >= 0 else
+               f"BPR(cosine={int(self.sd_norm_score)})")
+        print(f"[AdaPoolSD] impl={self.IMPL_VERSION} objective={obj} "
+              f"warmup={self.warmup} gain_max={self.gain_max} "
+              f"z_scale={self.z_scale} d_max={self.d_max} "
+              f"use_rho={int(self.use_rho)} norm_layers={int(self.sd_norm_layers)}",
+              flush=True)
 
     # ------------------------------------------------------------------ #
     # Directional pooling: alpha picks the DIRECTION of z_v, not its norm.
@@ -137,14 +126,26 @@ class AdaPoolSDLightGCN(AdaPoolLightGCN):
         return users, items, _users, _items
 
     # ------------------------------------------------------------------ #
-    # Scale-invariant scoring (cosine).
+    # Uniformity over a random global sample of the embedding table.
+    # ------------------------------------------------------------------ #
+    def _uniformity_sample(self, U, I):
+        nu, ni = U.size(0), I.size(0)
+        N = nu + ni
+        n = min(self.sd_n_samples, N)
+        idx = torch.randperm(N, device=U.device)[:n]
+        mu = idx < nu
+        x = torch.cat([U[idx[mu]], I[idx[~mu] - nu]], dim=0)
+        return self._uniformity(x)
+
+    # ------------------------------------------------------------------ #
+    # Scale-invariant scoring (cosine) for evaluation.
     # ------------------------------------------------------------------ #
     def getUsersRating(self, users, all_users=None, all_items=None):
         if all_users is None or all_items is None:
             all_users, all_items, _, _ = self.computer()
         u = all_users[users.long()]
         i = all_items
-        if self.sd_norm_score:
+        if self.cosine_eval:
             u = nn.functional.normalize(u, dim=1)
             i = nn.functional.normalize(i, dim=1)
         return self.f(torch.matmul(u, i.t()))
@@ -153,7 +154,7 @@ class AdaPoolSDLightGCN(AdaPoolLightGCN):
         all_users, all_items, _, _ = self.computer()
         u = all_users[users]
         i = all_items[items]
-        if self.sd_norm_score:
+        if self.cosine_eval:
             u = nn.functional.normalize(u, dim=1)
             i = nn.functional.normalize(i, dim=1)
         return torch.sum(u * i, dim=1)
@@ -163,23 +164,20 @@ class AdaPoolSDLightGCN(AdaPoolLightGCN):
         users = users.long().to(device)
         pos = pos.long().to(device)
         neg = neg.long().to(device)
+
         if self.au_gamma >= 0:
-            # DirectAU-style objective (already scale-invariant): keep it as an
-            # ablation.  With cosine scoring the gate can also be trained under
-            # alignment + uniformity.
+            # DirectAU (alignment + uniformity), scale-invariant.
             all_users, all_items, _, _ = self.computer()
-            u = nn.functional.normalize(all_users[users], dim=1)
-            p = nn.functional.normalize(all_items[pos], dim=1)
-            align = (1.0 - (u * p).sum(dim=1)).mean()
-            uniform = 0.5 * (self._uniformity(u) + self._uniformity(p))
+            U = nn.functional.normalize(all_users, dim=1)
+            I = nn.functional.normalize(all_items, dim=1)
+            align = (1.0 - (U[users] * I[pos]).sum(dim=1)).mean()
+            uniform = self._uniformity_sample(U, I)
             g = self.au_gamma
             loss = (1.0 - g) * align + g * uniform
             return loss, torch.zeros((), device=device), self._gate_regularizers()
 
+        # ---- BPR fallback (exact LightGCN++ path when sd_norm_score=0) ----
         users_emb, pos_emb, neg_emb, _, _, _ = self.getEmbedding(users, pos, neg)
-        # L2 reg on the RAW ego embedding, exactly as LightGCN/LightGCN++: it
-        # keeps E0 non-degenerate (so its L2-normalised direction is defined)
-        # while no longer affecting the score through magnitude.
         e0 = torch.cat([self.embedding_user.weight, self.embedding_item.weight])
         u0 = e0[users]
         p0 = e0[self.num_users + pos]
@@ -197,7 +195,6 @@ class AdaPoolSDLightGCN(AdaPoolLightGCN):
 
     # ------------------------------------------------------------------ #
     # Self-test: baseline nesting at zero-init + score scale-invariance.
-    # (The parent's assertions assume inner-product scoring, so we override.)
     # ------------------------------------------------------------------ #
     def selftest(self):
         was_training = self.training

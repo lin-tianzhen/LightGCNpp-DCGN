@@ -120,7 +120,9 @@ config['cap_target_recall'] = args.cap_target_recall
 config['cap_target_ndcg'] = args.cap_target_ndcg
 config['cap_ckpt'] = args.cap_ckpt
 
-# v8: scale-decoupled node-adaptive pooling (AdaPool-SD)
+# v8/v9: scale-decoupled node-adaptive pooling (AdaPool-SD)
+config['sd_au_gamma'] = args.sd_au_gamma
+config['sd_n_samples'] = args.sd_n_samples
 config['sd_norm_score'] = args.sd_norm_score
 config['sd_norm_layers'] = args.sd_norm_layers
 config['sd_use_rho'] = args.sd_use_rho

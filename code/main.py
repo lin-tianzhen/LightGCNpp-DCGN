@@ -63,7 +63,8 @@ if world.args.model == 'adapool' and world.args.au_gamma >= 0:
 if world.args.model == 'adapool' and world.args.mask_rate > 0:
     config += f'_mask{world.args.mask_rate}'
 if world.args.model == 'adapoolsd':
-    config += (f'_sdns{world.args.sd_norm_score}_sdnl{world.args.sd_norm_layers}'
+    config += (f'_sdau{world.args.sd_au_gamma}_sdn{world.args.sd_n_samples}'
+               f'_sdns{world.args.sd_norm_score}_sdnl{world.args.sd_norm_layers}'
                f'_sdrho{world.args.sd_use_rho}_nl{world.args.layer}')
 
 log_path = f'logs/{config}.txt'
