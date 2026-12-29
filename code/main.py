@@ -158,6 +158,9 @@ for epoch in range(world.TRAIN_epochs):
             best_test_ndcg = test_results['ndcg'][0]
             cprint(f'BEST-TEST ndcg20={best_test_ndcg:.6f} '
                    + ' '.join(map(str, test_log)) + '\n')
+            with open(log_path, 'a') as f:
+                f.write(f'BEST-TEST ndcg20={best_test_ndcg:.6f} '
+                   + ' '.join(map(str, test_log)) + '\n')
 
         if valid_results['ndcg'][0] > best_valid:
             best_valid = valid_results['ndcg'][0]
