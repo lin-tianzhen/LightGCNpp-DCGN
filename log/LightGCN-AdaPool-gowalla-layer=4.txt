@@ -1,3 +1,4 @@
+
 PS D:\AI-ltz\LightGCNpp-DCGN\code> python main.py --dataset="gowalla" --alpha 0.6 --beta -0.1 --gamma 0.2    --model="adapool" --layer 4                                                                     
 Cpp extension not loaded                                                                                  
 >>SEED: 2020
@@ -382,4 +383,2386 @@ EPOCH[125/2000] loss0.013-|Sample:3.87|
 [TEST]
 {'precision': array([0.05238462, 0.03733254]), 'recall': array([0.16952625, 0.23932295]), 'ndcg': array([0.1434039 , 0.16549244])}
 BEST-TEST ndcg20=0.143404 0.14340389870068268 0.1654924421921207 0.16952625062930932 0.23932295328823563 0.05238462053720945 0.037332540692611674
+EPOCH[126/2000] loss0.013-|Sample:3.93|
+EPOCH[127/2000] loss0.013-|Sample:3.96|
+EPOCH[128/2000] loss0.013-|Sample:3.92|
+EPOCH[129/2000] loss0.013-|Sample:3.75|
+EPOCH[130/2000] loss0.013-|Sample:3.99|
+[VALIDATION]
+{'precision': array([0.022957  , 0.01690083]), 'recall': array([0.18987113, 0.27321063]), 'ndcg': array([0.10491238, 0.12576189])}
+[TEST]
+{'precision': array([0.05254203, 0.03743469]), 'recall': array([0.17000782, 0.24001164]), 'ndcg': array([0.14380538, 0.16595558])}
+BEST-TEST ndcg20=0.143805 0.14380538090123293 0.16595557697666427 0.17000782353111374 0.2400116416740883 0.05254203228615448 0.03743469087011855
+
+EPOCH[131/2000] loss0.013-|Sample:3.97|
+EPOCH[132/2000] loss0.013-|Sample:3.99|
+EPOCH[133/2000] loss0.013-|Sample:3.88|
+EPOCH[134/2000] loss0.013-|Sample:3.87|
+EPOCH[135/2000] loss0.013-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02303235, 0.01690837]), 'recall': array([0.19023066, 0.27396434]), 'ndcg': array([0.10540277, 0.12632807])}
+[TEST]
+{'precision': array([0.05255208, 0.03746986]), 'recall': array([0.17034803, 0.24029069]), 'ndcg': array([0.14379439, 0.16594987])}
+EPOCH[136/2000] loss0.013-|Sample:4.02|
+EPOCH[137/2000] loss0.013-|Sample:3.91|
+EPOCH[138/2000] loss0.013-|Sample:4.10|
+EPOCH[139/2000] loss0.013-|Sample:3.84|
+EPOCH[140/2000] loss0.013-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02314623, 0.01695107]), 'recall': array([0.19127543, 0.2740882 ]), 'ndcg': array([0.10583733, 0.12659458])}
+[TEST]
+{'precision': array([0.05279155, 0.03754186]), 'recall': array([0.17105674, 0.24045632]), 'ndcg': array([0.14433465, 0.16630146])}
+BEST-TEST ndcg20=0.144335 0.14433465150597033 0.16630146489147704 0.1710567436053799 0.24045632354190913 0.05279154665416305 0.03754186482684709
+
+EPOCH[141/2000] loss0.013-|Sample:4.10|
+EPOCH[142/2000] loss0.013-|Sample:3.90|
+EPOCH[143/2000] loss0.013-|Sample:3.91|
+EPOCH[144/2000] loss0.013-|Sample:3.91|
+EPOCH[145/2000] loss0.013-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02308427, 0.01700131]), 'recall': array([0.19119074, 0.27498551]), 'ndcg': array([0.10589098, 0.12689174])}
+[TEST]
+{'precision': array([0.05281164, 0.03755359]), 'recall': array([0.17114914, 0.2408813 ]), 'ndcg': array([0.1442452 , 0.16628784])}
+EPOCH[146/2000] loss0.013-|Sample:3.89|
+EPOCH[147/2000] loss0.013-|Sample:4.03|
+EPOCH[148/2000] loss0.013-|Sample:3.84|
+EPOCH[149/2000] loss0.012-|Sample:3.92|
+EPOCH[150/2000] loss0.012-|Sample:4.11|
+[VALIDATION]
+{'precision': array([0.02318139, 0.0169787 ]), 'recall': array([0.19183292, 0.27423684]), 'ndcg': array([0.10646939, 0.12715022])}
+[TEST]
+{'precision': array([0.05292719, 0.03765992]), 'recall': array([0.17125359, 0.24113961]), 'ndcg': array([0.14484946, 0.16696606])}
+BEST-TEST ndcg20=0.144849 0.14484945716495295 0.1669660593383486 0.17125358795666945 0.24113960920757993 0.052927188693147546 0.0376599236385558
+
+[AdaPoolDiag ep151] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=4.031 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[151/2000] loss0.013-|Sample:3.84|
+EPOCH[152/2000] loss0.013-|Sample:3.89|
+EPOCH[153/2000] loss0.012-|Sample:3.89|
+EPOCH[154/2000] loss0.012-|Sample:4.04|
+EPOCH[155/2000] loss0.012-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.0232668 , 0.01715202]), 'recall': array([0.19210122, 0.27648073]), 'ndcg': array([0.1068339 , 0.12801536])}
+[TEST]
+{'precision': array([0.05307288, 0.03760466]), 'recall': array([0.17172921, 0.24072217]), 'ndcg': array([0.1447971 , 0.16660698])}
+EPOCH[156/2000] loss0.012-|Sample:3.90|
+EPOCH[157/2000] loss0.012-|Sample:3.87|
+EPOCH[158/2000] loss0.012-|Sample:3.77|
+EPOCH[159/2000] loss0.012-|Sample:3.85|
+EPOCH[160/2000] loss0.012-|Sample:4.03|
+[VALIDATION]
+{'precision': array([0.02325005, 0.01713862]), 'recall': array([0.19244565, 0.27630724]), 'ndcg': array([0.10695648, 0.12803868])}
+[TEST]
+{'precision': array([0.05315996, 0.03763732]), 'recall': array([0.17217759, 0.24141196]), 'ndcg': array([0.14522848, 0.1670943 ])}
+BEST-TEST ndcg20=0.145228 0.14522847537597444 0.16709430084851004 0.1721775939118495 0.24141196062782377 0.053159957130417324 0.0376373166320584
+
+EPOCH[161/2000] loss0.012-|Sample:3.89|
+EPOCH[162/2000] loss0.012-|Sample:3.90|
+EPOCH[163/2000] loss0.012-|Sample:3.88|
+EPOCH[164/2000] loss0.012-|Sample:3.94|
+EPOCH[165/2000] loss0.012-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.02338737, 0.0170976 ]), 'recall': array([0.19285369, 0.27707704]), 'ndcg': array([0.10698431, 0.12801313])}
+[TEST]
+{'precision': array([0.05292216, 0.03757284]), 'recall': array([0.17166532, 0.24160021]), 'ndcg': array([0.14494213, 0.16705326])}
+EPOCH[166/2000] loss0.012-|Sample:4.04|
+EPOCH[167/2000] loss0.012-|Sample:3.86|
+EPOCH[168/2000] loss0.012-|Sample:4.03|
+EPOCH[169/2000] loss0.012-|Sample:3.85|
+EPOCH[170/2000] loss0.012-|Sample:3.95|
+[VALIDATION]
+{'precision': array([0.02343593, 0.01714532]), 'recall': array([0.19370439, 0.27664511]), 'ndcg': array([0.10732394, 0.12815852])}
+[TEST]
+{'precision': array([0.05321187, 0.03770011]), 'recall': array([0.17225869, 0.24163464]), 'ndcg': array([0.14562445, 0.16752836])}
+BEST-TEST ndcg20=0.145624 0.14562444823301376 0.16752836295756957 0.17225868836076544 0.2416346359268711 0.05321186951570766 0.03770011387232905
+
+EPOCH[171/2000] loss0.012-|Sample:3.98|
+EPOCH[172/2000] loss0.012-|Sample:3.93|
+EPOCH[173/2000] loss0.012-|Sample:3.92|
+EPOCH[174/2000] loss0.012-|Sample:3.81|
+EPOCH[175/2000] loss0.012-|Sample:4.01|
+[VALIDATION]
+{'precision': array([0.02344933, 0.01717546]), 'recall': array([0.19371044, 0.27701881]), 'ndcg': array([0.10766944, 0.12860188])}
+[TEST]
+{'precision': array([0.05296236, 0.03760299]), 'recall': array([0.17177205, 0.24146327]), 'ndcg': array([0.14505401, 0.1670695 ])}
+EPOCH[176/2000] loss0.012-|Sample:3.99|
+EPOCH[177/2000] loss0.012-|Sample:3.93|
+EPOCH[178/2000] loss0.012-|Sample:3.97|
+EPOCH[179/2000] loss0.012-|Sample:3.99|
+EPOCH[180/2000] loss0.012-|Sample:4.05|
+[VALIDATION]
+{'precision': array([0.02351799, 0.01723826]), 'recall': array([0.19524421, 0.27835471]), 'ndcg': array([0.1079862 , 0.12890918])}
+[TEST]
+{'precision': array([0.05298245, 0.0376415 ]), 'recall': array([0.17195997, 0.24163293]), 'ndcg': array([0.14516498, 0.16719832])}
+EPOCH[181/2000] loss0.012-|Sample:3.93|
+EPOCH[182/2000] loss0.012-|Sample:3.89|
+EPOCH[183/2000] loss0.012-|Sample:4.01|
+EPOCH[184/2000] loss0.012-|Sample:3.81|
+EPOCH[185/2000] loss0.012-|Sample:3.92|
+[VALIDATION]
+{'precision': array([0.02349622, 0.01728599]), 'recall': array([0.194947  , 0.27909474]), 'ndcg': array([0.10808225, 0.1292465 ])}
+[TEST]
+{'precision': array([0.05311474, 0.03770765]), 'recall': array([0.1725982 , 0.24217754]), 'ndcg': array([0.14562974, 0.16761483])}
+BEST-TEST ndcg20=0.145630 0.1456297378057844 0.1676148328062711 0.17259819974949628 0.2421775409662693 0.05311474311742243 0.037707649541161514
+
+EPOCH[186/2000] loss0.012-|Sample:3.92|
+EPOCH[187/2000] loss0.012-|Sample:4.02|
+EPOCH[188/2000] loss0.012-|Sample:3.99|
+EPOCH[189/2000] loss0.012-|Sample:4.04|
+EPOCH[190/2000] loss0.012-|Sample:4.00|
+[VALIDATION]
+{'precision': array([0.02363688, 0.01730357]), 'recall': array([0.1952774 , 0.27909866]), 'ndcg': array([0.10854778, 0.1295937 ])}
+[TEST]
+{'precision': array([0.05316163, 0.03774533]), 'recall': array([0.17216436, 0.24155793]), 'ndcg': array([0.14555224, 0.16751562])}
+EPOCH[191/2000] loss0.012-|Sample:4.07|
+EPOCH[192/2000] loss0.012-|Sample:4.32|
+EPOCH[193/2000] loss0.012-|Sample:3.80|
+EPOCH[194/2000] loss0.012-|Sample:3.96|
+EPOCH[195/2000] loss0.012-|Sample:3.99|
+[VALIDATION]
+{'precision': array([0.02353138, 0.01727761]), 'recall': array([0.1947952, 0.2782811]), 'ndcg': array([0.10817556, 0.12922636])}
+[TEST]
+{'precision': array([0.05323866, 0.03772774]), 'recall': array([0.17224893, 0.24134913]), 'ndcg': array([0.14551485, 0.16733742])}
+EPOCH[196/2000] loss0.012-|Sample:3.86|
+EPOCH[197/2000] loss0.012-|Sample:3.98|
+EPOCH[198/2000] loss0.012-|Sample:4.01|
+EPOCH[199/2000] loss0.012-|Sample:3.89|
+EPOCH[200/2000] loss0.012-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02357325, 0.0173019 ]), 'recall': array([0.19507633, 0.27888754]), 'ndcg': array([0.10847707, 0.12955337])}
+[TEST]
+{'precision': array([0.0532035 , 0.03763397]), 'recall': array([0.17267747, 0.24075984]), 'ndcg': array([0.14559445, 0.16716189])}
+[AdaPoolDiag ep201] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=4.478 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[201/2000] loss0.012-|Sample:3.94|
+EPOCH[202/2000] loss0.011-|Sample:3.85|
+EPOCH[203/2000] loss0.012-|Sample:3.94|
+EPOCH[204/2000] loss0.011-|Sample:4.04|
+EPOCH[205/2000] loss0.012-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.0236821 , 0.01736134]), 'recall': array([0.19586976, 0.27968661]), 'ndcg': array([0.1088556 , 0.12994256])}
+[TEST]
+{'precision': array([0.0532889 , 0.03786339]), 'recall': array([0.17278568, 0.24253946]), 'ndcg': array([0.14592941, 0.16798735])}
+BEST-TEST ndcg20=0.145929 0.14592941445863014 0.1679873529515206 0.17278568225682653 0.24253945745679814 0.053288900797106305 0.03786338669703264
+
+EPOCH[206/2000] loss0.011-|Sample:4.00|
+EPOCH[207/2000] loss0.011-|Sample:3.93|
+EPOCH[208/2000] loss0.011-|Sample:3.91|
+EPOCH[209/2000] loss0.012-|Sample:3.90|
+EPOCH[210/2000] loss0.011-|Sample:3.97|
+[VALIDATION]
+{'precision': array([0.02368712, 0.01738144]), 'recall': array([0.19513692, 0.27935582]), 'ndcg': array([0.10896557, 0.13014835])}
+[TEST]
+{'precision': array([0.05333077, 0.03783492]), 'recall': array([0.17291139, 0.24230318]), 'ndcg': array([0.1459212 , 0.16786015])}
+EPOCH[211/2000] loss0.011-|Sample:3.93|
+EPOCH[212/2000] loss0.011-|Sample:3.80|
+EPOCH[213/2000] loss0.011-|Sample:3.99|
+EPOCH[214/2000] loss0.011-|Sample:3.84|
+EPOCH[215/2000] loss0.011-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02372229, 0.01732199]), 'recall': array([0.19565593, 0.2787775 ]), 'ndcg': array([0.10885002, 0.12975877])}
+[TEST]
+{'precision': array([0.05325876, 0.03778719]), 'recall': array([0.17279496, 0.24220121]), 'ndcg': array([0.14634023, 0.1683108 ])}
+BEST-TEST ndcg20=0.146340 0.14634023209833008 0.16831079819821257 0.17279496116776194 0.2422012115920366 0.05325875812177644 0.03778719271217095
+
+EPOCH[216/2000] loss0.011-|Sample:3.91|
+EPOCH[217/2000] loss0.011-|Sample:3.88|
+EPOCH[218/2000] loss0.011-|Sample:3.91|
+EPOCH[219/2000] loss0.011-|Sample:3.77|
+EPOCH[220/2000] loss0.011-|Sample:3.95|
+[VALIDATION]
+{'precision': array([0.02373401, 0.01742749]), 'recall': array([0.19560336, 0.28039034]), 'ndcg': array([0.1092381 , 0.13053374])}
+[TEST]
+{'precision': array([0.05335086, 0.03777882]), 'recall': array([0.17297012, 0.24200437]), 'ndcg': array([0.14628728, 0.16810473])}
+EPOCH[221/2000] loss0.011-|Sample:4.00|
+EPOCH[222/2000] loss0.011-|Sample:3.93|
+EPOCH[223/2000] loss0.011-|Sample:3.92|
+EPOCH[224/2000] loss0.011-|Sample:3.90|
+EPOCH[225/2000] loss0.011-|Sample:4.06|
+[VALIDATION]
+{'precision': array([0.02371894, 0.01739986]), 'recall': array([0.19562993, 0.27996591]), 'ndcg': array([0.10916324, 0.13035767])}
+[TEST]
+{'precision': array([0.05338938, 0.03781734]), 'recall': array([0.17314877, 0.24227998]), 'ndcg': array([0.14637791, 0.16822912])}
+BEST-TEST ndcg20=0.146378 0.14637790509532214 0.16822911603284668 0.17314876506896326 0.2422799846876999 0.053389376381539316 0.03781733538750081
+
+EPOCH[226/2000] loss0.011-|Sample:3.94|
+EPOCH[227/2000] loss0.011-|Sample:4.01|
+EPOCH[228/2000] loss0.011-|Sample:4.11|
+EPOCH[229/2000] loss0.011-|Sample:3.88|
+EPOCH[230/2000] loss0.011-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.02385123, 0.01744591]), 'recall': array([0.19654431, 0.28061172]), 'ndcg': array([0.1095812 , 0.13069295])}
+[TEST]
+{'precision': array([0.05358195, 0.03788097]), 'recall': array([0.17352751, 0.2427854 ]), 'ndcg': array([0.14670666, 0.16855456])}
+BEST-TEST ndcg20=0.146707 0.14670666047211034 0.16855455509079842 0.17352750902326342 0.24278540015806066 0.05358195458503584 0.03788096992430836
+EPOCH[231/2000] loss0.011-|Sample:4.04|
+EPOCH[232/2000] loss0.011-|Sample:4.12|
+EPOCH[233/2000] loss0.011-|Sample:3.94|
+EPOCH[234/2000] loss0.011-|Sample:3.96|
+EPOCH[235/2000] loss0.011-|Sample:4.08|
+[VALIDATION]
+{'precision': array([0.0237675 , 0.01743335]), 'recall': array([0.19659767, 0.28109081]), 'ndcg': array([0.10939679, 0.13061691])}
+[TEST]
+{'precision': array([0.05365229, 0.03795465]), 'recall': array([0.17359603, 0.24304138]), 'ndcg': array([0.14678588, 0.16868116])}
+BEST-TEST ndcg20=0.146786 0.1467858838487379 0.16868115774101242 0.17359602980616576 0.24304137777684745 0.05365228749413892 0.03795465201955925
+
+EPOCH[236/2000] loss0.011-|Sample:4.06|
+EPOCH[237/2000] loss0.011-|Sample:4.02|
+EPOCH[238/2000] loss0.011-|Sample:3.82|
+EPOCH[239/2000] loss0.011-|Sample:3.88|
+EPOCH[240/2000] loss0.011-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.02384453, 0.01747438]), 'recall': array([0.1968109 , 0.28159936]), 'ndcg': array([0.10967971, 0.13095178])}
+[TEST]
+{'precision': array([0.05343459, 0.0378793 ]), 'recall': array([0.17309123, 0.24304311]), 'ndcg': array([0.14642481, 0.16848417])}
+EPOCH[241/2000] loss0.011-|Sample:3.95|
+EPOCH[242/2000] loss0.011-|Sample:4.04|
+EPOCH[243/2000] loss0.011-|Sample:3.89|
+EPOCH[244/2000] loss0.011-|Sample:3.89|
+EPOCH[245/2000] loss0.011-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.0238596 , 0.01755978]), 'recall': array([0.19742423, 0.28231767]), 'ndcg': array([0.10988067, 0.13127506])}
+[TEST]
+{'precision': array([0.05339607, 0.0379446 ]), 'recall': array([0.17296931, 0.24361   ]), 'ndcg': array([0.14637951, 0.16867227])}
+EPOCH[246/2000] loss0.011-|Sample:3.97|
+EPOCH[247/2000] loss0.011-|Sample:3.95|
+EPOCH[248/2000] loss0.011-|Sample:3.87|
+EPOCH[249/2000] loss0.011-|Sample:3.89|
+EPOCH[250/2000] loss0.011-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02383951, 0.01749447]), 'recall': array([0.19683514, 0.28179   ]), 'ndcg': array([0.10982917, 0.13116527])}
+[TEST]
+{'precision': array([0.05344464, 0.03794042]), 'recall': array([0.17326861, 0.24338075]), 'ndcg': array([0.14638808, 0.16854778])}
+[AdaPoolDiag ep251] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=4.743 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[251/2000] loss0.011-|Sample:3.99|
+EPOCH[252/2000] loss0.011-|Sample:3.89|
+EPOCH[253/2000] loss0.011-|Sample:4.11|
+EPOCH[254/2000] loss0.011-|Sample:3.94|
+EPOCH[255/2000] loss0.011-|Sample:4.00|
+[VALIDATION]
+{'precision': array([0.02389812, 0.01755643]), 'recall': array([0.19728815, 0.28215966]), 'ndcg': array([0.10985554, 0.13121606])}
+[TEST]
+{'precision': array([0.05363219, 0.03800573]), 'recall': array([0.17370922, 0.24372604]), 'ndcg': array([0.14685935, 0.16895654])}
+BEST-TEST ndcg20=0.146859 0.14685935291931373 0.16895654449135977 0.17370922358187313 0.2437260371602247 0.05363219237725231 0.038005727108312674
+
+EPOCH[256/2000] loss0.011-|Sample:4.00|
+EPOCH[257/2000] loss0.011-|Sample:3.87|
+EPOCH[258/2000] loss0.011-|Sample:4.02|
+EPOCH[259/2000] loss0.011-|Sample:3.92|
+EPOCH[260/2000] loss0.011-|Sample:3.97|
+[VALIDATION]
+{'precision': array([0.0239718 , 0.01755811]), 'recall': array([0.19819544, 0.28253532]), 'ndcg': array([0.11025639, 0.13146476])}
+[TEST]
+{'precision': array([0.05354846, 0.03794544]), 'recall': array([0.17399634, 0.24365784]), 'ndcg': array([0.14676601, 0.16879064])}
+EPOCH[261/2000] loss0.011-|Sample:3.91|
+EPOCH[262/2000] loss0.011-|Sample:4.00|
+EPOCH[263/2000] loss0.011-|Sample:3.91|
+EPOCH[264/2000] loss0.011-|Sample:3.86|
+EPOCH[265/2000] loss0.011-|Sample:4.04|
+[VALIDATION]
+{'precision': array([0.02395505, 0.01757318]), 'recall': array([0.19756925, 0.28277778]), 'ndcg': array([0.11013627, 0.13155065])}
+[TEST]
+{'precision': array([0.05344966, 0.03789855]), 'recall': array([0.17308409, 0.24252302]), 'ndcg': array([0.14646074, 0.16841145])}
+EPOCH[266/2000] loss0.011-|Sample:3.90|
+EPOCH[267/2000] loss0.011-|Sample:3.89|
+EPOCH[268/2000] loss0.011-|Sample:4.00|
+EPOCH[269/2000] loss0.011-|Sample:3.86|
+EPOCH[270/2000] loss0.011-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02403543, 0.01759746]), 'recall': array([0.19822868, 0.28295819]), 'ndcg': array([0.11049113, 0.13179123])}
+[TEST]
+{'precision': array([0.05348148, 0.03794042]), 'recall': array([0.17338606, 0.2432981 ]), 'ndcg': array([0.14658507, 0.16866336])}
+EPOCH[271/2000] loss0.011-|Sample:3.91|
+EPOCH[272/2000] loss0.011-|Sample:3.94|
+EPOCH[273/2000] loss0.011-|Sample:4.01|
+EPOCH[274/2000] loss0.011-|Sample:3.83|
+EPOCH[275/2000] loss0.011-|Sample:3.83|
+[VALIDATION]
+{'precision': array([0.02403376, 0.01759244]), 'recall': array([0.19832941, 0.28253221]), 'ndcg': array([0.11051645, 0.13171748])}
+[TEST]
+{'precision': array([0.05373937, 0.03802247]), 'recall': array([0.17430502, 0.24370453]), 'ndcg': array([0.14726938, 0.16919192])}
+BEST-TEST ndcg20=0.147269 0.1472693825367956 0.1691919226406964 0.17430502128184377 0.24370453111251544 0.05373936633398082 0.038022473039051506
+
+EPOCH[276/2000] loss0.011-|Sample:3.93|
+EPOCH[277/2000] loss0.011-|Sample:3.93|
+EPOCH[278/2000] loss0.011-|Sample:4.02|
+EPOCH[279/2000] loss0.011-|Sample:3.98|
+EPOCH[280/2000] loss0.011-|Sample:3.87|
+[VALIDATION]
+{'precision': array([0.02406725, 0.01761002]), 'recall': array([0.19870687, 0.28363328]), 'ndcg': array([0.11060251, 0.1319373 ])}
+[TEST]
+{'precision': array([0.05365229, 0.03800154]), 'recall': array([0.17408976, 0.24350066]), 'ndcg': array([0.14694816, 0.16889357])}
+EPOCH[281/2000] loss0.011-|Sample:3.97|
+EPOCH[282/2000] loss0.011-|Sample:3.97|
+EPOCH[283/2000] loss0.011-|Sample:3.85|
+EPOCH[284/2000] loss0.011-|Sample:3.93|
+EPOCH[285/2000] loss0.011-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.0240907 , 0.01754053]), 'recall': array([0.19896472, 0.28224445]), 'ndcg': array([0.11048867, 0.13143269])}
+[TEST]
+{'precision': array([0.0537109 , 0.03810202]), 'recall': array([0.17424189, 0.24413076]), 'ndcg': array([0.14714136, 0.16923414])}
+EPOCH[286/2000] loss0.011-|Sample:3.76|
+EPOCH[287/2000] loss0.011-|Sample:3.96|
+EPOCH[288/2000] loss0.011-|Sample:3.96|
+EPOCH[289/2000] loss0.011-|Sample:3.93|
+EPOCH[290/2000] loss0.011-|Sample:4.10|
+[VALIDATION]
+{'precision': array([0.02405218, 0.01753634]), 'recall': array([0.19847374, 0.28215834]), 'ndcg': array([0.11050385, 0.13153483])}
+[TEST]
+{'precision': array([0.05370085, 0.03804089]), 'recall': array([0.17420483, 0.2441516 ]), 'ndcg': array([0.14718796, 0.16927116])}
+EPOCH[291/2000] loss0.011-|Sample:4.02|
+EPOCH[292/2000] loss0.011-|Sample:3.87|
+EPOCH[293/2000] loss0.011-|Sample:3.79|
+EPOCH[294/2000] loss0.011-|Sample:3.95|
+EPOCH[295/2000] loss0.011-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02410912, 0.01754974]), 'recall': array([0.19915673, 0.28117724]), 'ndcg': array([0.11072717, 0.13144771])}
+[TEST]
+{'precision': array([0.05398888, 0.03818323]), 'recall': array([0.17479319, 0.24450573]), 'ndcg': array([0.14749117, 0.1694916 ])}
+BEST-TEST ndcg20=0.147491 0.1474911656589316 0.16949160481582523 0.17479319223174294 0.24450572788806887 0.05398888070198944 0.0381832339741443
+
+EPOCH[296/2000] loss0.011-|Sample:3.87|
+EPOCH[297/2000] loss0.011-|Sample:3.86|
+EPOCH[298/2000] loss0.011-|Sample:3.91|
+EPOCH[299/2000] loss0.011-|Sample:3.92|
+EPOCH[300/2000] loss0.011-|Sample:3.89|
+[Calib] ep300 gamma=0.200 eta=+0.000 applied=0 val recall@20 0.20750->0.20750 ndcg@20 0.11801->0.11801 gain=+0.00000 on 3000 val users
+[VALIDATION]
+{'precision': array([0.02410744, 0.01756564]), 'recall': array([0.19796524, 0.28215882]), 'ndcg': array([0.11068137, 0.1318131 ])}
+[TEST]
+{'precision': array([0.05366736, 0.03810118]), 'recall': array([0.17409893, 0.24456667]), 'ndcg': array([0.14709346, 0.16937733])}
+[AdaPoolDiag ep301] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=4.901 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[301/2000] loss0.011-|Sample:3.98|
+EPOCH[302/2000] loss0.011-|Sample:3.91|
+EPOCH[303/2000] loss0.011-|Sample:3.86|
+EPOCH[304/2000] loss0.011-|Sample:3.95|
+EPOCH[305/2000] loss0.011-|Sample:3.87|
+[VALIDATION]
+{'precision': array([0.02415266, 0.01761086]), 'recall': array([0.19866042, 0.2825967 ]), 'ndcg': array([0.11088679, 0.13198362])}
+[TEST]
+{'precision': array([0.05371257, 0.03814807]), 'recall': array([0.17430995, 0.24477377]), 'ndcg': array([0.14710658, 0.16939935])}
+EPOCH[306/2000] loss0.011-|Sample:3.95|
+EPOCH[307/2000] loss0.011-|Sample:3.94|
+EPOCH[308/2000] loss0.011-|Sample:3.85|
+EPOCH[309/2000] loss0.011-|Sample:3.84|
+EPOCH[310/2000] loss0.011-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.02412586, 0.01761002]), 'recall': array([0.19855534, 0.28318696]), 'ndcg': array([0.1110285 , 0.13227016])}
+[TEST]
+{'precision': array([0.05379128, 0.03807857]), 'recall': array([0.17434486, 0.24446968]), 'ndcg': array([0.14717059, 0.16931375])}
+EPOCH[311/2000] loss0.011-|Sample:4.10|
+EPOCH[312/2000] loss0.011-|Sample:3.92|
+EPOCH[313/2000] loss0.011-|Sample:3.87|
+EPOCH[314/2000] loss0.011-|Sample:3.92|
+EPOCH[315/2000] loss0.011-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.02426318, 0.01767198]), 'recall': array([0.19959959, 0.28352669]), 'ndcg': array([0.11120556, 0.13228453])}
+[TEST]
+{'precision': array([0.05370085, 0.03814221]), 'recall': array([0.1742079 , 0.24477762]), 'ndcg': array([0.14693441, 0.16924773])}
+EPOCH[316/2000] loss0.011-|Sample:3.85|
+EPOCH[317/2000] loss0.011-|Sample:4.16|
+EPOCH[318/2000] loss0.011-|Sample:4.07|
+EPOCH[319/2000] loss0.011-|Sample:3.85|
+EPOCH[320/2000] loss0.011-|Sample:3.92|
+[VALIDATION]
+{'precision': array([0.02411916, 0.01765523]), 'recall': array([0.1988722 , 0.28370559]), 'ndcg': array([0.11095227, 0.1322766 ])}
+[TEST]
+{'precision': array([0.05375946, 0.03810453]), 'recall': array([0.17443958, 0.24424949]), 'ndcg': array([0.14714945, 0.16921231])}
+EPOCH[321/2000] loss0.011-|Sample:3.89|
+EPOCH[322/2000] loss0.011-|Sample:3.95|
+EPOCH[323/2000] loss0.011-|Sample:3.91|
+EPOCH[324/2000] loss0.011-|Sample:3.91|
+EPOCH[325/2000] loss0.011-|Sample:3.87|
+[VALIDATION]
+{'precision': array([0.02415433, 0.017641  ]), 'recall': array([0.19866684, 0.28301855]), 'ndcg': array([0.11077258, 0.13199895])}
+[TEST]
+{'precision': array([0.05372932, 0.03812127]), 'recall': array([0.17408175, 0.24432626]), 'ndcg': array([0.14680059, 0.1689904 ])}
+EPOCH[326/2000] loss0.011-|Sample:3.83|
+EPOCH[327/2000] loss0.011-|Sample:4.07|
+EPOCH[328/2000] loss0.011-|Sample:3.81|
+EPOCH[329/2000] loss0.011-|Sample:3.82|
+EPOCH[330/2000] loss0.011-|Sample:4.03|
+[VALIDATION]
+{'precision': array([0.02421629, 0.01769208]), 'recall': array([0.19967815, 0.28401867]), 'ndcg': array([0.11125155, 0.13245576])}
+[TEST]
+{'precision': array([0.05383984, 0.03811206]), 'recall': array([0.17479438, 0.24440754]), 'ndcg': array([0.14736076, 0.16936798])}
+EPOCH[331/2000] loss0.011-|Sample:3.79|
+EPOCH[332/2000] loss0.010-|Sample:4.11|
+EPOCH[333/2000] loss0.011-|Sample:4.01|
+EPOCH[334/2000] loss0.011-|Sample:3.99|
+EPOCH[335/2000] loss0.011-|Sample:3.95|
+[VALIDATION]
+{'precision': array([0.02419117, 0.0177105 ]), 'recall': array([0.19912291, 0.2845536 ]), 'ndcg': array([0.11128876, 0.13272558])}
+[TEST]
+{'precision': array([0.05358698, 0.03804089]), 'recall': array([0.17412842, 0.24411522]), 'ndcg': array([0.14690914, 0.1690645 ])}
+EPOCH[336/2000] loss0.011-|Sample:3.92|
+EPOCH[337/2000] loss0.011-|Sample:3.87|
+EPOCH[338/2000] loss0.011-|Sample:3.98|
+EPOCH[339/2000] loss0.011-|Sample:3.89|
+EPOCH[340/2000] loss0.011-|Sample:3.97|
+[VALIDATION]
+{'precision': array([0.02413926, 0.01768454]), 'recall': array([0.19853294, 0.28403876]), 'ndcg': array([0.11120527, 0.13268299])}
+[TEST]
+{'precision': array([0.05388506, 0.03811876]), 'recall': array([0.17475798, 0.24442014]), 'ndcg': array([0.14732493, 0.16929695])}
+EPOCH[341/2000] loss0.011-|Sample:3.91|
+EPOCH[342/2000] loss0.011-|Sample:3.96|
+EPOCH[343/2000] loss0.011-|Sample:3.88|
+EPOCH[344/2000] loss0.010-|Sample:4.08|
+EPOCH[345/2000] loss0.011-|Sample:3.93|
+[VALIDATION]
+{'precision': array([0.0241761 , 0.01767784]), 'recall': array([0.19925708, 0.28472122]), 'ndcg': array([0.11172769, 0.13313854])}
+[TEST]
+{'precision': array([0.05370085, 0.03807857]), 'recall': array([0.17453745, 0.24436997]), 'ndcg': array([0.14708191, 0.16918591])}
+EPOCH[346/2000] loss0.011-|Sample:3.99|
+EPOCH[347/2000] loss0.011-|Sample:3.93|
+EPOCH[348/2000] loss0.010-|Sample:4.02|
+EPOCH[349/2000] loss0.011-|Sample:3.94|
+EPOCH[350/2000] loss0.011-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.0241962 , 0.01774231]), 'recall': array([0.19883262, 0.28487561]), 'ndcg': array([0.11154259, 0.13310656])}
+[TEST]
+{'precision': array([0.0539018 , 0.03811123]), 'recall': array([0.17496099, 0.24424031]), 'ndcg': array([0.14742418, 0.16930898])}
+[AdaPoolDiag ep351] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.001 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[351/2000] loss0.011-|Sample:3.84|
+EPOCH[352/2000] loss0.011-|Sample:3.87|
+EPOCH[353/2000] loss0.011-|Sample:4.00|
+EPOCH[354/2000] loss0.010-|Sample:3.80|
+EPOCH[355/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.0241694 , 0.01769794]), 'recall': array([0.19914859, 0.28458573]), 'ndcg': array([0.11137487, 0.1328298 ])}
+[TEST]
+{'precision': array([0.05411113, 0.03814053]), 'recall': array([0.1754276 , 0.24461201]), 'ndcg': array([0.14773868, 0.16953012])}
+BEST-TEST ndcg20=0.147739 0.14773867924201883 0.16953011530726514 0.17542759613386344 0.24461201268275518 0.05411112599638287 0.038140531850760294
+
+EPOCH[356/2000] loss0.010-|Sample:3.92|
+EPOCH[357/2000] loss0.011-|Sample:3.84|
+EPOCH[358/2000] loss0.011-|Sample:4.05|
+EPOCH[359/2000] loss0.010-|Sample:3.95|
+EPOCH[360/2000] loss0.011-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02417108, 0.01778836]), 'recall': array([0.19968295, 0.28577698]), 'ndcg': array([0.11163255, 0.1332858 ])}
+[TEST]
+{'precision': array([0.05405252, 0.03810704]), 'recall': array([0.17517665, 0.24435919]), 'ndcg': array([0.14785374, 0.16962899])}
+BEST-TEST ndcg20=0.147854 0.14785374073814775 0.16962899188165634 0.17517665365314247 0.24435918994246136 0.05405251523879696 0.038107039989282596
+
+EPOCH[361/2000] loss0.011-|Sample:3.93|
+EPOCH[362/2000] loss0.011-|Sample:3.84|
+EPOCH[363/2000] loss0.011-|Sample:4.07|
+EPOCH[364/2000] loss0.011-|Sample:3.86|
+EPOCH[365/2000] loss0.011-|Sample:3.87|
+[VALIDATION]
+{'precision': array([0.02417275, 0.0177599 ]), 'recall': array([0.19934851, 0.28515852]), 'ndcg': array([0.11146045, 0.13304251])}
+[TEST]
+{'precision': array([0.05385659, 0.03814807]), 'recall': array([0.17498653, 0.2446787 ]), 'ndcg': array([0.14764862, 0.16969131])}
+EPOCH[366/2000] loss0.011-|Sample:3.99|
+EPOCH[367/2000] loss0.011-|Sample:3.89|
+EPOCH[368/2000] loss0.010-|Sample:3.91|
+EPOCH[369/2000] loss0.011-|Sample:4.04|
+EPOCH[370/2000] loss0.010-|Sample:3.92|
+[VALIDATION]
+{'precision': array([0.02422131, 0.01772808]), 'recall': array([0.20026446, 0.28475975]), 'ndcg': array([0.11159553, 0.1328633 ])}
+[TEST]
+{'precision': array([0.05382477, 0.03812881]), 'recall': array([0.17460342, 0.24441097]), 'ndcg': array([0.14741923, 0.16948859])}
+EPOCH[371/2000] loss0.011-|Sample:3.88|
+EPOCH[372/2000] loss0.011-|Sample:4.00|
+EPOCH[373/2000] loss0.010-|Sample:3.87|
+EPOCH[374/2000] loss0.010-|Sample:3.94|
+EPOCH[375/2000] loss0.011-|Sample:4.14|
+[VALIDATION]
+{'precision': array([0.02424308, 0.01774901]), 'recall': array([0.2000978 , 0.28481074]), 'ndcg': array([0.11151214, 0.13282812])}
+[TEST]
+{'precision': array([0.05373434, 0.03812714]), 'recall': array([0.17450056, 0.24471823]), 'ndcg': array([0.14730261, 0.16954672])}
+EPOCH[376/2000] loss0.010-|Sample:3.78|
+EPOCH[377/2000] loss0.010-|Sample:3.90|
+EPOCH[378/2000] loss0.010-|Sample:4.01|
+EPOCH[379/2000] loss0.010-|Sample:4.00|
+EPOCH[380/2000] loss0.011-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02425146, 0.01773729]), 'recall': array([0.20002906, 0.28469273]), 'ndcg': array([0.1118    , 0.13309239])}
+[TEST]
+{'precision': array([0.05379965, 0.03811876]), 'recall': array([0.17478291, 0.2447738 ]), 'ndcg': array([0.14758001, 0.16970537])}
+EPOCH[381/2000] loss0.011-|Sample:3.92|
+EPOCH[382/2000] loss0.010-|Sample:3.85|
+EPOCH[383/2000] loss0.010-|Sample:3.82|
+EPOCH[384/2000] loss0.011-|Sample:3.98|
+EPOCH[385/2000] loss0.011-|Sample:3.95|
+[VALIDATION]
+{'precision': array([0.02422131, 0.01773478]), 'recall': array([0.19927806, 0.28476325]), 'ndcg': array([0.11158632, 0.13303994])}
+[TEST]
+{'precision': array([0.0538164 , 0.03812546]), 'recall': array([0.17507703, 0.24510266]), 'ndcg': array([0.14749092, 0.16961922])}
+EPOCH[386/2000] loss0.010-|Sample:3.95|
+EPOCH[387/2000] loss0.010-|Sample:3.92|
+EPOCH[388/2000] loss0.011-|Sample:3.91|
+EPOCH[389/2000] loss0.011-|Sample:3.94|
+EPOCH[390/2000] loss0.011-|Sample:3.94|
+[VALIDATION]
+{'precision': array([0.02427323, 0.01773059]), 'recall': array([0.1994735 , 0.28431305]), 'ndcg': array([0.11154487, 0.13286324])}
+[TEST]
+{'precision': array([0.05385659, 0.03823263]), 'recall': array([0.17495553, 0.24553093]), 'ndcg': array([0.14788772, 0.17018934])}
+BEST-TEST ndcg20=0.147888 0.14788771643355023 0.1701893360568438 0.17495552732563693 0.2455309298985665 0.05385658784915267 0.038232634469823806
+
+EPOCH[391/2000] loss0.010-|Sample:3.94|
+EPOCH[392/2000] loss0.010-|Sample:3.98|
+EPOCH[393/2000] loss0.011-|Sample:3.92|
+EPOCH[394/2000] loss0.011-|Sample:3.87|
+EPOCH[395/2000] loss0.011-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.02426653, 0.01781348]), 'recall': array([0.19930123, 0.28520968]), 'ndcg': array([0.11164696, 0.13326472])}
+[TEST]
+{'precision': array([0.05366234, 0.03811625]), 'recall': array([0.17433121, 0.24487983]), 'ndcg': array([0.147508  , 0.16980039])}
+EPOCH[396/2000] loss0.010-|Sample:3.85|
+EPOCH[397/2000] loss0.010-|Sample:3.98|
+EPOCH[398/2000] loss0.010-|Sample:3.84|
+EPOCH[399/2000] loss0.010-|Sample:3.89|
+EPOCH[400/2000] loss0.010-|Sample:3.89|
+[Calib] ep400 gamma=0.200 eta=+0.000 applied=0 val recall@20 0.20192->0.20192 ndcg@20 0.11767->0.11767 gain=+0.00000 on 3000 val users
+[VALIDATION]
+{'precision': array([0.02423471, 0.01773896]), 'recall': array([0.19918054, 0.28427353]), 'ndcg': array([0.11150774, 0.13291399])}
+[TEST]
+{'precision': array([0.0537109 , 0.03812127]), 'recall': array([0.17433151, 0.24468779]), 'ndcg': array([0.14728576, 0.16952379])}
+[AdaPoolDiag ep401] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.067 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[401/2000] loss0.010-|Sample:3.93|
+EPOCH[402/2000] loss0.010-|Sample:4.00|
+EPOCH[403/2000] loss0.010-|Sample:3.89|
+EPOCH[404/2000] loss0.010-|Sample:3.98|
+EPOCH[405/2000] loss0.010-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.02417777, 0.0177398 ]), 'recall': array([0.19835156, 0.28432887]), 'ndcg': array([0.11125447, 0.13287721])}
+[TEST]
+{'precision': array([0.05383314, 0.03819496]), 'recall': array([0.17473029, 0.2451579 ]), 'ndcg': array([0.14747825, 0.16971932])}
+EPOCH[406/2000] loss0.010-|Sample:3.93|
+EPOCH[407/2000] loss0.010-|Sample:3.95|
+EPOCH[408/2000] loss0.010-|Sample:4.06|
+EPOCH[409/2000] loss0.010-|Sample:3.80|
+EPOCH[410/2000] loss0.010-|Sample:3.81|
+[VALIDATION]
+{'precision': array([0.02421797, 0.01772975]), 'recall': array([0.19875106, 0.28420224]), 'ndcg': array([0.11153868, 0.13303131])}
+[TEST]
+{'precision': array([0.05371257, 0.03819412]), 'recall': array([0.17398697, 0.24517292]), 'ndcg': array([0.14723684, 0.16969891])}
+EPOCH[411/2000] loss0.010-|Sample:3.96|
+EPOCH[412/2000] loss0.010-|Sample:3.86|
+EPOCH[413/2000] loss0.010-|Sample:3.91|
+EPOCH[414/2000] loss0.010-|Sample:3.89|
+EPOCH[415/2000] loss0.010-|Sample:3.84|
+[VALIDATION]
+{'precision': array([0.0242682 , 0.01778753]), 'recall': array([0.19959103, 0.28473763]), 'ndcg': array([0.11188642, 0.13331447])}
+[TEST]
+{'precision': array([0.05384319, 0.03834065]), 'recall': array([0.17464453, 0.24593361]), 'ndcg': array([0.14768383, 0.17022059])}
+EPOCH[416/2000] loss0.010-|Sample:4.00|
+EPOCH[417/2000] loss0.010-|Sample:3.95|
+EPOCH[418/2000] loss0.010-|Sample:3.80|
+EPOCH[419/2000] loss0.010-|Sample:3.87|
+EPOCH[420/2000] loss0.010-|Sample:4.00|
+[VALIDATION]
+{'precision': array([0.02425313, 0.01776827]), 'recall': array([0.19979594, 0.28460769]), 'ndcg': array([0.11213236, 0.13349081])}
+[TEST]
+{'precision': array([0.05385994, 0.03824184]), 'recall': array([0.17448374, 0.24527124]), 'ndcg': array([0.1473985 , 0.16971405])}
+EPOCH[421/2000] loss0.010-|Sample:3.81|
+EPOCH[422/2000] loss0.010-|Sample:3.95|
+EPOCH[423/2000] loss0.010-|Sample:3.90|
+EPOCH[424/2000] loss0.010-|Sample:3.86|
+EPOCH[425/2000] loss0.010-|Sample:3.91|
+[VALIDATION]
+{'precision': array([0.02421127, 0.0177264 ]), 'recall': array([0.1992276 , 0.28390173]), 'ndcg': array([0.11180562, 0.1331495 ])}
+[TEST]
+{'precision': array([0.05381305, 0.03825273]), 'recall': array([0.17457651, 0.24536185]), 'ndcg': array([0.14759403, 0.16997563])}
+EPOCH[426/2000] loss0.010-|Sample:3.94|
+EPOCH[427/2000] loss0.010-|Sample:3.84|
+EPOCH[428/2000] loss0.010-|Sample:3.77|
+EPOCH[429/2000] loss0.011-|Sample:3.90|
+EPOCH[430/2000] loss0.010-|Sample:3.91|
+[VALIDATION]
+{'precision': array([0.0243804 , 0.01781348]), 'recall': array([0.20061107, 0.2853701 ]), 'ndcg': array([0.11259048, 0.13390981])}
+[TEST]
+{'precision': array([0.0539085 , 0.03821421]), 'recall': array([0.17498196, 0.24515822]), 'ndcg': array([0.14774583, 0.16991597])}
+EPOCH[431/2000] loss0.010-|Sample:4.09|
+EPOCH[432/2000] loss0.010-|Sample:3.94|
+EPOCH[433/2000] loss0.010-|Sample:3.91|
+EPOCH[434/2000] loss0.011-|Sample:3.95|
+EPOCH[435/2000] loss0.010-|Sample:3.95|
+[VALIDATION]
+{'precision': array([0.02436868, 0.01776073]), 'recall': array([0.20094271, 0.28430375]), 'ndcg': array([0.11235923, 0.13339897])}
+[TEST]
+{'precision': array([0.05397213, 0.03830464]), 'recall': array([0.17499161, 0.2456173 ]), 'ndcg': array([0.14794161, 0.17023583])}
+BEST-TEST ndcg20=0.147942 0.14794160608524604 0.17023582964587422 0.17499160541839923 0.24561730461371062 0.05397213477125056 0.038304641972000786
+
+EPOCH[436/2000] loss0.010-|Sample:3.91|
+EPOCH[437/2000] loss0.010-|Sample:3.85|
+EPOCH[438/2000] loss0.010-|Sample:3.90|
+EPOCH[439/2000] loss0.010-|Sample:3.80|
+EPOCH[440/2000] loss0.010-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.02436533, 0.0177825 ]), 'recall': array([0.20061998, 0.28529812]), 'ndcg': array([0.11234026, 0.13362488])}
+[TEST]
+{'precision': array([0.05406926, 0.03830548]), 'recall': array([0.17523553, 0.24575864]), 'ndcg': array([0.1479245 , 0.17016024])}
+EPOCH[441/2000] loss0.010-|Sample:3.88|
+EPOCH[442/2000] loss0.010-|Sample:3.92|
+EPOCH[443/2000] loss0.010-|Sample:3.89|
+EPOCH[444/2000] loss0.010-|Sample:3.78|
+EPOCH[445/2000] loss0.010-|Sample:4.02|
+[VALIDATION]
+{'precision': array([0.02432514, 0.01777246]), 'recall': array([0.20053166, 0.28491261]), 'ndcg': array([0.11229746, 0.13354103])}
+[TEST]
+{'precision': array([0.05374272, 0.03824938]), 'recall': array([0.17428966, 0.24534346]), 'ndcg': array([0.14735439, 0.16984011])}
+EPOCH[446/2000] loss0.010-|Sample:4.02|
+EPOCH[447/2000] loss0.010-|Sample:3.93|
+EPOCH[448/2000] loss0.010-|Sample:3.99|
+EPOCH[449/2000] loss0.010-|Sample:3.92|
+EPOCH[450/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02428997, 0.01778083]), 'recall': array([0.20046014, 0.28491489]), 'ndcg': array([0.11206895, 0.13336515])}
+[TEST]
+{'precision': array([0.05387333, 0.03823096]), 'recall': array([0.17482106, 0.24549294]), 'ndcg': array([0.14776533, 0.17010846])}
+[AdaPoolDiag ep451] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.108 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[451/2000] loss0.010-|Sample:3.94|
+EPOCH[452/2000] loss0.010-|Sample:3.90|
+EPOCH[453/2000] loss0.010-|Sample:3.95|
+EPOCH[454/2000] loss0.010-|Sample:3.81|
+EPOCH[455/2000] loss0.010-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.02435696, 0.01776911]), 'recall': array([0.20118531, 0.28440815]), 'ndcg': array([0.11224534, 0.13326665])}
+[TEST]
+{'precision': array([0.0539286 , 0.03823766]), 'recall': array([0.17468779, 0.245125  ]), 'ndcg': array([0.14751474, 0.16976661])}
+EPOCH[456/2000] loss0.010-|Sample:3.90|
+EPOCH[457/2000] loss0.010-|Sample:3.86|
+EPOCH[458/2000] loss0.010-|Sample:3.92|
+EPOCH[459/2000] loss0.010-|Sample:3.93|
+EPOCH[460/2000] loss0.010-|Sample:4.04|
+[VALIDATION]
+{'precision': array([0.02434356, 0.01780009]), 'recall': array([0.20019177, 0.28553194]), 'ndcg': array([0.11214891, 0.13359994])}
+[TEST]
+{'precision': array([0.05408433, 0.03832055]), 'recall': array([0.1754104 , 0.24555639]), 'ndcg': array([0.14795567, 0.17012202])}
+BEST-TEST ndcg20=0.147956 0.14795566603020394 0.17012202299627655 0.17541039777830808 0.24555639319209158 0.05408433250720077 0.03832055060620271
+
+EPOCH[461/2000] loss0.010-|Sample:4.04|
+EPOCH[462/2000] loss0.010-|Sample:3.98|
+EPOCH[463/2000] loss0.010-|Sample:3.78|
+EPOCH[464/2000] loss0.010-|Sample:3.84|
+EPOCH[465/2000] loss0.010-|Sample:3.99|
+[VALIDATION]
+{'precision': array([0.02437203, 0.01778083]), 'recall': array([0.20089132, 0.28541063]), 'ndcg': array([0.11246407, 0.13374415])}
+[TEST]
+{'precision': array([0.05388841, 0.03822594]), 'recall': array([0.17472493, 0.2446506 ]), 'ndcg': array([0.14767892, 0.16980533])}
+EPOCH[466/2000] loss0.010-|Sample:3.80|
+EPOCH[467/2000] loss0.010-|Sample:3.95|
+EPOCH[468/2000] loss0.010-|Sample:4.10|
+EPOCH[469/2000] loss0.010-|Sample:4.02|
+EPOCH[470/2000] loss0.010-|Sample:3.84|
+[VALIDATION]
+{'precision': array([0.02441892, 0.01778418]), 'recall': array([0.20125708, 0.28508264]), 'ndcg': array([0.11250584, 0.13362865])}
+[TEST]
+{'precision': array([0.05401567, 0.03826445]), 'recall': array([0.17539526, 0.24517096]), 'ndcg': array([0.14812385, 0.1701878 ])}
+BEST-TEST ndcg20=0.148124 0.14812384729825503 0.17018779606681456 0.17539525882194032 0.24517095845965317 0.05401567419117155 0.038264451738227595
+
+EPOCH[471/2000] loss0.010-|Sample:3.89|
+EPOCH[472/2000] loss0.010-|Sample:3.94|
+EPOCH[473/2000] loss0.010-|Sample:3.84|
+EPOCH[474/2000] loss0.010-|Sample:3.89|
+EPOCH[475/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02445408, 0.01781265]), 'recall': array([0.20123787, 0.28620297]), 'ndcg': array([0.11249237, 0.13383036])}
+[TEST]
+{'precision': array([0.05388338, 0.03825105]), 'recall': array([0.1749478 , 0.24541891]), 'ndcg': array([0.14768118, 0.16995505])}
+EPOCH[476/2000] loss0.010-|Sample:3.91|
+EPOCH[477/2000] loss0.010-|Sample:3.91|
+EPOCH[478/2000] loss0.010-|Sample:4.01|
+EPOCH[479/2000] loss0.010-|Sample:3.91|
+EPOCH[480/2000] loss0.010-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02442729, 0.0178093 ]), 'recall': array([0.20132824, 0.28584283]), 'ndcg': array([0.11242426, 0.13369333])}
+[TEST]
+{'precision': array([0.05383649, 0.03817235]), 'recall': array([0.17470274, 0.24480587]), 'ndcg': array([0.1475906 , 0.16973765])}
+EPOCH[481/2000] loss0.010-|Sample:3.92|
+EPOCH[482/2000] loss0.010-|Sample:3.95|
+EPOCH[483/2000] loss0.010-|Sample:3.97|
+EPOCH[484/2000] loss0.010-|Sample:3.79|
+EPOCH[485/2000] loss0.010-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02444571, 0.01781767]), 'recall': array([0.20140795, 0.28613004]), 'ndcg': array([0.11248172, 0.13376248])}
+[TEST]
+{'precision': array([0.05379798, 0.03825692]), 'recall': array([0.17459928, 0.24525822]), 'ndcg': array([0.14745516, 0.16982603])}
+EPOCH[486/2000] loss0.010-|Sample:3.85|
+EPOCH[487/2000] loss0.010-|Sample:3.89|
+EPOCH[488/2000] loss0.010-|Sample:3.94|
+EPOCH[489/2000] loss0.010-|Sample:3.75|
+EPOCH[490/2000] loss0.010-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.02435361, 0.01783442]), 'recall': array([0.20094408, 0.28631864]), 'ndcg': array([0.11230403, 0.13378651])}
+[TEST]
+{'precision': array([0.05399558, 0.03825105]), 'recall': array([0.17475307, 0.2453731 ]), 'ndcg': array([0.14780974, 0.17006973])}
+EPOCH[491/2000] loss0.010-|Sample:3.88|
+EPOCH[492/2000] loss0.010-|Sample:3.88|
+EPOCH[493/2000] loss0.010-|Sample:3.98|
+EPOCH[494/2000] loss0.010-|Sample:3.88|
+EPOCH[495/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02439715, 0.01786456]), 'recall': array([0.20099088, 0.28638936]), 'ndcg': array([0.11223406, 0.13373841])}
+[TEST]
+{'precision': array([0.05403912, 0.0382745 ]), 'recall': array([0.17517154, 0.24553122]), 'ndcg': array([0.1480297 , 0.17024895])}
+EPOCH[496/2000] loss0.010-|Sample:3.95|
+EPOCH[497/2000] loss0.010-|Sample:3.90|
+EPOCH[498/2000] loss0.010-|Sample:3.91|
+EPOCH[499/2000] loss0.010-|Sample:3.79|
+EPOCH[500/2000] loss0.010-|Sample:3.78|
+[Calib] ep500 gamma=0.200 eta=+0.000 applied=0 val recall@20 0.20081->0.20161 ndcg@20 0.11689->0.11806 gain=+0.00080 on 3000 val users
+[VALIDATION]
+{'precision': array([0.02441724, 0.01781013]), 'recall': array([0.20100044, 0.28607407]), 'ndcg': array([0.11248162, 0.13388562])}
+[TEST]
+{'precision': array([0.05387668, 0.03824352]), 'recall': array([0.17512195, 0.24573958]), 'ndcg': array([0.14792817, 0.17028862])}
+[AdaPoolDiag ep501] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.137 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[501/2000] loss0.010-|Sample:4.00|
+EPOCH[502/2000] loss0.010-|Sample:3.88|
+EPOCH[503/2000] loss0.010-|Sample:4.01|
+EPOCH[504/2000] loss0.010-|Sample:3.84|
+EPOCH[505/2000] loss0.010-|Sample:3.91|
+[VALIDATION]
+{'precision': array([0.02443064, 0.01787377]), 'recall': array([0.2014588 , 0.28651698]), 'ndcg': array([0.11267706, 0.134111  ])}
+[TEST]
+{'precision': array([0.05409271, 0.03822761]), 'recall': array([0.17522926, 0.24547471]), 'ndcg': array([0.1479817 , 0.17009929])}
+EPOCH[506/2000] loss0.010-|Sample:4.01|
+EPOCH[507/2000] loss0.010-|Sample:3.96|
+EPOCH[508/2000] loss0.010-|Sample:3.80|
+EPOCH[509/2000] loss0.010-|Sample:3.83|
+EPOCH[510/2000] loss0.010-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.02440552, 0.01786288]), 'recall': array([0.2014132 , 0.28656595]), 'ndcg': array([0.11243523, 0.13389384])}
+[TEST]
+{'precision': array([0.05398553, 0.0383239 ]), 'recall': array([0.17519019, 0.24598364]), 'ndcg': array([0.1482212 , 0.17060284])}
+BEST-TEST ndcg20=0.148221 0.1482211975441154 0.17060283765035705 0.17519018654429158 0.24598363861076272 0.05398553151584165 0.03832389979235046
+
+EPOCH[511/2000] loss0.010-|Sample:3.80|
+EPOCH[512/2000] loss0.010-|Sample:3.94|
+EPOCH[513/2000] loss0.010-|Sample:3.94|
+EPOCH[514/2000] loss0.010-|Sample:3.88|
+EPOCH[515/2000] loss0.010-|Sample:3.80|
+[VALIDATION]
+{'precision': array([0.02447083, 0.01788968]), 'recall': array([0.20153725, 0.28755644]), 'ndcg': array([0.11235187, 0.13393456])}
+[TEST]
+{'precision': array([0.05392692, 0.03830548]), 'recall': array([0.17501382, 0.24564119]), 'ndcg': array([0.14803657, 0.17038299])}
+EPOCH[516/2000] loss0.010-|Sample:4.00|
+EPOCH[517/2000] loss0.010-|Sample:3.94|
+EPOCH[518/2000] loss0.010-|Sample:3.75|
+EPOCH[519/2000] loss0.010-|Sample:3.92|
+EPOCH[520/2000] loss0.010-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02443734, 0.01791228]), 'recall': array([0.20121472, 0.28707916]), 'ndcg': array([0.112392  , 0.13402436])}
+[TEST]
+{'precision': array([0.05384989, 0.03820752]), 'recall': array([0.17485793, 0.24537964]), 'ndcg': array([0.14775663, 0.17003268])}
+EPOCH[521/2000] loss0.010-|Sample:3.92|
+EPOCH[522/2000] loss0.010-|Sample:3.85|
+EPOCH[523/2000] loss0.010-|Sample:3.86|
+EPOCH[524/2000] loss0.010-|Sample:3.85|
+EPOCH[525/2000] loss0.010-|Sample:4.01|
+[VALIDATION]
+{'precision': array([0.0244725 , 0.01790642]), 'recall': array([0.20166033, 0.28735425]), 'ndcg': array([0.11264587, 0.13419408])}
+[TEST]
+{'precision': array([0.05408601, 0.03825524]), 'recall': array([0.17529914, 0.2454288 ]), 'ndcg': array([0.14813215, 0.17025288])}
+EPOCH[526/2000] loss0.010-|Sample:3.90|
+EPOCH[527/2000] loss0.010-|Sample:3.88|
+EPOCH[528/2000] loss0.010-|Sample:3.97|
+EPOCH[529/2000] loss0.010-|Sample:3.77|
+EPOCH[530/2000] loss0.010-|Sample:4.10|
+[VALIDATION]
+{'precision': array([0.02441389, 0.01786205]), 'recall': array([0.20103495, 0.28680575]), 'ndcg': array([0.11240093, 0.13396694])}
+[TEST]
+{'precision': array([0.05373267, 0.03815309]), 'recall': array([0.17425117, 0.24483283]), 'ndcg': array([0.14753059, 0.16984363])}
+EPOCH[531/2000] loss0.010-|Sample:3.93|
+EPOCH[532/2000] loss0.010-|Sample:3.95|
+EPOCH[533/2000] loss0.010-|Sample:3.84|
+EPOCH[534/2000] loss0.010-|Sample:3.76|
+EPOCH[535/2000] loss0.010-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.02439547, 0.01783274]), 'recall': array([0.20173186, 0.28692401]), 'ndcg': array([0.11248166, 0.13393369])}
+[TEST]
+{'precision': array([0.05388338, 0.03817402]), 'recall': array([0.17481824, 0.24479375]), 'ndcg': array([0.14785083, 0.16993336])}
+EPOCH[536/2000] loss0.010-|Sample:3.91|
+EPOCH[537/2000] loss0.010-|Sample:3.89|
+EPOCH[538/2000] loss0.010-|Sample:3.83|
+EPOCH[539/2000] loss0.010-|Sample:3.94|
+EPOCH[540/2000] loss0.010-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.02452776, 0.01792066]), 'recall': array([0.20200692, 0.28813208]), 'ndcg': array([0.11284185, 0.13445166])}
+[TEST]
+{'precision': array([0.05384152, 0.03819831]), 'recall': array([0.17493228, 0.24514009]), 'ndcg': array([0.14763636, 0.16984529])}
+EPOCH[541/2000] loss0.010-|Sample:3.89|
+EPOCH[542/2000] loss0.010-|Sample:3.84|
+EPOCH[543/2000] loss0.010-|Sample:3.95|
+EPOCH[544/2000] loss0.010-|Sample:3.80|
+EPOCH[545/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02445241, 0.01789554]), 'recall': array([0.20129622, 0.28809621]), 'ndcg': array([0.11244626, 0.1342058 ])}
+[TEST]
+{'precision': array([0.05384654, 0.03817821]), 'recall': array([0.17475922, 0.24508714]), 'ndcg': array([0.14761611, 0.16982009])}
+EPOCH[546/2000] loss0.010-|Sample:4.07|
+EPOCH[547/2000] loss0.010-|Sample:4.05|
+EPOCH[548/2000] loss0.010-|Sample:3.96|
+EPOCH[549/2000] loss0.010-|Sample:3.87|
+EPOCH[550/2000] loss0.010-|Sample:4.00|
+[VALIDATION]
+{'precision': array([0.02441724, 0.01788717]), 'recall': array([0.20142921, 0.28738341]), 'ndcg': array([0.11268945, 0.13430491])}
+[TEST]
+{'precision': array([0.05374774, 0.03812797]), 'recall': array([0.17434667, 0.24487891]), 'ndcg': array([0.14746267, 0.16973782])}
+[AdaPoolDiag ep551] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.152 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[551/2000] loss0.010-|Sample:3.90|
+EPOCH[552/2000] loss0.010-|Sample:3.93|
+EPOCH[553/2000] loss0.010-|Sample:3.79|
+EPOCH[554/2000] loss0.010-|Sample:3.83|
+EPOCH[555/2000] loss0.010-|Sample:4.04|
+[VALIDATION]
+{'precision': array([0.02444236, 0.01788717]), 'recall': array([0.20118168, 0.28758511]), 'ndcg': array([0.11252084, 0.13421532])}
+[TEST]
+{'precision': array([0.05394199, 0.03815728]), 'recall': array([0.1747076 , 0.24498062]), 'ndcg': array([0.14771431, 0.16985954])}
+EPOCH[556/2000] loss0.010-|Sample:3.75|
+EPOCH[557/2000] loss0.010-|Sample:3.85|
+EPOCH[558/2000] loss0.010-|Sample:3.95|
+EPOCH[559/2000] loss0.010-|Sample:3.86|
+EPOCH[560/2000] loss0.010-|Sample:4.03|
+[VALIDATION]
+{'precision': array([0.02442561, 0.01786707]), 'recall': array([0.20089237, 0.28732741]), 'ndcg': array([0.1123915 , 0.13409797])}
+[TEST]
+{'precision': array([0.05382477, 0.03814304]), 'recall': array([0.17423666, 0.24460548]), 'ndcg': array([0.14761116, 0.16981119])}
+EPOCH[561/2000] loss0.010-|Sample:4.13|
+EPOCH[562/2000] loss0.010-|Sample:3.85|
+EPOCH[563/2000] loss0.010-|Sample:3.76|
+EPOCH[564/2000] loss0.010-|Sample:3.94|
+EPOCH[565/2000] loss0.010-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.02441557, 0.01789638]), 'recall': array([0.20101774, 0.28716006]), 'ndcg': array([0.11221662, 0.13389831])}
+[TEST]
+{'precision': array([0.05396544, 0.0382318 ]), 'recall': array([0.17468676, 0.24493032]), 'ndcg': array([0.14764743, 0.16982333])}
+EPOCH[566/2000] loss0.010-|Sample:3.85|
+EPOCH[567/2000] loss0.010-|Sample:3.98|
+EPOCH[568/2000] loss0.010-|Sample:3.87|
+EPOCH[569/2000] loss0.010-|Sample:3.99|
+EPOCH[570/2000] loss0.010-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.02440719, 0.01786791]), 'recall': array([0.20118527, 0.28685076]), 'ndcg': array([0.11216961, 0.13374647])}
+[TEST]
+{'precision': array([0.05399056, 0.03819663]), 'recall': array([0.17496045, 0.24512844]), 'ndcg': array([0.14806994, 0.17020947])}
+EPOCH[571/2000] loss0.010-|Sample:3.91|
+EPOCH[572/2000] loss0.010-|Sample:3.78|
+EPOCH[573/2000] loss0.010-|Sample:4.03|
+EPOCH[574/2000] loss0.010-|Sample:3.88|
+EPOCH[575/2000] loss0.010-|Sample:3.94|
+[VALIDATION]
+{'precision': array([0.02443064, 0.01787209]), 'recall': array([0.20181302, 0.28698448]), 'ndcg': array([0.11246023, 0.133922  ])}
+[TEST]
+{'precision': array([0.05388506, 0.03810871]), 'recall': array([0.17462195, 0.24493306]), 'ndcg': array([0.14784506, 0.16999769])}
+EPOCH[576/2000] loss0.010-|Sample:4.03|
+EPOCH[577/2000] loss0.010-|Sample:3.99|
+EPOCH[578/2000] loss0.010-|Sample:3.82|
+EPOCH[579/2000] loss0.010-|Sample:3.77|
+EPOCH[580/2000] loss0.010-|Sample:4.01|
+[VALIDATION]
+{'precision': array([0.02441054, 0.01787461]), 'recall': array([0.20153429, 0.28721774]), 'ndcg': array([0.11248625, 0.13403483])}
+[TEST]
+{'precision': array([0.05392525, 0.03819998]), 'recall': array([0.17467362, 0.24539753]), 'ndcg': array([0.14794218, 0.17023331])}
+EPOCH[581/2000] loss0.010-|Sample:3.90|
+EPOCH[582/2000] loss0.010-|Sample:3.82|
+EPOCH[583/2000] loss0.010-|Sample:3.92|
+EPOCH[584/2000] loss0.010-|Sample:3.85|
+EPOCH[585/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02451604, 0.01786456]), 'recall': array([0.20178533, 0.28695396]), 'ndcg': array([0.11282511, 0.13421249])}
+[TEST]
+{'precision': array([0.05386664, 0.03820584]), 'recall': array([0.17492249, 0.24498775]), 'ndcg': array([0.14777343, 0.16995683])}
+EPOCH[586/2000] loss0.010-|Sample:3.94|
+EPOCH[587/2000] loss0.010-|Sample:3.86|
+EPOCH[588/2000] loss0.010-|Sample:3.93|
+EPOCH[589/2000] loss0.010-|Sample:3.80|
+EPOCH[590/2000] loss0.010-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.02441724, 0.0178587 ]), 'recall': array([0.20120754, 0.28629219]), 'ndcg': array([0.1125456 , 0.13398968])}
+[TEST]
+{'precision': array([0.05381305, 0.03817067]), 'recall': array([0.17478381, 0.24491608]), 'ndcg': array([0.14781117, 0.16998338])}
+EPOCH[591/2000] loss0.010-|Sample:3.94|
+EPOCH[592/2000] loss0.010-|Sample:4.02|
+EPOCH[593/2000] loss0.010-|Sample:3.86|
+EPOCH[594/2000] loss0.010-|Sample:3.99|
+EPOCH[595/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02448088, 0.01783777]), 'recall': array([0.20181645, 0.28606373]), 'ndcg': array([0.1124066 , 0.13360623])}
+[TEST]
+{'precision': array([0.05373602, 0.03815812]), 'recall': array([0.17449452, 0.24494774]), 'ndcg': array([0.14765028, 0.16993554])}
+EPOCH[596/2000] loss0.010-|Sample:3.87|
+EPOCH[597/2000] loss0.010-|Sample:4.07|
+EPOCH[598/2000] loss0.010-|Sample:3.75|
+EPOCH[599/2000] loss0.010-|Sample:3.82|
+EPOCH[600/2000] loss0.010-|Sample:4.03|
+[Calib] ep600 gamma=0.200 eta=+0.000 applied=0 val recall@20 0.20386->0.20419 ndcg@20 0.11840->0.11872 gain=+0.00033 on 3000 val users
+[VALIDATION]
+{'precision': array([0.02450934, 0.01781851]), 'recall': array([0.20161509, 0.28590976]), 'ndcg': array([0.11250935, 0.13370609])}
+[TEST]
+{'precision': array([0.05377621, 0.03819579]), 'recall': array([0.17464025, 0.24500208]), 'ndcg': array([0.14764777, 0.1699161 ])}
+[AdaPoolDiag ep601] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.170 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[601/2000] loss0.010-|Sample:3.78|
+EPOCH[602/2000] loss0.010-|Sample:3.83|
+EPOCH[603/2000] loss0.010-|Sample:3.90|
+EPOCH[604/2000] loss0.010-|Sample:3.98|
+EPOCH[605/2000] loss0.010-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.02450767, 0.01787963]), 'recall': array([0.20154223, 0.28696896]), 'ndcg': array([0.11273873, 0.13418055])}
+[TEST]
+{'precision': array([0.05383314, 0.0382251 ]), 'recall': array([0.17436606, 0.24510019]), 'ndcg': array([0.14767846, 0.170049  ])}
+EPOCH[606/2000] loss0.010-|Sample:3.97|
+EPOCH[607/2000] loss0.010-|Sample:3.89|
+EPOCH[608/2000] loss0.010-|Sample:3.91|
+EPOCH[609/2000] loss0.010-|Sample:3.83|
+EPOCH[610/2000] loss0.010-|Sample:3.97|
+[VALIDATION]
+{'precision': array([0.02449092, 0.01784698]), 'recall': array([0.2012176, 0.287249 ]), 'ndcg': array([0.1123384 , 0.13388328])}
+[TEST]
+{'precision': array([0.05370085, 0.03814388]), 'recall': array([0.17440778, 0.24494569]), 'ndcg': array([0.14773532, 0.17005779])}
+EPOCH[611/2000] loss0.010-|Sample:3.90|
+EPOCH[612/2000] loss0.010-|Sample:3.84|
+EPOCH[613/2000] loss0.010-|Sample:3.91|
+EPOCH[614/2000] loss0.010-|Sample:3.87|
+EPOCH[615/2000] loss0.010-|Sample:3.84|
+[VALIDATION]
+{'precision': array([0.02441724, 0.0178386 ]), 'recall': array([0.20095377, 0.28680227]), 'ndcg': array([0.11201688, 0.13355199])}
+[TEST]
+{'precision': array([0.05381975, 0.03827031]), 'recall': array([0.17459908, 0.24547925]), 'ndcg': array([0.14785762, 0.17028204])}
+EPOCH[616/2000] loss0.010-|Sample:3.86|
+EPOCH[617/2000] loss0.010-|Sample:3.83|
+EPOCH[618/2000] loss0.010-|Sample:3.88|
+EPOCH[619/2000] loss0.010-|Sample:4.02|
+EPOCH[620/2000] loss0.010-|Sample:3.91|
+[VALIDATION]
+{'precision': array([0.02440552, 0.01779255]), 'recall': array([0.20114938, 0.28608993]), 'ndcg': array([0.11237457, 0.13374191])}
+[TEST]
+{'precision': array([0.05377788, 0.03819161]), 'recall': array([0.17429068, 0.2450772 ]), 'ndcg': array([0.14769685, 0.17004339])}
+EPOCH[621/2000] loss0.010-|Sample:3.86|
+EPOCH[622/2000] loss0.010-|Sample:3.94|
+EPOCH[623/2000] loss0.010-|Sample:3.82|
+EPOCH[624/2000] loss0.010-|Sample:3.74|
+EPOCH[625/2000] loss0.010-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02445408, 0.01783693]), 'recall': array([0.20161745, 0.28633986]), 'ndcg': array([0.11227192, 0.13359521])}
+[TEST]
+{'precision': array([0.05377788, 0.03815728]), 'recall': array([0.17459447, 0.24503744]), 'ndcg': array([0.14771913, 0.1699664 ])}
+EPOCH[626/2000] loss0.010-|Sample:3.90|
+EPOCH[627/2000] loss0.010-|Sample:3.80|
+EPOCH[628/2000] loss0.010-|Sample:3.83|
+EPOCH[629/2000] loss0.010-|Sample:3.81|
+EPOCH[630/2000] loss0.010-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.02441054, 0.01782437]), 'recall': array([0.20136314, 0.28593015]), 'ndcg': array([0.11241112, 0.13374148])}
+[TEST]
+{'precision': array([0.05368578, 0.0381129 ]), 'recall': array([0.17422026, 0.24499732]), 'ndcg': array([0.14736436, 0.16969587])}
+EPOCH[631/2000] loss0.010-|Sample:3.91|
+EPOCH[632/2000] loss0.010-|Sample:3.88|
+EPOCH[633/2000] loss0.010-|Sample:4.04|
+EPOCH[634/2000] loss0.010-|Sample:3.90|
+EPOCH[635/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02445743, 0.01784028]), 'recall': array([0.20078086, 0.28662666]), 'ndcg': array([0.11236696, 0.13390345])}
+[TEST]
+{'precision': array([0.0536908 , 0.03814388]), 'recall': array([0.17432148, 0.24494082]), 'ndcg': array([0.14737598, 0.16972357])}
+EPOCH[636/2000] loss0.010-|Sample:3.90|
+EPOCH[637/2000] loss0.010-|Sample:4.07|
+EPOCH[638/2000] loss0.010-|Sample:3.91|
+EPOCH[639/2000] loss0.010-|Sample:3.90|
+EPOCH[640/2000] loss0.010-|Sample:3.93|
+[VALIDATION]
+{'precision': array([0.02456126, 0.01784279]), 'recall': array([0.20173929, 0.28641339]), 'ndcg': array([0.11268267, 0.13393083])}
+[TEST]
+{'precision': array([0.05386161, 0.03820752]), 'recall': array([0.17477833, 0.24532159]), 'ndcg': array([0.14757744, 0.16985851])}
+EPOCH[641/2000] loss0.010-|Sample:4.02|
+EPOCH[642/2000] loss0.010-|Sample:3.92|
+EPOCH[643/2000] loss0.010-|Sample:3.81|
+EPOCH[644/2000] loss0.010-|Sample:3.84|
+EPOCH[645/2000] loss0.010-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.02453614, 0.01787544]), 'recall': array([0.20124373, 0.28708685]), 'ndcg': array([0.1125438 , 0.13406626])}
+[TEST]
+{'precision': array([0.05383147, 0.03819161]), 'recall': array([0.17458973, 0.24524561]), 'ndcg': array([0.14751123, 0.16982148])}
+EPOCH[646/2000] loss0.010-|Sample:3.86|
+EPOCH[647/2000] loss0.010-|Sample:3.93|
+EPOCH[648/2000] loss0.010-|Sample:3.85|
+EPOCH[649/2000] loss0.010-|Sample:3.94|
+EPOCH[650/2000] loss0.010-|Sample:3.87|
+[VALIDATION]
+{'precision': array([0.02453949, 0.01792736]), 'recall': array([0.20136271, 0.28718247]), 'ndcg': array([0.11256027, 0.13413137])}
+[TEST]
+{'precision': array([0.05368745, 0.03816984]), 'recall': array([0.17421454, 0.24515881]), 'ndcg': array([0.14721322, 0.16962916])}
+[AdaPoolDiag ep651] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.177 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[651/2000] loss0.010-|Sample:3.91|
+EPOCH[652/2000] loss0.010-|Sample:3.99|
+EPOCH[653/2000] loss0.010-|Sample:3.75|
+EPOCH[654/2000] loss0.010-|Sample:3.92|
+EPOCH[655/2000] loss0.010-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02443399, 0.01786875]), 'recall': array([0.2004675 , 0.28626568]), 'ndcg': array([0.11218536, 0.13377305])}
+[TEST]
+{'precision': array([0.05390013, 0.03829794]), 'recall': array([0.1749084 , 0.24604228]), 'ndcg': array([0.14781744, 0.1702908 ])}
+EPOCH[656/2000] loss0.010-|Sample:3.89|
+EPOCH[657/2000] loss0.010-|Sample:3.84|
+EPOCH[658/2000] loss0.010-|Sample:3.85|
+EPOCH[659/2000] loss0.010-|Sample:3.87|
+EPOCH[660/2000] loss0.010-|Sample:3.94|
+[VALIDATION]
+{'precision': array([0.02446413, 0.01788968]), 'recall': array([0.20133212, 0.28654197]), 'ndcg': array([0.11232201, 0.13379289])}
+[TEST]
+{'precision': array([0.05401567, 0.03830046]), 'recall': array([0.17529987, 0.24619021]), 'ndcg': array([0.14807692, 0.17044815])}
+EPOCH[661/2000] loss0.010-|Sample:3.99|
+EPOCH[662/2000] loss0.010-|Sample:3.92|
+EPOCH[663/2000] loss0.010-|Sample:3.98|
+EPOCH[664/2000] loss0.010-|Sample:3.89|
+EPOCH[665/2000] loss0.010-|Sample:3.92|
+[VALIDATION]
+{'precision': array([0.02444906, 0.01782521]), 'recall': array([0.20145807, 0.28598157]), 'ndcg': array([0.11246424, 0.13372556])}
+[TEST]
+{'precision': array([0.05387668, 0.0382251 ]), 'recall': array([0.1747224 , 0.24591455]), 'ndcg': array([0.14768423, 0.17014141])}
+EPOCH[666/2000] loss0.010-|Sample:3.86|
+EPOCH[667/2000] loss0.010-|Sample:3.87|
+EPOCH[668/2000] loss0.010-|Sample:3.90|
+EPOCH[669/2000] loss0.010-|Sample:3.80|
+EPOCH[670/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02452274, 0.01783944]), 'recall': array([0.20181752, 0.28652825]), 'ndcg': array([0.11244274, 0.13372003])}
+[TEST]
+{'precision': array([0.05376951, 0.03819496]), 'recall': array([0.17441743, 0.24544601]), 'ndcg': array([0.1475692 , 0.17001702])}
+EPOCH[671/2000] loss0.010-|Sample:3.97|
+EPOCH[672/2000] loss0.010-|Sample:3.81|
+EPOCH[673/2000] loss0.010-|Sample:3.80|
+EPOCH[674/2000] loss0.010-|Sample:3.90|
+EPOCH[675/2000] loss0.010-|Sample:3.94|
+[VALIDATION]
+{'precision': array([0.02451269, 0.01785619]), 'recall': array([0.20157923, 0.28673615]), 'ndcg': array([0.11263667, 0.13400996])}
+[TEST]
+{'precision': array([0.05390348, 0.03826696]), 'recall': array([0.17480907, 0.24566088]), 'ndcg': array([0.14791172, 0.17029318])}
+EPOCH[676/2000] loss0.010-|Sample:3.93|
+EPOCH[677/2000] loss0.010-|Sample:3.97|
+EPOCH[678/2000] loss0.010-|Sample:3.90|
+EPOCH[679/2000] loss0.010-|Sample:3.86|
+EPOCH[680/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02450265, 0.01787712]), 'recall': array([0.20091065, 0.28660786]), 'ndcg': array([0.11246309, 0.13398034])}
+[TEST]
+{'precision': array([0.05388841, 0.03824771]), 'recall': array([0.17476159, 0.2453466 ]), 'ndcg': array([0.14798931, 0.17029767])}
+EPOCH[681/2000] loss0.010-|Sample:3.99|
+EPOCH[682/2000] loss0.010-|Sample:3.84|
+EPOCH[683/2000] loss0.010-|Sample:3.85|
+EPOCH[684/2000] loss0.010-|Sample:3.83|
+EPOCH[685/2000] loss0.010-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.02455623, 0.01789303]), 'recall': array([0.20154445, 0.28650022]), 'ndcg': array([0.11272798, 0.13411199])}
+[TEST]
+{'precision': array([0.05380468, 0.03819161]), 'recall': array([0.17467871, 0.24520108]), 'ndcg': array([0.14796921, 0.17027475])}
+EPOCH[686/2000] loss0.010-|Sample:3.84|
+EPOCH[687/2000] loss0.010-|Sample:3.94|
+EPOCH[688/2000] loss0.010-|Sample:3.89|
+EPOCH[689/2000] loss0.010-|Sample:3.86|
+EPOCH[690/2000] loss0.010-|Sample:4.04|
+[VALIDATION]
+{'precision': array([0.02452776, 0.01787126]), 'recall': array([0.20164094, 0.28568638]), 'ndcg': array([0.11291561, 0.13413399])}
+[TEST]
+{'precision': array([0.05385826, 0.03826027]), 'recall': array([0.17454945, 0.24513869]), 'ndcg': array([0.14796112, 0.17029496])}
+EPOCH[691/2000] loss0.010-|Sample:3.87|
+EPOCH[692/2000] loss0.010-|Sample:4.00|
+EPOCH[693/2000] loss0.010-|Sample:3.90|
+EPOCH[694/2000] loss0.010-|Sample:3.90|
+EPOCH[695/2000] loss0.010-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.02449092, 0.01785702]), 'recall': array([0.2008431 , 0.28606254]), 'ndcg': array([0.11254514, 0.13397263])}
+[TEST]
+{'precision': array([0.05380133, 0.03821338]), 'recall': array([0.17478057, 0.24514112]), 'ndcg': array([0.14793835, 0.17023836])}
+EPOCH[696/2000] loss0.010-|Sample:4.00|
+EPOCH[697/2000] loss0.010-|Sample:3.84|
+EPOCH[698/2000] loss0.010-|Sample:3.75|
+EPOCH[699/2000] loss0.010-|Sample:3.98|
+EPOCH[700/2000] loss0.010-|Sample:3.89|
+[Calib] ep700 gamma=0.200 eta=+0.000 applied=0 val recall@20 0.20691->0.20691 ndcg@20 0.11824->0.11824 gain=+0.00000 on 3000 val users
+[VALIDATION]
+{'precision': array([0.02452609, 0.01791145]), 'recall': array([0.20128207, 0.28582097]), 'ndcg': array([0.11266431, 0.13401326])}
+[TEST]
+{'precision': array([0.05383984, 0.03822008]), 'recall': array([0.17481417, 0.2452022 ]), 'ndcg': array([0.14752886, 0.16982074])}
+[AdaPoolDiag ep701] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.183 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[701/2000] loss0.010-|Sample:3.86|
+EPOCH[702/2000] loss0.010-|Sample:3.90|
+EPOCH[703/2000] loss0.010-|Sample:3.88|
+EPOCH[704/2000] loss0.010-|Sample:4.06|
+EPOCH[705/2000] loss0.010-|Sample:4.00|
+[VALIDATION]
+{'precision': array([0.02456628, 0.01790726]), 'recall': array([0.20155989, 0.28592919]), 'ndcg': array([0.11280049, 0.13407234])}
+[TEST]
+{'precision': array([0.05401233, 0.03828706]), 'recall': array([0.17505112, 0.24580988]), 'ndcg': array([0.14795762, 0.17030778])}
+EPOCH[706/2000] loss0.010-|Sample:3.87|
+EPOCH[707/2000] loss0.010-|Sample:3.79|
+EPOCH[708/2000] loss0.010-|Sample:3.89|
+EPOCH[709/2000] loss0.010-|Sample:3.82|
+EPOCH[710/2000] loss0.010-|Sample:4.03|
+[VALIDATION]
+{'precision': array([0.02460647, 0.01784698]), 'recall': array([0.20216753, 0.28529147]), 'ndcg': array([0.11290166, 0.13387319])}
+[TEST]
+{'precision': array([0.05386831, 0.03824854]), 'recall': array([0.17455966, 0.24558916]), 'ndcg': array([0.14772948, 0.17018319])}
+EPOCH[711/2000] loss0.010-|Sample:3.88|
+EPOCH[712/2000] loss0.010-|Sample:3.87|
+EPOCH[713/2000] loss0.010-|Sample:3.95|
+EPOCH[714/2000] loss0.010-|Sample:3.76|
+EPOCH[715/2000] loss0.010-|Sample:3.81|
+[VALIDATION]
+{'precision': array([0.02458303, 0.01792484]), 'recall': array([0.20232868, 0.2867928 ]), 'ndcg': array([0.11299147, 0.13430094])}
+[TEST]
+{'precision': array([0.0539152 , 0.03825357]), 'recall': array([0.17471121, 0.2454038 ]), 'ndcg': array([0.14796011, 0.17028619])}
+EPOCH[716/2000] loss0.010-|Sample:3.94|
+EPOCH[717/2000] loss0.010-|Sample:3.87|
+EPOCH[718/2000] loss0.010-|Sample:3.98|
+EPOCH[719/2000] loss0.010-|Sample:3.89|
+EPOCH[720/2000] loss0.010-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.02467011, 0.01793657]), 'recall': array([0.20247823, 0.28665894]), 'ndcg': array([0.11301087, 0.13422671])}
+[TEST]
+{'precision': array([0.05392692, 0.03825022]), 'recall': array([0.17492922, 0.24544417]), 'ndcg': array([0.14786276, 0.1701582 ])}
+EPOCH[721/2000] loss0.010-|Sample:3.95|
+EPOCH[722/2000] loss0.010-|Sample:3.90|
+EPOCH[723/2000] loss0.010-|Sample:3.91|
+EPOCH[724/2000] loss0.010-|Sample:3.80|
+EPOCH[725/2000] loss0.010-|Sample:4.10|
+[VALIDATION]
+{'precision': array([0.02454619, 0.01794159]), 'recall': array([0.2022223 , 0.28708243]), 'ndcg': array([0.11308044, 0.13449974])}
+[TEST]
+{'precision': array([0.05403577, 0.03827701]), 'recall': array([0.17529453, 0.24578686]), 'ndcg': array([0.14790753, 0.17014872])}
+EPOCH[726/2000] loss0.010-|Sample:3.90|
+EPOCH[727/2000] loss0.010-|Sample:3.92|
+EPOCH[728/2000] loss0.010-|Sample:3.82|
+EPOCH[729/2000] loss0.010-|Sample:4.08|
+EPOCH[730/2000] loss0.010-|Sample:3.95|
+[VALIDATION]
+{'precision': array([0.02463159, 0.0178813 ]), 'recall': array([0.20207277, 0.28603255]), 'ndcg': array([0.11310136, 0.13425461])}
+[TEST]
+{'precision': array([0.05401233, 0.03831301]), 'recall': array([0.17509371, 0.24584729]), 'ndcg': array([0.14784636, 0.17018571])}
+EPOCH[731/2000] loss0.010-|Sample:3.93|
+EPOCH[732/2000] loss0.010-|Sample:3.98|
+EPOCH[733/2000] loss0.010-|Sample:3.80|
+EPOCH[734/2000] loss0.010-|Sample:3.89|
+EPOCH[735/2000] loss0.010-|Sample:4.07|
+[VALIDATION]
+{'precision': array([0.02458972, 0.01789135]), 'recall': array([0.20197711, 0.2860758 ]), 'ndcg': array([0.11295348, 0.13416662])}
+[TEST]
+{'precision': array([0.05392022, 0.03830297]), 'recall': array([0.17507892, 0.24569973]), 'ndcg': array([0.14784499, 0.17019816])}
+EPOCH[736/2000] loss0.010-|Sample:3.80|
+EPOCH[737/2000] loss0.010-|Sample:3.88|
+EPOCH[738/2000] loss0.010-|Sample:3.86|
+EPOCH[739/2000] loss0.010-|Sample:3.89|
+EPOCH[740/2000] loss0.010-|Sample:3.94|
+[VALIDATION]
+{'precision': array([0.02458972, 0.01784279]), 'recall': array([0.2021556 , 0.28529155]), 'ndcg': array([0.11326077, 0.13425093])}
+[TEST]
+{'precision': array([0.05393362, 0.03833144]), 'recall': array([0.17508439, 0.2461538 ]), 'ndcg': array([0.14770472, 0.17017537])}
+EPOCH[741/2000] loss0.010-|Sample:4.03|
+EPOCH[742/2000] loss0.010-|Sample:3.90|
+EPOCH[743/2000] loss0.010-|Sample:3.85|
+EPOCH[744/2000] loss0.010-|Sample:3.89|
+EPOCH[745/2000] loss0.010-|Sample:3.97|
+[VALIDATION]
+{'precision': array([0.0245914 , 0.01792568]), 'recall': array([0.20215214, 0.28672126]), 'ndcg': array([0.11297078, 0.1342797 ])}
+[TEST]
+{'precision': array([0.0537963 , 0.03820249]), 'recall': array([0.17482387, 0.2455906 ]), 'ndcg': array([0.1473777 , 0.16974463])}
+EPOCH[746/2000] loss0.010-|Sample:4.05|
+EPOCH[747/2000] loss0.010-|Sample:3.90|
+EPOCH[748/2000] loss0.010-|Sample:3.93|
+EPOCH[749/2000] loss0.010-|Sample:3.90|
+EPOCH[750/2000] loss0.010-|Sample:3.92|
+[VALIDATION]
+{'precision': array([0.02465336, 0.01788717]), 'recall': array([0.20261137, 0.28628513]), 'ndcg': array([0.11322906, 0.13430746])}
+[TEST]
+{'precision': array([0.05400228, 0.0383934 ]), 'recall': array([0.17518027, 0.24615882]), 'ndcg': array([0.14812379, 0.17055367])}
+[AdaPoolDiag ep751] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.188 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[751/2000] loss0.010-|Sample:3.94|
+EPOCH[752/2000] loss0.010-|Sample:3.98|
+EPOCH[753/2000] loss0.010-|Sample:3.90|
+EPOCH[754/2000] loss0.010-|Sample:3.84|
+EPOCH[755/2000] loss0.010-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02462322, 0.01793071]), 'recall': array([0.2022949 , 0.28686337]), 'ndcg': array([0.11325967, 0.13459333])}
+[TEST]
+{'precision': array([0.05395706, 0.03828287]), 'recall': array([0.17527566, 0.24593333]), 'ndcg': array([0.14768312, 0.16999427])}
+EPOCH[756/2000] loss0.010-|Sample:4.01|
+EPOCH[757/2000] loss0.010-|Sample:3.92|
+EPOCH[758/2000] loss0.010-|Sample:3.80|
+EPOCH[759/2000] loss0.010-|Sample:3.94|
+EPOCH[760/2000] loss0.010-|Sample:3.92|
+[VALIDATION]
+{'precision': array([0.0245981 , 0.01791228]), 'recall': array([0.20110406, 0.28693486]), 'ndcg': array([0.112888  , 0.13442429])}
+[TEST]
+{'precision': array([0.05389678, 0.03835488]), 'recall': array([0.17509367, 0.24599318]), 'ndcg': array([0.14793033, 0.17038844])}
+EPOCH[761/2000] loss0.010-|Sample:4.02|
+EPOCH[762/2000] loss0.010-|Sample:3.96|
+EPOCH[763/2000] loss0.010-|Sample:3.89|
+EPOCH[764/2000] loss0.010-|Sample:3.92|
+EPOCH[765/2000] loss0.010-|Sample:3.94|
+[VALIDATION]
+{'precision': array([0.0244993 , 0.01787796]), 'recall': array([0.20149222, 0.28598748]), 'ndcg': array([0.11291715, 0.13424713])}
+[TEST]
+{'precision': array([0.05381305, 0.03825357]), 'recall': array([0.17497428, 0.24552461]), 'ndcg': array([0.14763076, 0.16995671])}
+EPOCH[766/2000] loss0.010-|Sample:3.87|
+EPOCH[767/2000] loss0.010-|Sample:3.88|
+EPOCH[768/2000] loss0.010-|Sample:3.97|
+EPOCH[769/2000] loss0.010-|Sample:3.75|
+EPOCH[770/2000] loss0.010-|Sample:3.84|
+[VALIDATION]
+{'precision': array([0.02455456, 0.01791815]), 'recall': array([0.20137151, 0.28660115]), 'ndcg': array([0.1128568 , 0.13432106])}
+[TEST]
+{'precision': array([0.05398553, 0.03837749]), 'recall': array([0.17480454, 0.24601785]), 'ndcg': array([0.14818843, 0.17068011])}
+EPOCH[771/2000] loss0.010-|Sample:3.91|
+EPOCH[772/2000] loss0.010-|Sample:3.85|
+EPOCH[773/2000] loss0.010-|Sample:3.97|
+EPOCH[774/2000] loss0.010-|Sample:3.86|
+EPOCH[775/2000] loss0.010-|Sample:4.01|
+[VALIDATION]
+{'precision': array([0.02456795, 0.01791563]), 'recall': array([0.20221129, 0.28672245]), 'ndcg': array([0.11295042, 0.13425092])}
+[TEST]
+{'precision': array([0.05386831, 0.03823515]), 'recall': array([0.17460049, 0.24532852]), 'ndcg': array([0.14782475, 0.17015313])}
+EPOCH[776/2000] loss0.010-|Sample:4.03|
+EPOCH[777/2000] loss0.010-|Sample:4.04|
+EPOCH[778/2000] loss0.010-|Sample:3.90|
+EPOCH[779/2000] loss0.010-|Sample:3.96|
+EPOCH[780/2000] loss0.010-|Sample:4.07|
+[VALIDATION]
+{'precision': array([0.02456963, 0.01787628]), 'recall': array([0.20193533, 0.28678612]), 'ndcg': array([0.11296997, 0.13430498])}
+[TEST]
+{'precision': array([0.05364894, 0.03818742]), 'recall': array([0.17424314, 0.24537475]), 'ndcg': array([0.14735003, 0.16986644])}
+EPOCH[781/2000] loss0.010-|Sample:3.78|
+EPOCH[782/2000] loss0.010-|Sample:3.86|
+EPOCH[783/2000] loss0.010-|Sample:4.01|
+EPOCH[784/2000] loss0.010-|Sample:3.85|
+EPOCH[785/2000] loss0.010-|Sample:3.80|
+[VALIDATION]
+{'precision': array([0.02454953, 0.01791396]), 'recall': array([0.20205393, 0.28636294]), 'ndcg': array([0.11306861, 0.13437916])}
+[TEST]
+{'precision': array([0.05387501, 0.03837497]), 'recall': array([0.17474184, 0.2460649 ]), 'ndcg': array([0.14786607, 0.17041619])}
+EPOCH[786/2000] loss0.010-|Sample:3.95|
+EPOCH[787/2000] loss0.010-|Sample:3.84|
+EPOCH[788/2000] loss0.010-|Sample:3.71|
+EPOCH[789/2000] loss0.010-|Sample:3.90|
+EPOCH[790/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02453279, 0.01788214]), 'recall': array([0.20161341, 0.28596315]), 'ndcg': array([0.11282229, 0.13411436])}
+[TEST]
+{'precision': array([0.0537963 , 0.03828706]), 'recall': array([0.17491256, 0.2458735 ]), 'ndcg': array([0.14797613, 0.17045056])}
+EPOCH[791/2000] loss0.010-|Sample:3.96|
+EPOCH[792/2000] loss0.010-|Sample:3.88|
+EPOCH[793/2000] loss0.010-|Sample:3.91|
+EPOCH[794/2000] loss0.010-|Sample:3.95|
+EPOCH[795/2000] loss0.010-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.0244926 , 0.01791731]), 'recall': array([0.20082361, 0.2869323 ]), 'ndcg': array([0.11259866, 0.13427924])}
+[TEST]
+{'precision': array([0.0539219 , 0.03834148]), 'recall': array([0.17506828, 0.24610192]), 'ndcg': array([0.14793164, 0.17039938])}
+EPOCH[796/2000] loss0.010-|Sample:3.86|
+EPOCH[797/2000] loss0.010-|Sample:3.93|
+EPOCH[798/2000] loss0.010-|Sample:3.91|
+EPOCH[799/2000] loss0.010-|Sample:3.94|
+EPOCH[800/2000] loss0.010-|Sample:3.83|
+[Calib] ep800 gamma=0.200 eta=+0.000 applied=0 val recall@20 0.20624->0.20624 ndcg@20 0.11873->0.11873 gain=+0.00000 on 3000 val users
+[VALIDATION]
+{'precision': array([0.02459307, 0.01791647]), 'recall': array([0.20204568, 0.28719888]), 'ndcg': array([0.11295249, 0.1343717 ])}
+[TEST]
+{'precision': array([0.0538097 , 0.03827282]), 'recall': array([0.17486169, 0.24575093]), 'ndcg': array([0.14773476, 0.17017635])}
+[AdaPoolDiag ep801] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.193 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[801/2000] loss0.010-|Sample:3.80|
+EPOCH[802/2000] loss0.010-|Sample:4.00|
+EPOCH[803/2000] loss0.010-|Sample:3.84|
+EPOCH[804/2000] loss0.010-|Sample:3.78|
+EPOCH[805/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02458135, 0.017888  ]), 'recall': array([0.20158951, 0.28683573]), 'ndcg': array([0.11289261, 0.13432563])}
+[TEST]
+{'precision': array([0.05384319, 0.03828371]), 'recall': array([0.17481679, 0.24594996]), 'ndcg': array([0.14781127, 0.17030276])}
+EPOCH[806/2000] loss0.010-|Sample:3.88|
+EPOCH[807/2000] loss0.010-|Sample:3.94|
+EPOCH[808/2000] loss0.010-|Sample:3.96|
+EPOCH[809/2000] loss0.010-|Sample:3.86|
+EPOCH[810/2000] loss0.010-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.02460647, 0.01790642]), 'recall': array([0.20228342, 0.28777549]), 'ndcg': array([0.11312227, 0.13457763])}
+[TEST]
+{'precision': array([0.05380635, 0.03824184]), 'recall': array([0.17488961, 0.24581553]), 'ndcg': array([0.14748212, 0.16991063])}
+EPOCH[811/2000] loss0.010-|Sample:4.09|
+EPOCH[812/2000] loss0.010-|Sample:3.87|
+EPOCH[813/2000] loss0.010-|Sample:3.95|
+EPOCH[814/2000] loss0.010-|Sample:3.73|
+EPOCH[815/2000] loss0.010-|Sample:3.94|
+[VALIDATION]
+{'precision': array([0.02457298, 0.01785535]), 'recall': array([0.20250476, 0.28633956]), 'ndcg': array([0.11309621, 0.1341979 ])}
+[TEST]
+{'precision': array([0.05387668, 0.03836995]), 'recall': array([0.17496912, 0.24627435]), 'ndcg': array([0.14772416, 0.17027739])}
+EPOCH[816/2000] loss0.010-|Sample:3.90|
+EPOCH[817/2000] loss0.010-|Sample:3.88|
+EPOCH[818/2000] loss0.010-|Sample:3.84|
+EPOCH[819/2000] loss0.010-|Sample:3.84|
+EPOCH[820/2000] loss0.010-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.02451604, 0.01788717]), 'recall': array([0.20213187, 0.28752385]), 'ndcg': array([0.11300704, 0.13446605])}
+[TEST]
+{'precision': array([0.05397883, 0.03845619]), 'recall': array([0.17527316, 0.24684994]), 'ndcg': array([0.14816543, 0.17082391])}
+EPOCH[821/2000] loss0.010-|Sample:3.95|
+EPOCH[822/2000] loss0.010-|Sample:3.95|
+EPOCH[823/2000] loss0.010-|Sample:3.76|
+EPOCH[824/2000] loss0.010-|Sample:3.90|
+EPOCH[825/2000] loss0.010-|Sample:3.95|
+[VALIDATION]
+{'precision': array([0.02455121, 0.01790391]), 'recall': array([0.20200436, 0.28735559]), 'ndcg': array([0.11288578, 0.13434536])}
+[TEST]
+{'precision': array([0.05397213, 0.03836074]), 'recall': array([0.17529988, 0.2463609 ]), 'ndcg': array([0.14806567, 0.17052396])}
+EPOCH[826/2000] loss0.010-|Sample:3.72|
+EPOCH[827/2000] loss0.010-|Sample:4.03|
+EPOCH[828/2000] loss0.010-|Sample:3.84|
+EPOCH[829/2000] loss0.010-|Sample:3.92|
+EPOCH[830/2000] loss0.010-|Sample:3.82|
+[VALIDATION]
+{'precision': array([0.024506  , 0.01784781]), 'recall': array([0.20195295, 0.28699861]), 'ndcg': array([0.1127066 , 0.13406335])}
+[TEST]
+{'precision': array([0.05408266, 0.03843777]), 'recall': array([0.17549741, 0.24653553]), 'ndcg': array([0.14796687, 0.17041659])}
+EPOCH[831/2000] loss0.010-|Sample:3.95|
+EPOCH[832/2000] loss0.010-|Sample:3.89|
+EPOCH[833/2000] loss0.010-|Sample:3.85|
+EPOCH[834/2000] loss0.010-|Sample:3.82|
+EPOCH[835/2000] loss0.010-|Sample:3.94|
+[VALIDATION]
+{'precision': array([0.02466508, 0.01793405]), 'recall': array([0.20250989, 0.28734116]), 'ndcg': array([0.11328777, 0.13460503])}
+[TEST]
+{'precision': array([0.05394702, 0.03835655]), 'recall': array([0.17501248, 0.24625633]), 'ndcg': array([0.1476903 , 0.17019996])}
+EPOCH[836/2000] loss0.010-|Sample:3.90|
+EPOCH[837/2000] loss0.010-|Sample:3.90|
+EPOCH[838/2000] loss0.010-|Sample:3.85|
+EPOCH[839/2000] loss0.010-|Sample:3.87|
+EPOCH[840/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02455456, 0.01789805]), 'recall': array([0.20217425, 0.28695323]), 'ndcg': array([0.11299884, 0.13434363])}
+[TEST]
+{'precision': array([0.05404582, 0.03840679]), 'recall': array([0.17548106, 0.24654778]), 'ndcg': array([0.14818467, 0.17067148])}
+EPOCH[841/2000] loss0.010-|Sample:3.92|
+EPOCH[842/2000] loss0.010-|Sample:3.87|
+EPOCH[843/2000] loss0.010-|Sample:3.88|
+EPOCH[844/2000] loss0.010-|Sample:3.79|
+EPOCH[845/2000] loss0.010-|Sample:3.83|
+[VALIDATION]
+{'precision': array([0.02456461, 0.01791312]), 'recall': array([0.20260568, 0.28676699]), 'ndcg': array([0.11309706, 0.13433568])}
+[TEST]
+{'precision': array([0.05388841, 0.03829125]), 'recall': array([0.17501886, 0.24621006]), 'ndcg': array([0.14774293, 0.17023226])}
+EPOCH[846/2000] loss0.010-|Sample:3.94|
+EPOCH[847/2000] loss0.010-|Sample:3.94|
+EPOCH[848/2000] loss0.010-|Sample:3.80|
+EPOCH[849/2000] loss0.010-|Sample:3.82|
+EPOCH[850/2000] loss0.010-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02452442, 0.01789219]), 'recall': array([0.20202109, 0.2867594 ]), 'ndcg': array([0.11281044, 0.13418253])}
+[TEST]
+{'precision': array([0.05395539, 0.03835823]), 'recall': array([0.17522744, 0.24622879]), 'ndcg': array([0.14778192, 0.1702341 ])}
+[AdaPoolDiag ep851] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.200 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[851/2000] loss0.010-|Sample:3.87|
+EPOCH[852/2000] loss0.010-|Sample:3.98|
+EPOCH[853/2000] loss0.010-|Sample:3.83|
+EPOCH[854/2000] loss0.010-|Sample:3.88|
+EPOCH[855/2000] loss0.010-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02454116, 0.01791145]), 'recall': array([0.20194378, 0.28692931]), 'ndcg': array([0.11266857, 0.13409296])}
+[TEST]
+{'precision': array([0.05404079, 0.03842019]), 'recall': array([0.175496  , 0.24675431]), 'ndcg': array([0.14816392, 0.17070013])}
+EPOCH[856/2000] loss0.010-|Sample:3.86|
+EPOCH[857/2000] loss0.010-|Sample:3.88|
+EPOCH[858/2000] loss0.010-|Sample:3.93|
+EPOCH[859/2000] loss0.010-|Sample:3.71|
+EPOCH[860/2000] loss0.010-|Sample:3.87|
+[VALIDATION]
+{'precision': array([0.02453781, 0.0179014 ]), 'recall': array([0.20235297, 0.28700215]), 'ndcg': array([0.11294156, 0.13429706])}
+[TEST]
+{'precision': array([0.05395539, 0.03834986]), 'recall': array([0.17511199, 0.24662806]), 'ndcg': array([0.14796135, 0.17054238])}
+EPOCH[861/2000] loss0.010-|Sample:3.97|
+EPOCH[862/2000] loss0.010-|Sample:4.04|
+EPOCH[863/2000] loss0.010-|Sample:4.02|
+EPOCH[864/2000] loss0.010-|Sample:3.83|
+EPOCH[865/2000] loss0.010-|Sample:3.97|
+[VALIDATION]
+{'precision': array([0.02467178, 0.01790475]), 'recall': array([0.20399696, 0.28769312]), 'ndcg': array([0.11343277, 0.13452713])}
+[TEST]
+{'precision': array([0.0537896 , 0.03824603]), 'recall': array([0.1746871 , 0.24593576]), 'ndcg': array([0.14742066, 0.16994258])}
+EPOCH[866/2000] loss0.010-|Sample:4.04|
+EPOCH[867/2000] loss0.010-|Sample:3.98|
+EPOCH[868/2000] loss0.010-|Sample:3.86|
+EPOCH[869/2000] loss0.010-|Sample:3.88|
+EPOCH[870/2000] loss0.010-|Sample:3.99|
+[VALIDATION]
+{'precision': array([0.0245847 , 0.01789805]), 'recall': array([0.20281917, 0.28692928]), 'ndcg': array([0.11321623, 0.13443108])}
+[TEST]
+{'precision': array([0.0539286 , 0.03833311]), 'recall': array([0.17488983, 0.24626274]), 'ndcg': array([0.14777398, 0.17030732])}
+EPOCH[871/2000] loss0.010-|Sample:3.80|
+EPOCH[872/2000] loss0.010-|Sample:3.86|
+EPOCH[873/2000] loss0.010-|Sample:3.95|
+EPOCH[874/2000] loss0.010-|Sample:3.87|
+EPOCH[875/2000] loss0.010-|Sample:3.82|
+[VALIDATION]
+{'precision': array([0.02453111, 0.01792652]), 'recall': array([0.20215195, 0.28818857]), 'ndcg': array([0.11299043, 0.13461873])}
+[TEST]
+{'precision': array([0.05382812, 0.03834567]), 'recall': array([0.17471438, 0.2465189 ]), 'ndcg': array([0.14770037, 0.17042407])}
+EPOCH[876/2000] loss0.010-|Sample:3.93|
+EPOCH[877/2000] loss0.010-|Sample:4.05|
+EPOCH[878/2000] loss0.010-|Sample:3.73|
+EPOCH[879/2000] loss0.010-|Sample:3.84|
+EPOCH[880/2000] loss0.010-|Sample:3.87|
+[VALIDATION]
+{'precision': array([0.02451269, 0.01788549]), 'recall': array([0.20212602, 0.28813899]), 'ndcg': array([0.11300332, 0.13461575])}
+[TEST]
+{'precision': array([0.05404582, 0.03843861]), 'recall': array([0.17518121, 0.2468741 ]), 'ndcg': array([0.14786946, 0.1705091 ])}
+EPOCH[881/2000] loss0.010-|Sample:3.88|
+EPOCH[882/2000] loss0.010-|Sample:3.96|
+EPOCH[883/2000] loss0.010-|Sample:3.84|
+EPOCH[884/2000] loss0.010-|Sample:3.83|
+EPOCH[885/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02463661, 0.01788298]), 'recall': array([0.20331711, 0.28723141]), 'ndcg': array([0.11312829, 0.13425962])}
+[TEST]
+{'precision': array([0.05398553, 0.03840763]), 'recall': array([0.17514036, 0.24647732]), 'ndcg': array([0.14816185, 0.17074152])}
+EPOCH[886/2000] loss0.010-|Sample:3.87|
+EPOCH[887/2000] loss0.010-|Sample:3.79|
+EPOCH[888/2000] loss0.010-|Sample:4.04|
+EPOCH[889/2000] loss0.010-|Sample:3.77|
+EPOCH[890/2000] loss0.010-|Sample:3.97|
+[VALIDATION]
+{'precision': array([0.02457633, 0.01790056]), 'recall': array([0.20238224, 0.28748814]), 'ndcg': array([0.11292544, 0.13434627])}
+[TEST]
+{'precision': array([0.05412285, 0.03838419]), 'recall': array([0.17557808, 0.24623877]), 'ndcg': array([0.14805271, 0.17039882])}
+EPOCH[891/2000] loss0.010-|Sample:3.91|
+EPOCH[892/2000] loss0.010-|Sample:4.02|
+EPOCH[893/2000] loss0.010-|Sample:3.96|
+EPOCH[894/2000] loss0.010-|Sample:3.79|
+EPOCH[895/2000] loss0.010-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.02455456, 0.01795917]), 'recall': array([0.20219675, 0.28877956]), 'ndcg': array([0.11295848, 0.13472715])}
+[TEST]
+{'precision': array([0.05406591, 0.03838502]), 'recall': array([0.1752456 , 0.24631791]), 'ndcg': array([0.14799523, 0.17047012])}
+EPOCH[896/2000] loss0.010-|Sample:3.86|
+EPOCH[897/2000] loss0.010-|Sample:3.91|
+EPOCH[898/2000] loss0.010-|Sample:3.86|
+EPOCH[899/2000] loss0.010-|Sample:4.02|
+EPOCH[900/2000] loss0.010-|Sample:4.00|
+[Calib] ep900 gamma=0.250 eta=+0.000 applied=1 val recall@20 0.20737->0.20925 ndcg@20 0.11891->0.11933 gain=+0.00188 on 3000 val users
+[VALIDATION]
+{'precision': array([0.02430002, 0.01769459]), 'recall': array([0.20354853, 0.28608805]), 'ndcg': array([0.1135239 , 0.13442753])}
+[TEST]
+{'precision': array([0.05255543, 0.03730993]), 'recall': array([0.17295458, 0.24299817]), 'ndcg': array([0.14581569, 0.16800967])}
+[AdaPoolDiag ep901] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.197 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[901/2000] loss0.010-|Sample:3.91|
+EPOCH[902/2000] loss0.010-|Sample:3.84|
+EPOCH[903/2000] loss0.010-|Sample:3.97|
+EPOCH[904/2000] loss0.010-|Sample:3.85|
+EPOCH[905/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.0245981 , 0.01795248]), 'recall': array([0.20240224, 0.28794169]), 'ndcg': array([0.11291779, 0.13443463])}
+[TEST]
+{'precision': array([0.05402405, 0.03825273]), 'recall': array([0.17534699, 0.24621098]), 'ndcg': array([0.14813276, 0.17048643])}
+EPOCH[906/2000] loss0.010-|Sample:4.00|
+EPOCH[907/2000] loss0.010-|Sample:3.97|
+EPOCH[908/2000] loss0.010-|Sample:3.85|
+EPOCH[909/2000] loss0.010-|Sample:3.88|
+EPOCH[910/2000] loss0.010-|Sample:4.00|
+[VALIDATION]
+{'precision': array([0.02456461, 0.01795164]), 'recall': array([0.20257754, 0.28806493]), 'ndcg': array([0.11296657, 0.13450935])}
+[TEST]
+{'precision': array([0.05407931, 0.03832223]), 'recall': array([0.17572987, 0.24639051]), 'ndcg': array([0.14818023, 0.17053337])}
+EPOCH[911/2000] loss0.010-|Sample:3.90|
+EPOCH[912/2000] loss0.010-|Sample:3.97|
+EPOCH[913/2000] loss0.010-|Sample:3.85|
+EPOCH[914/2000] loss0.010-|Sample:3.85|
+EPOCH[915/2000] loss0.010-|Sample:3.94|
+[VALIDATION]
+{'precision': array([0.02461819, 0.01796001]), 'recall': array([0.20266534, 0.28718452]), 'ndcg': array([0.11276838, 0.13413113])}
+[TEST]
+{'precision': array([0.05399558, 0.03825692]), 'recall': array([0.17549765, 0.24639041]), 'ndcg': array([0.14791075, 0.17029487])}
+EPOCH[916/2000] loss0.010-|Sample:3.87|
+EPOCH[917/2000] loss0.010-|Sample:3.88|
+EPOCH[918/2000] loss0.010-|Sample:3.83|
+EPOCH[919/2000] loss0.010-|Sample:3.94|
+EPOCH[920/2000] loss0.010-|Sample:3.97|
+[VALIDATION]
+{'precision': array([0.02465168, 0.01795582]), 'recall': array([0.2024291 , 0.28716646]), 'ndcg': array([0.11293072, 0.13428697])}
+[TEST]
+{'precision': array([0.05407596, 0.03821338]), 'recall': array([0.1757523 , 0.24607794]), 'ndcg': array([0.14790826, 0.17009491])}
+EPOCH[921/2000] loss0.010-|Sample:4.00|
+EPOCH[922/2000] loss0.010-|Sample:3.96|
+EPOCH[923/2000] loss0.010-|Sample:3.80|
+EPOCH[924/2000] loss0.010-|Sample:3.96|
+EPOCH[925/2000] loss0.010-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02457298, 0.0179374 ]), 'recall': array([0.20231095, 0.28729088]), 'ndcg': array([0.1130443 , 0.13448956])}
+[TEST]
+{'precision': array([0.05401567, 0.03820919]), 'recall': array([0.17573108, 0.24572731]), 'ndcg': array([0.14804675, 0.17015715])}
+EPOCH[926/2000] loss0.010-|Sample:3.89|
+EPOCH[927/2000] loss0.010-|Sample:4.00|
+EPOCH[928/2000] loss0.010-|Sample:3.94|
+EPOCH[929/2000] loss0.010-|Sample:3.85|
+EPOCH[930/2000] loss0.010-|Sample:3.91|
+[VALIDATION]
+{'precision': array([0.02453781, 0.0179441 ]), 'recall': array([0.20220868, 0.28717175]), 'ndcg': array([0.11297441, 0.13442751])}
+[TEST]
+{'precision': array([0.05388171, 0.03825943]), 'recall': array([0.17507117, 0.24560572]), 'ndcg': array([0.14755923, 0.16990839])}
+EPOCH[931/2000] loss0.010-|Sample:3.96|
+EPOCH[932/2000] loss0.010-|Sample:3.86|
+EPOCH[933/2000] loss0.010-|Sample:3.91|
+EPOCH[934/2000] loss0.010-|Sample:3.86|
+EPOCH[935/2000] loss0.010-|Sample:3.93|
+[VALIDATION]
+{'precision': array([0.02451437, 0.0179642 ]), 'recall': array([0.20167381, 0.28772835]), 'ndcg': array([0.11291948, 0.13464022])}
+[TEST]
+{'precision': array([0.05381975, 0.03821589]), 'recall': array([0.17500078, 0.24589655]), 'ndcg': array([0.14739577, 0.16981372])}
+EPOCH[936/2000] loss0.010-|Sample:3.91|
+EPOCH[937/2000] loss0.010-|Sample:4.02|
+EPOCH[938/2000] loss0.010-|Sample:3.87|
+EPOCH[939/2000] loss0.010-|Sample:3.74|
+EPOCH[940/2000] loss0.010-|Sample:4.00|
+[VALIDATION]
+{'precision': array([0.02465001, 0.01798429]), 'recall': array([0.20271086, 0.28833611]), 'ndcg': array([0.11320958, 0.13473398])}
+[TEST]
+{'precision': array([0.05382812, 0.03817319]), 'recall': array([0.17509982, 0.24568365]), 'ndcg': array([0.14770117, 0.17000896])}
+EPOCH[941/2000] loss0.010-|Sample:3.88|
+EPOCH[942/2000] loss0.010-|Sample:3.83|
+EPOCH[943/2000] loss0.010-|Sample:3.96|
+EPOCH[944/2000] loss0.010-|Sample:3.84|
+EPOCH[945/2000] loss0.010-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.0245914 , 0.01790977]), 'recall': array([0.20245599, 0.28683285]), 'ndcg': array([0.11303762, 0.13432162])}
+[TEST]
+{'precision': array([0.05403242, 0.03834316]), 'recall': array([0.17573468, 0.24635786]), 'ndcg': array([0.14808686, 0.17043675])}
+EPOCH[946/2000] loss0.010-|Sample:3.87|
+EPOCH[947/2000] loss0.010-|Sample:3.95|
+EPOCH[948/2000] loss0.010-|Sample:3.97|
+EPOCH[949/2000] loss0.010-|Sample:3.82|
+EPOCH[950/2000] loss0.010-|Sample:3.75|
+[VALIDATION]
+{'precision': array([0.02466006, 0.01796336]), 'recall': array([0.20256077, 0.28779031]), 'ndcg': array([0.11303036, 0.13448334])}
+[TEST]
+{'precision': array([0.05389175, 0.03834232]), 'recall': array([0.1751417 , 0.24646216]), 'ndcg': array([0.14798451, 0.17056673])}
+[AdaPoolDiag ep951] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.196 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[951/2000] loss0.010-|Sample:3.95|
+EPOCH[952/2000] loss0.010-|Sample:3.91|
+EPOCH[953/2000] loss0.010-|Sample:3.88|
+EPOCH[954/2000] loss0.010-|Sample:4.06|
+EPOCH[955/2000] loss0.010-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02458135, 0.01787461]), 'recall': array([0.20243773, 0.287499  ]), 'ndcg': array([0.11303761, 0.13442288])}
+[TEST]
+{'precision': array([0.05403242, 0.03835907]), 'recall': array([0.17553425, 0.24675153]), 'ndcg': array([0.14840347, 0.17088842])}
+BEST-TEST ndcg20=0.148403 0.14840346954003378 0.17088842009911867 0.17553424950253366 0.2467515262014764 0.05403242012191041 0.03835906624690202
+
+EPOCH[956/2000] loss0.010-|Sample:3.86|
+EPOCH[957/2000] loss0.010-|Sample:3.93|
+EPOCH[958/2000] loss0.010-|Sample:3.84|
+EPOCH[959/2000] loss0.010-|Sample:3.85|
+EPOCH[960/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02463996, 0.01795331]), 'recall': array([0.20286011, 0.28738286]), 'ndcg': array([0.11314994, 0.13448369])}
+[TEST]
+{'precision': array([0.05401567, 0.03830799]), 'recall': array([0.17559171, 0.24622946]), 'ndcg': array([0.14829935, 0.17064964])}
+EPOCH[961/2000] loss0.010-|Sample:3.91|
+EPOCH[962/2000] loss0.010-|Sample:3.91|
+EPOCH[963/2000] loss0.010-|Sample:4.02|
+EPOCH[964/2000] loss0.010-|Sample:3.88|
+EPOCH[965/2000] loss0.010-|Sample:3.81|
+[VALIDATION]
+{'precision': array([0.02462657, 0.0179081 ]), 'recall': array([0.20235594, 0.28673392]), 'ndcg': array([0.11291519, 0.13417018])}
+[TEST]
+{'precision': array([0.05388841, 0.03832976]), 'recall': array([0.17503636, 0.24630998]), 'ndcg': array([0.14798211, 0.17051843])}
+EPOCH[966/2000] loss0.010-|Sample:3.95|
+EPOCH[967/2000] loss0.010-|Sample:3.86|
+EPOCH[968/2000] loss0.010-|Sample:3.90|
+EPOCH[969/2000] loss0.010-|Sample:3.89|
+EPOCH[970/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02455623, 0.01793824]), 'recall': array([0.20209743, 0.28800539]), 'ndcg': array([0.11286659, 0.13446038])}
+[TEST]
+{'precision': array([0.0539018 , 0.03831385]), 'recall': array([0.17518712, 0.24633128]), 'ndcg': array([0.14791916, 0.17043172])}
+EPOCH[971/2000] loss0.010-|Sample:3.97|
+EPOCH[972/2000] loss0.010-|Sample:3.89|
+EPOCH[973/2000] loss0.010-|Sample:3.83|
+EPOCH[974/2000] loss0.010-|Sample:3.97|
+EPOCH[975/2000] loss0.010-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.02466173, 0.01796671]), 'recall': array([0.20231201, 0.28807475]), 'ndcg': array([0.11320739, 0.13474876])}
+[TEST]
+{'precision': array([0.05393362, 0.03839674]), 'recall': array([0.17550928, 0.24668468]), 'ndcg': array([0.14842401, 0.1709916 ])}
+BEST-TEST ndcg20=0.148424 0.14842401254308718 0.170991597316479 0.17550927981481468 0.2466846787942396 0.053933619130551294 0.038396744591064375
+
+EPOCH[976/2000] loss0.010-|Sample:3.85|
+EPOCH[977/2000] loss0.010-|Sample:3.92|
+EPOCH[978/2000] loss0.010-|Sample:3.99|
+EPOCH[979/2000] loss0.010-|Sample:4.00|
+EPOCH[980/2000] loss0.010-|Sample:3.91|
+[VALIDATION]
+{'precision': array([0.02463829, 0.0179575 ]), 'recall': array([0.2024585 , 0.28846782]), 'ndcg': array([0.11302732, 0.13461114])}
+[TEST]
+{'precision': array([0.05394534, 0.0383599 ]), 'recall': array([0.17511954, 0.24661136]), 'ndcg': array([0.14813116, 0.17071818])}
+EPOCH[981/2000] loss0.010-|Sample:3.92|
+EPOCH[982/2000] loss0.010-|Sample:3.89|
+EPOCH[983/2000] loss0.010-|Sample:3.95|
+EPOCH[984/2000] loss0.010-|Sample:3.78|
+EPOCH[985/2000] loss0.010-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.02454284, 0.01793238]), 'recall': array([0.20199391, 0.28826262]), 'ndcg': array([0.11282809, 0.13449652])}
+[TEST]
+{'precision': array([0.05401902, 0.0383599 ]), 'recall': array([0.17583336, 0.24675347]), 'ndcg': array([0.14868056, 0.17112422])}
+BEST-TEST ndcg20=0.148681 0.14868056165018573 0.1711242185623848 0.17583335657217944 0.24675346677349047 0.05401902337731931 0.03835990354343898
+
+EPOCH[986/2000] loss0.010-|Sample:3.83|
+EPOCH[987/2000] loss0.010-|Sample:3.82|
+EPOCH[988/2000] loss0.010-|Sample:3.79|
+EPOCH[989/2000] loss0.010-|Sample:3.97|
+EPOCH[990/2000] loss0.010-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.02458972, 0.01800606]), 'recall': array([0.20233657, 0.28885851]), 'ndcg': array([0.11289859, 0.13465588])}
+[TEST]
+{'precision': array([0.05385324, 0.03834567]), 'recall': array([0.1752566 , 0.24680764]), 'ndcg': array([0.1480959, 0.1707482])}
+EPOCH[991/2000] loss0.010-|Sample:3.95|
+EPOCH[992/2000] loss0.010-|Sample:3.84|
+EPOCH[993/2000] loss0.010-|Sample:4.00|
+EPOCH[994/2000] loss0.010-|Sample:3.84|
+EPOCH[995/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02451269, 0.01790391]), 'recall': array([0.20189455, 0.28798384]), 'ndcg': array([0.11251094, 0.13411981])}
+[TEST]
+{'precision': array([0.05386329, 0.0383239 ]), 'recall': array([0.17527622, 0.24648883]), 'ndcg': array([0.14815442, 0.17069099])}
+EPOCH[996/2000] loss0.010-|Sample:3.83|
+EPOCH[997/2000] loss0.010-|Sample:3.87|
+EPOCH[998/2000] loss0.010-|Sample:3.93|
+EPOCH[999/2000] loss0.010-|Sample:3.87|
+EPOCH[1000/2000] loss0.010-|Sample:3.89|
+[Calib] ep1000 gamma=0.250 eta=+0.000 applied=1 val recall@20 0.20344->0.20635 ndcg@20 0.11767->0.11871 gain=+0.00291 on 3000 val users
+[VALIDATION]
+{'precision': array([0.0243804 , 0.01769626]), 'recall': array([0.20267476, 0.2869439 ]), 'ndcg': array([0.11345443, 0.13457247])}
+[TEST]
+{'precision': array([0.05278317, 0.03733087]), 'recall': array([0.17392394, 0.24269773]), 'ndcg': array([0.14678098, 0.16856783])}
+[AdaPoolDiag ep1001] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.203 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[1001/2000] loss0.010-|Sample:3.84|
+EPOCH[1002/2000] loss0.010-|Sample:3.92|
+EPOCH[1003/2000] loss0.010-|Sample:3.97|
+EPOCH[1004/2000] loss0.010-|Sample:3.85|
+EPOCH[1005/2000] loss0.010-|Sample:3.91|
+[VALIDATION]
+{'precision': array([0.0243938 , 0.01791898]), 'recall': array([0.20031015, 0.28777486]), 'ndcg': array([0.11202089, 0.13397296])}
+[TEST]
+{'precision': array([0.05409438, 0.03829041]), 'recall': array([0.17603832, 0.24655362]), 'ndcg': array([0.14857587, 0.17082257])}
+EPOCH[1006/2000] loss0.010-|Sample:3.75|
+EPOCH[1007/2000] loss0.010-|Sample:3.91|
+EPOCH[1008/2000] loss0.010-|Sample:4.01|
+EPOCH[1009/2000] loss0.010-|Sample:3.91|
+EPOCH[1010/2000] loss0.010-|Sample:3.92|
+[VALIDATION]
+{'precision': array([0.02455121, 0.01794996]), 'recall': array([0.20154705, 0.28813314]), 'ndcg': array([0.11264826, 0.13437463])}
+[TEST]
+{'precision': array([0.05391017, 0.03837246]), 'recall': array([0.17548456, 0.24688437]), 'ndcg': array([0.14838103, 0.17098922])}
+EPOCH[1011/2000] loss0.010-|Sample:3.84|
+EPOCH[1012/2000] loss0.010-|Sample:3.92|
+EPOCH[1013/2000] loss0.010-|Sample:3.77|
+EPOCH[1014/2000] loss0.010-|Sample:3.85|
+EPOCH[1015/2000] loss0.010-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02455958, 0.0179575 ]), 'recall': array([0.2018981 , 0.28755227]), 'ndcg': array([0.11244915, 0.13401519])}
+[TEST]
+{'precision': array([0.05404749, 0.03838   ]), 'recall': array([0.17545403, 0.24631121]), 'ndcg': array([0.14833595, 0.1707329 ])}
+EPOCH[1016/2000] loss0.010-|Sample:3.85|
+EPOCH[1017/2000] loss0.010-|Sample:3.93|
+EPOCH[1018/2000] loss0.010-|Sample:3.85|
+EPOCH[1019/2000] loss0.010-|Sample:3.85|
+EPOCH[1020/2000] loss0.010-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02455456, 0.01799853]), 'recall': array([0.20195596, 0.28763797]), 'ndcg': array([0.11264952, 0.13426921])}
+[TEST]
+{'precision': array([0.0540207 , 0.03836576]), 'recall': array([0.17563799, 0.2464302 ]), 'ndcg': array([0.14806645, 0.17045411])}
+EPOCH[1021/2000] loss0.010-|Sample:3.88|
+EPOCH[1022/2000] loss0.010-|Sample:3.91|
+EPOCH[1023/2000] loss0.010-|Sample:3.89|
+EPOCH[1024/2000] loss0.010-|Sample:3.92|
+EPOCH[1025/2000] loss0.010-|Sample:3.97|
+[VALIDATION]
+{'precision': array([0.02447753, 0.01792819]), 'recall': array([0.20163886, 0.28708471]), 'ndcg': array([0.11266294, 0.13423056])}
+[TEST]
+{'precision': array([0.0540073, 0.03838  ]), 'recall': array([0.17539908, 0.24669967]), 'ndcg': array([0.14825345, 0.17076967])}
+EPOCH[1026/2000] loss0.010-|Sample:3.81|
+EPOCH[1027/2000] loss0.010-|Sample:3.87|
+EPOCH[1028/2000] loss0.010-|Sample:3.88|
+EPOCH[1029/2000] loss0.010-|Sample:3.80|
+EPOCH[1030/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02447753, 0.0179374 ]), 'recall': array([0.20144089, 0.28764465]), 'ndcg': array([0.11282007, 0.13455651])}
+[TEST]
+{'precision': array([0.05391352, 0.03831469]), 'recall': array([0.17510738, 0.24626872]), 'ndcg': array([0.14806535, 0.17055667])}
+EPOCH[1031/2000] loss0.010-|Sample:3.84|
+EPOCH[1032/2000] loss0.010-|Sample:3.92|
+EPOCH[1033/2000] loss0.010-|Sample:3.86|
+EPOCH[1034/2000] loss0.010-|Sample:3.85|
+EPOCH[1035/2000] loss0.010-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.02446413, 0.0179014 ]), 'recall': array([0.20152659, 0.28684701]), 'ndcg': array([0.11271125, 0.13424455])}
+[TEST]
+{'precision': array([0.05398051, 0.03836576]), 'recall': array([0.17547277, 0.24661874]), 'ndcg': array([0.14846267, 0.17095452])}
+EPOCH[1036/2000] loss0.010-|Sample:3.82|
+EPOCH[1037/2000] loss0.010-|Sample:3.79|
+EPOCH[1038/2000] loss0.010-|Sample:3.94|
+EPOCH[1039/2000] loss0.010-|Sample:3.77|
+EPOCH[1040/2000] loss0.010-|Sample:3.91|
+[VALIDATION]
+{'precision': array([0.02453446, 0.01791061]), 'recall': array([0.2020347 , 0.28696926]), 'ndcg': array([0.1127807 , 0.13418948])}
+[TEST]
+{'precision': array([0.05396376, 0.03839088]), 'recall': array([0.17531153, 0.24645456]), 'ndcg': array([0.14823539, 0.17075367])}
+EPOCH[1041/2000] loss0.010-|Sample:3.92|
+EPOCH[1042/2000] loss0.010-|Sample:3.82|
+EPOCH[1043/2000] loss0.010-|Sample:3.88|
+EPOCH[1044/2000] loss0.010-|Sample:3.86|
+EPOCH[1045/2000] loss0.010-|Sample:3.87|
+[VALIDATION]
+{'precision': array([0.02458805, 0.01792819]), 'recall': array([0.2022954 , 0.28704382]), 'ndcg': array([0.11286708, 0.1342582 ])}
+[TEST]
+{'precision': array([0.05387333, 0.03829878]), 'recall': array([0.17504637, 0.24614003]), 'ndcg': array([0.14829673, 0.17079341])}
+EPOCH[1046/2000] loss0.010-|Sample:3.97|
+EPOCH[1047/2000] loss0.010-|Sample:3.97|
+EPOCH[1048/2000] loss0.010-|Sample:3.82|
+EPOCH[1049/2000] loss0.010-|Sample:3.83|
+EPOCH[1050/2000] loss0.010-|Sample:4.16|
+[VALIDATION]
+{'precision': array([0.02459475, 0.01799936]), 'recall': array([0.20285051, 0.28868704]), 'ndcg': array([0.11322321, 0.13483971])}
+[TEST]
+{'precision': array([0.0538951 , 0.03833813]), 'recall': array([0.17512861, 0.24629461]), 'ndcg': array([0.14824342, 0.17076229])}
+[AdaPoolDiag ep1051] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.197 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[1051/2000] loss0.010-|Sample:3.90|
+EPOCH[1052/2000] loss0.010-|Sample:3.88|
+EPOCH[1053/2000] loss0.010-|Sample:3.90|
+EPOCH[1054/2000] loss0.010-|Sample:3.92|
+EPOCH[1055/2000] loss0.010-|Sample:4.04|
+[VALIDATION]
+{'precision': array([0.02458638, 0.01797424]), 'recall': array([0.2020208 , 0.28812809]), 'ndcg': array([0.11300279, 0.13466568])}
+[TEST]
+{'precision': array([0.05383314, 0.03831553]), 'recall': array([0.17514213, 0.24639934]), 'ndcg': array([0.14813982, 0.1707048 ])}
+EPOCH[1056/2000] loss0.010-|Sample:3.99|
+EPOCH[1057/2000] loss0.010-|Sample:3.87|
+EPOCH[1058/2000] loss0.010-|Sample:3.88|
+EPOCH[1059/2000] loss0.010-|Sample:3.87|
+EPOCH[1060/2000] loss0.010-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02456795, 0.01795666]), 'recall': array([0.20189465, 0.28747318]), 'ndcg': array([0.11286732, 0.13445925])}
+[TEST]
+{'precision': array([0.05386664, 0.0383306 ]), 'recall': array([0.17523634, 0.24637555]), 'ndcg': array([0.14813184, 0.17065712])}
+EPOCH[1061/2000] loss0.010-|Sample:3.87|
+EPOCH[1062/2000] loss0.010-|Sample:3.91|
+EPOCH[1063/2000] loss0.010-|Sample:3.90|
+EPOCH[1064/2000] loss0.010-|Sample:4.03|
+EPOCH[1065/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02451604, 0.01793824]), 'recall': array([0.20170529, 0.28760694]), 'ndcg': array([0.11266061, 0.13431356])}
+[TEST]
+{'precision': array([0.05371927, 0.03829292]), 'recall': array([0.17471037, 0.24636236]), 'ndcg': array([0.14795458, 0.17065487])}
+EPOCH[1066/2000] loss0.010-|Sample:3.89|
+EPOCH[1067/2000] loss0.010-|Sample:3.83|
+EPOCH[1068/2000] loss0.010-|Sample:3.83|
+EPOCH[1069/2000] loss0.010-|Sample:4.00|
+EPOCH[1070/2000] loss0.010-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.02454284, 0.01797424]), 'recall': array([0.20172591, 0.28788069]), 'ndcg': array([0.11274496, 0.13445592])}
+[TEST]
+{'precision': array([0.05391017, 0.03843275]), 'recall': array([0.17535675, 0.24672606]), 'ndcg': array([0.14815608, 0.17079883])}
+EPOCH[1071/2000] loss0.010-|Sample:3.93|
+EPOCH[1072/2000] loss0.010-|Sample:3.91|
+EPOCH[1073/2000] loss0.010-|Sample:3.87|
+EPOCH[1074/2000] loss0.010-|Sample:3.75|
+EPOCH[1075/2000] loss0.010-|Sample:3.93|
+[VALIDATION]
+{'precision': array([0.02452442, 0.01793908]), 'recall': array([0.20174547, 0.28726398]), 'ndcg': array([0.11289673, 0.13446034])}
+[TEST]
+{'precision': array([0.05381137, 0.0383934 ]), 'recall': array([0.17466786, 0.24653075]), 'ndcg': array([0.14782783, 0.17058646])}
+EPOCH[1076/2000] loss0.010-|Sample:3.86|
+EPOCH[1077/2000] loss0.010-|Sample:4.07|
+EPOCH[1078/2000] loss0.010-|Sample:3.93|
+EPOCH[1079/2000] loss0.010-|Sample:4.01|
+EPOCH[1080/2000] loss0.010-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.02460312, 0.01794745]), 'recall': array([0.20285135, 0.28712033]), 'ndcg': array([0.11337958, 0.13466643])}
+[TEST]
+{'precision': array([0.05378458, 0.0383172 ]), 'recall': array([0.1747633 , 0.24629358]), 'ndcg': array([0.14796805, 0.17060115])}
+EPOCH[1081/2000] loss0.010-|Sample:3.90|
+EPOCH[1082/2000] loss0.010-|Sample:3.89|
+EPOCH[1083/2000] loss0.010-|Sample:4.01|
+EPOCH[1084/2000] loss0.010-|Sample:3.78|
+EPOCH[1085/2000] loss0.010-|Sample:3.84|
+[VALIDATION]
+{'precision': array([0.02461819, 0.0179374 ]), 'recall': array([0.20252636, 0.28725317]), 'ndcg': array([0.11310122, 0.134455  ])}
+[TEST]
+{'precision': array([0.0537042 , 0.03833478]), 'recall': array([0.17473175, 0.24665759]), 'ndcg': array([0.14790834, 0.17069519])}
+EPOCH[1086/2000] loss0.010-|Sample:4.01|
+EPOCH[1087/2000] loss0.010-|Sample:3.82|
+EPOCH[1088/2000] loss0.010-|Sample:3.95|
+EPOCH[1089/2000] loss0.010-|Sample:3.89|
+EPOCH[1090/2000] loss0.010-|Sample:3.93|
+[VALIDATION]
+{'precision': array([0.02453949, 0.0179441 ]), 'recall': array([0.202008  , 0.28672972]), 'ndcg': array([0.11296973, 0.13437338])}
+[TEST]
+{'precision': array([0.0538097 , 0.03835321]), 'recall': array([0.17471463, 0.24669695]), 'ndcg': array([0.14791808, 0.17068599])}
+EPOCH[1091/2000] loss0.010-|Sample:3.87|
+EPOCH[1092/2000] loss0.010-|Sample:3.93|
+EPOCH[1093/2000] loss0.010-|Sample:3.83|
+EPOCH[1094/2000] loss0.010-|Sample:3.94|
+EPOCH[1095/2000] loss0.010-|Sample:4.00|
+[VALIDATION]
+{'precision': array([0.02455623, 0.0179215 ]), 'recall': array([0.20230878, 0.28695116]), 'ndcg': array([0.11286791, 0.13423532])}
+[TEST]
+{'precision': array([0.05391185, 0.03832055]), 'recall': array([0.17514684, 0.24669036]), 'ndcg': array([0.14822308, 0.17081013])}
+EPOCH[1096/2000] loss0.010-|Sample:3.77|
+EPOCH[1097/2000] loss0.010-|Sample:3.91|
+EPOCH[1098/2000] loss0.010-|Sample:4.03|
+EPOCH[1099/2000] loss0.010-|Sample:3.88|
+EPOCH[1100/2000] loss0.010-|Sample:3.92|
+[Calib] ep1100 gamma=0.200 eta=+0.000 applied=0 val recall@20 0.20552->0.20552 ndcg@20 0.11709->0.11709 gain=+0.00000 on 3000 val users
+[VALIDATION]
+{'precision': array([0.02459307, 0.0178319 ]), 'recall': array([0.20288468, 0.28608437]), 'ndcg': array([0.11301892, 0.13401117])}
+[TEST]
+{'precision': array([0.05380133, 0.03836242]), 'recall': array([0.1748064 , 0.24664047]), 'ndcg': array([0.14815179, 0.17086259])}
+[AdaPoolDiag ep1101] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.196 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[1101/2000] loss0.010-|Sample:3.94|
+EPOCH[1102/2000] loss0.010-|Sample:3.87|
+EPOCH[1103/2000] loss0.010-|Sample:3.76|
+EPOCH[1104/2000] loss0.010-|Sample:3.83|
+EPOCH[1105/2000] loss0.010-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.0245914 , 0.01785786]), 'recall': array([0.20253551, 0.28637147]), 'ndcg': array([0.11266714, 0.13379234])}
+[TEST]
+{'precision': array([0.05365564, 0.03828622]), 'recall': array([0.17466242, 0.24635632]), 'ndcg': array([0.14790522, 0.17058281])}
+EPOCH[1106/2000] loss0.010-|Sample:3.91|
+EPOCH[1107/2000] loss0.010-|Sample:3.91|
+EPOCH[1108/2000] loss0.010-|Sample:3.92|
+EPOCH[1109/2000] loss0.010-|Sample:3.88|
+EPOCH[1110/2000] loss0.010-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02451772, 0.01787963]), 'recall': array([0.20224109, 0.28687968]), 'ndcg': array([0.11264031, 0.13397395])}
+[TEST]
+{'precision': array([0.05366903, 0.03819747]), 'recall': array([0.17450441, 0.24585894]), 'ndcg': array([0.14782304, 0.17037681])}
+EPOCH[1111/2000] loss0.010-|Sample:3.94|
+EPOCH[1112/2000] loss0.010-|Sample:3.94|
+EPOCH[1113/2000] loss0.010-|Sample:4.03|
+EPOCH[1114/2000] loss0.010-|Sample:3.91|
+EPOCH[1115/2000] loss0.010-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.02450934, 0.01788214]), 'recall': array([0.20161931, 0.28670174]), 'ndcg': array([0.11254753, 0.13398183])}
+[TEST]
+{'precision': array([0.05370253, 0.03828203]), 'recall': array([0.17450864, 0.24598236]), 'ndcg': array([0.14769216, 0.17033589])}
+EPOCH[1116/2000] loss0.010-|Sample:3.81|
+EPOCH[1117/2000] loss0.010-|Sample:3.92|
+EPOCH[1118/2000] loss0.010-|Sample:3.90|
+EPOCH[1119/2000] loss0.010-|Sample:3.91|
+EPOCH[1120/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02452944, 0.01790224]), 'recall': array([0.20184976, 0.28777393]), 'ndcg': array([0.11273821, 0.13434039])}
+[TEST]
+{'precision': array([0.0536975 , 0.03836828]), 'recall': array([0.1747321 , 0.24659063]), 'ndcg': array([0.14787199, 0.170658  ])}
+EPOCH[1121/2000] loss0.010-|Sample:3.90|
+EPOCH[1122/2000] loss0.010-|Sample:3.87|
+EPOCH[1123/2000] loss0.010-|Sample:3.88|
+EPOCH[1124/2000] loss0.010-|Sample:3.88|
+EPOCH[1125/2000] loss0.010-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02448088, 0.01787461]), 'recall': array([0.20121601, 0.2869632 ]), 'ndcg': array([0.1123806 , 0.13394808])}
+[TEST]
+{'precision': array([0.05388338, 0.03837246]), 'recall': array([0.1749729 , 0.24639897]), 'ndcg': array([0.14798738, 0.17057524])}
+EPOCH[1126/2000] loss0.010-|Sample:3.91|
+EPOCH[1127/2000] loss0.010-|Sample:3.91|
+EPOCH[1128/2000] loss0.010-|Sample:4.02|
+EPOCH[1129/2000] loss0.010-|Sample:3.80|
+EPOCH[1130/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02456795, 0.01790977]), 'recall': array([0.20159869, 0.2865136 ]), 'ndcg': array([0.11277507, 0.13418674])}
+[TEST]
+{'precision': array([0.05372429, 0.03835739]), 'recall': array([0.17478658, 0.24670173]), 'ndcg': array([0.14762868, 0.1704191 ])}
+EPOCH[1131/2000] loss0.010-|Sample:3.90|
+EPOCH[1132/2000] loss0.010-|Sample:4.14|
+EPOCH[1133/2000] loss0.010-|Sample:3.99|
+EPOCH[1134/2000] loss0.010-|Sample:3.97|
+EPOCH[1135/2000] loss0.010-|Sample:3.91|
+[VALIDATION]
+{'precision': array([0.02466843, 0.01793824]), 'recall': array([0.20317123, 0.28700142]), 'ndcg': array([0.11326991, 0.13442768])}
+[TEST]
+{'precision': array([0.05388506, 0.03835488]), 'recall': array([0.17516462, 0.24678686]), 'ndcg': array([0.14790354, 0.17053977])}
+EPOCH[1136/2000] loss0.010-|Sample:4.01|
+EPOCH[1137/2000] loss0.010-|Sample:4.07|
+EPOCH[1138/2000] loss0.010-|Sample:3.89|
+EPOCH[1139/2000] loss0.010-|Sample:3.87|
+EPOCH[1140/2000] loss0.010-|Sample:3.94|
+[VALIDATION]
+{'precision': array([0.02461652, 0.01792903]), 'recall': array([0.20290886, 0.2870929 ]), 'ndcg': array([0.11338264, 0.1346219 ])}
+[TEST]
+{'precision': array([0.05392022, 0.03833478]), 'recall': array([0.17536318, 0.24649355]), 'ndcg': array([0.14830462, 0.1708093 ])}
+EPOCH[1141/2000] loss0.010-|Sample:3.74|
+EPOCH[1142/2000] loss0.010-|Sample:3.89|
+EPOCH[1143/2000] loss0.010-|Sample:4.00|
+EPOCH[1144/2000] loss0.010-|Sample:3.96|
+EPOCH[1145/2000] loss0.010-|Sample:3.94|
+[VALIDATION]
+{'precision': array([0.02459475, 0.01794075]), 'recall': array([0.20239724, 0.28700643]), 'ndcg': array([0.11300033, 0.13435256])}
+[TEST]
+{'precision': array([0.05387836, 0.03831804]), 'recall': array([0.17501577, 0.24627741]), 'ndcg': array([0.14839389, 0.17092027])}
+EPOCH[1146/2000] loss0.010-|Sample:3.98|
+EPOCH[1147/2000] loss0.010-|Sample:3.88|
+EPOCH[1148/2000] loss0.010-|Sample:3.79|
+EPOCH[1149/2000] loss0.010-|Sample:3.91|
+EPOCH[1150/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02445408, 0.01789638]), 'recall': array([0.20129237, 0.28664434]), 'ndcg': array([0.11255115, 0.1341159 ])}
+[TEST]
+{'precision': array([0.05401065, 0.03832976]), 'recall': array([0.17554892, 0.24640138]), 'ndcg': array([0.14838545, 0.17075821])}
+[AdaPoolDiag ep1151] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.199 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[1151/2000] loss0.010-|Sample:3.92|
+EPOCH[1152/2000] loss0.010-|Sample:4.05|
+EPOCH[1153/2000] loss0.010-|Sample:3.91|
+EPOCH[1154/2000] loss0.010-|Sample:3.90|
+EPOCH[1155/2000] loss0.010-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02464834, 0.01791647]), 'recall': array([0.20288067, 0.28675464]), 'ndcg': array([0.11298543, 0.13414588])}
+[TEST]
+{'precision': array([0.05387501, 0.03829459]), 'recall': array([0.17518538, 0.2464477 ]), 'ndcg': array([0.14840575, 0.17093547])}
+EPOCH[1156/2000] loss0.010-|Sample:3.85|
+EPOCH[1157/2000] loss0.010-|Sample:3.91|
+EPOCH[1158/2000] loss0.010-|Sample:3.99|
+EPOCH[1159/2000] loss0.010-|Sample:3.86|
+EPOCH[1160/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02450265, 0.01786623]), 'recall': array([0.20243359, 0.28611941]), 'ndcg': array([0.1127639 , 0.13394089])}
+[TEST]
+{'precision': array([0.05402907, 0.03840177]), 'recall': array([0.17559693, 0.24681298]), 'ndcg': array([0.14851512, 0.17102416])}
+EPOCH[1161/2000] loss0.010-|Sample:3.80|
+EPOCH[1162/2000] loss0.010-|Sample:3.94|
+EPOCH[1163/2000] loss0.010-|Sample:3.88|
+EPOCH[1164/2000] loss0.010-|Sample:3.79|
+EPOCH[1165/2000] loss0.010-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02450265, 0.01793238]), 'recall': array([0.20240662, 0.28694164]), 'ndcg': array([0.11283585, 0.13422226])}
+[TEST]
+{'precision': array([0.05396209, 0.03834734]), 'recall': array([0.1755348 , 0.24671027]), 'ndcg': array([0.14823206, 0.17073202])}
+EPOCH[1166/2000] loss0.010-|Sample:3.87|
+EPOCH[1167/2000] loss0.010-|Sample:3.90|
+EPOCH[1168/2000] loss0.010-|Sample:3.89|
+EPOCH[1169/2000] loss0.010-|Sample:3.85|
+EPOCH[1170/2000] loss0.010-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02457633, 0.01792401]), 'recall': array([0.20282739, 0.28713446]), 'ndcg': array([0.1128974 , 0.13420411])}
+[TEST]
+{'precision': array([0.05407094, 0.03835153]), 'recall': array([0.17603288, 0.24667432]), 'ndcg': array([0.14839771, 0.17071756])}
+EPOCH[1171/2000] loss0.010-|Sample:3.95|
+EPOCH[1172/2000] loss0.010-|Sample:3.92|
+EPOCH[1173/2000] loss0.010-|Sample:3.90|
+EPOCH[1174/2000] loss0.010-|Sample:3.85|
+EPOCH[1175/2000] loss0.010-|Sample:3.81|
+[VALIDATION]
+{'precision': array([0.02453279, 0.01792317]), 'recall': array([0.20196743, 0.28722033]), 'ndcg': array([0.11259117, 0.13409984])}
+[TEST]
+{'precision': array([0.05405921, 0.03838921]), 'recall': array([0.17581003, 0.24662084]), 'ndcg': array([0.14826414, 0.17065953])}
+EPOCH[1176/2000] loss0.010-|Sample:3.97|
+EPOCH[1177/2000] loss0.010-|Sample:3.93|
+EPOCH[1178/2000] loss0.010-|Sample:3.89|
+EPOCH[1179/2000] loss0.010-|Sample:3.93|
+EPOCH[1180/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02451772, 0.01794913]), 'recall': array([0.2014    , 0.28752725]), 'ndcg': array([0.11226907, 0.13396247])}
+[TEST]
+{'precision': array([0.05418816, 0.03846122]), 'recall': array([0.17624206, 0.24708186]), 'ndcg': array([0.1489052 , 0.17130551])}
+BEST-TEST ndcg20=0.148905 0.14890519530014928 0.17130551179847087 0.1762420574555057 0.24708186468082974 0.054188157277781444 0.03846121642440888
+
+EPOCH[1181/2000] loss0.010-|Sample:3.92|
+EPOCH[1182/2000] loss0.010-|Sample:4.00|
+EPOCH[1183/2000] loss0.010-|Sample:3.85|
+EPOCH[1184/2000] loss0.010-|Sample:3.82|
+EPOCH[1185/2000] loss0.010-|Sample:3.97|
+[VALIDATION]
+{'precision': array([0.02458303, 0.0179709 ]), 'recall': array([0.20225313, 0.2876506 ]), 'ndcg': array([0.11262058, 0.13415157])}
+[TEST]
+{'precision': array([0.05402907, 0.03830046]), 'recall': array([0.17569144, 0.24598749]), 'ndcg': array([0.14830634, 0.17054537])}
+EPOCH[1186/2000] loss0.010-|Sample:3.82|
+EPOCH[1187/2000] loss0.010-|Sample:3.88|
+EPOCH[1188/2000] loss0.010-|Sample:3.83|
+EPOCH[1189/2000] loss0.010-|Sample:3.97|
+EPOCH[1190/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02451772, 0.01799183]), 'recall': array([0.2028644 , 0.28818652]), 'ndcg': array([0.11278833, 0.13434715])}
+[TEST]
+{'precision': array([0.05398553, 0.03833981]), 'recall': array([0.17564371, 0.24646576]), 'ndcg': array([0.14839917, 0.1707921 ])}
+EPOCH[1191/2000] loss0.010-|Sample:3.85|
+EPOCH[1192/2000] loss0.010-|Sample:3.83|
+EPOCH[1193/2000] loss0.010-|Sample:3.78|
+EPOCH[1194/2000] loss0.010-|Sample:3.91|
+EPOCH[1195/2000] loss0.010-|Sample:3.95|
+[VALIDATION]
+{'precision': array([0.02460145, 0.01795666]), 'recall': array([0.20225125, 0.28729162]), 'ndcg': array([0.11281812, 0.13424908])}
+[TEST]
+{'precision': array([0.05401735, 0.03825105]), 'recall': array([0.17563831, 0.24618201]), 'ndcg': array([0.1484238 , 0.17067657])}
+EPOCH[1196/2000] loss0.010-|Sample:3.90|
+EPOCH[1197/2000] loss0.010-|Sample:3.95|
+EPOCH[1198/2000] loss0.010-|Sample:3.88|
+EPOCH[1199/2000] loss0.010-|Sample:3.95|
+EPOCH[1200/2000] loss0.010-|Sample:3.85|
+[Calib] ep1200 gamma=0.200 eta=+0.000 applied=0 val recall@20 0.20911->0.20911 ndcg@20 0.11910->0.11910 gain=+0.00000 on 3000 val users
+[VALIDATION]
+{'precision': array([0.02456293, 0.01795499]), 'recall': array([0.20274277, 0.28788573]), 'ndcg': array([0.11302907, 0.13448258])}
+[TEST]
+{'precision': array([0.05395706, 0.03839088]), 'recall': array([0.17532011, 0.24681182]), 'ndcg': array([0.1483743 , 0.17096409])}
+[AdaPoolDiag ep1201] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.201 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[1201/2000] loss0.010-|Sample:3.94|
+EPOCH[1202/2000] loss0.010-|Sample:3.88|
+EPOCH[1203/2000] loss0.010-|Sample:3.83|
+EPOCH[1204/2000] loss0.010-|Sample:3.88|
+EPOCH[1205/2000] loss0.010-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02453614, 0.01793657]), 'recall': array([0.20231914, 0.28814068]), 'ndcg': array([0.11262871, 0.13420495])}
+[TEST]
+{'precision': array([0.05394534, 0.03844196]), 'recall': array([0.17535702, 0.24710589]), 'ndcg': array([0.14852934, 0.17123448])}
+EPOCH[1206/2000] loss0.010-|Sample:3.96|
+EPOCH[1207/2000] loss0.010-|Sample:3.90|
+EPOCH[1208/2000] loss0.010-|Sample:3.90|
+EPOCH[1209/2000] loss0.010-|Sample:3.85|
+EPOCH[1210/2000] loss0.010-|Sample:3.93|
+[VALIDATION]
+{'precision': array([0.02453614, 0.01793238]), 'recall': array([0.2024301, 0.2870878]), 'ndcg': array([0.1127837, 0.134158 ])}
+[TEST]
+{'precision': array([0.05381137, 0.03830883]), 'recall': array([0.17469894, 0.24634055]), 'ndcg': array([0.14815433, 0.17080658])}
+EPOCH[1211/2000] loss0.010-|Sample:3.88|
+EPOCH[1212/2000] loss0.010-|Sample:3.89|
+EPOCH[1213/2000] loss0.010-|Sample:3.86|
+EPOCH[1214/2000] loss0.010-|Sample:3.94|
+EPOCH[1215/2000] loss0.010-|Sample:3.82|
+[VALIDATION]
+{'precision': array([0.02460145, 0.0179374 ]), 'recall': array([0.20206934, 0.28761782]), 'ndcg': array([0.11295795, 0.13446126])}
+[TEST]
+{'precision': array([0.05402572, 0.0384587 ]), 'recall': array([0.17554275, 0.24746184]), 'ndcg': array([0.14834694, 0.17108405])}
+EPOCH[1216/2000] loss0.010-|Sample:3.99|
+EPOCH[1217/2000] loss0.010-|Sample:3.98|
+EPOCH[1218/2000] loss0.010-|Sample:4.01|
+EPOCH[1219/2000] loss0.010-|Sample:3.74|
+EPOCH[1220/2000] loss0.010-|Sample:3.94|
+[VALIDATION]
+{'precision': array([0.02462991, 0.01797592]), 'recall': array([0.20281859, 0.28712303]), 'ndcg': array([0.11307573, 0.13435503])}
+[TEST]
+{'precision': array([0.05396376, 0.03841517]), 'recall': array([0.17526667, 0.24722657]), 'ndcg': array([0.14841214, 0.1711419 ])}
+EPOCH[1221/2000] loss0.010-|Sample:3.91|
+EPOCH[1222/2000] loss0.010-|Sample:3.86|
+EPOCH[1223/2000] loss0.010-|Sample:3.90|
+EPOCH[1224/2000] loss0.010-|Sample:3.86|
+EPOCH[1225/2000] loss0.010-|Sample:3.87|
+[VALIDATION]
+{'precision': array([0.02453614, 0.01796755]), 'recall': array([0.20223251, 0.28815935]), 'ndcg': array([0.11306769, 0.1347114 ])}
+[TEST]
+{'precision': array([0.05389845, 0.03836744]), 'recall': array([0.17530343, 0.24670392]), 'ndcg': array([0.14822771, 0.17082755])}
+EPOCH[1226/2000] loss0.010-|Sample:3.82|
+EPOCH[1227/2000] loss0.010-|Sample:3.87|
+EPOCH[1228/2000] loss0.010-|Sample:3.79|
+EPOCH[1229/2000] loss0.010-|Sample:3.80|
+EPOCH[1230/2000] loss0.010-|Sample:3.92|
+[VALIDATION]
+{'precision': array([0.02456795, 0.01793657]), 'recall': array([0.20219971, 0.28687426]), 'ndcg': array([0.11310529, 0.13448686])}
+[TEST]
+{'precision': array([0.05391855, 0.03833646]), 'recall': array([0.17541647, 0.24690069]), 'ndcg': array([0.14793856, 0.17052673])}
+EPOCH[1231/2000] loss0.010-|Sample:3.78|
+EPOCH[1232/2000] loss0.010-|Sample:3.92|
+EPOCH[1233/2000] loss0.010-|Sample:3.91|
+EPOCH[1234/2000] loss0.010-|Sample:3.91|
+EPOCH[1235/2000] loss0.010-|Sample:3.84|
+[VALIDATION]
+{'precision': array([0.024506  , 0.01795248]), 'recall': array([0.20166751, 0.28787063]), 'ndcg': array([0.1126134, 0.1343177])}
+[TEST]
+{'precision': array([0.054014  , 0.03843191]), 'recall': array([0.17544859, 0.24745947]), 'ndcg': array([0.14845205, 0.17118525])}
+EPOCH[1236/2000] loss0.010-|Sample:3.84|
+EPOCH[1237/2000] loss0.010-|Sample:3.83|
+EPOCH[1238/2000] loss0.010-|Sample:3.82|
+EPOCH[1239/2000] loss0.010-|Sample:4.01|
+EPOCH[1240/2000] loss0.010-|Sample:3.93|
+[VALIDATION]
+{'precision': array([0.02465001, 0.01794494]), 'recall': array([0.20263201, 0.28738578]), 'ndcg': array([0.11292252, 0.13425301])}
+[TEST]
+{'precision': array([0.05405084, 0.03842019]), 'recall': array([0.17582662, 0.24718471]), 'ndcg': array([0.14851965, 0.17105755])}
+EPOCH[1241/2000] loss0.010-|Sample:3.90|
+EPOCH[1242/2000] loss0.010-|Sample:3.85|
+EPOCH[1243/2000] loss0.010-|Sample:3.88|
+EPOCH[1244/2000] loss0.010-|Sample:3.83|
+EPOCH[1245/2000] loss0.010-|Sample:3.93|
+[VALIDATION]
+{'precision': array([0.02456628, 0.0179148 ]), 'recall': array([0.20185194, 0.28736408]), 'ndcg': array([0.11266586, 0.13415769])}
+[TEST]
+{'precision': array([0.05404247, 0.03844782]), 'recall': array([0.17563819, 0.24730041]), 'ndcg': array([0.14835274, 0.17098912])}
+EPOCH[1246/2000] loss0.010-|Sample:3.88|
+EPOCH[1247/2000] loss0.010-|Sample:3.99|
+EPOCH[1248/2000] loss0.010-|Sample:3.92|
+EPOCH[1249/2000] loss0.010-|Sample:3.95|
+EPOCH[1250/2000] loss0.010-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.02472034, 0.01796001]), 'recall': array([0.20285072, 0.28774791]), 'ndcg': array([0.11311139, 0.13444912])}
+[TEST]
+{'precision': array([0.05386998, 0.03837581]), 'recall': array([0.17507259, 0.24661599]), 'ndcg': array([0.14811611, 0.1707917 ])}
+[AdaPoolDiag ep1251] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.202 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[1251/2000] loss0.010-|Sample:3.87|
+EPOCH[1252/2000] loss0.010-|Sample:3.95|
+EPOCH[1253/2000] loss0.010-|Sample:3.97|
+EPOCH[1254/2000] loss0.010-|Sample:3.77|
+EPOCH[1255/2000] loss0.010-|Sample:3.87|
+[VALIDATION]
+{'precision': array([0.02459642, 0.01791145]), 'recall': array([0.20271498, 0.28727204]), 'ndcg': array([0.11302302, 0.13431815])}
+[TEST]
+{'precision': array([0.05408433, 0.03847126]), 'recall': array([0.17565207, 0.24707125]), 'ndcg': array([0.14846349, 0.17107709])}
+EPOCH[1256/2000] loss0.010-|Sample:3.85|
+EPOCH[1257/2000] loss0.010-|Sample:3.84|
+EPOCH[1258/2000] loss0.010-|Sample:3.92|
+EPOCH[1259/2000] loss0.010-|Sample:3.86|
+EPOCH[1260/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02461317, 0.01791815]), 'recall': array([0.20233673, 0.28646757]), 'ndcg': array([0.11288334, 0.13411315])}
+[TEST]
+{'precision': array([0.05412117, 0.038416  ]), 'recall': array([0.17566294, 0.24694889]), 'ndcg': array([0.14847627, 0.1709618 ])}
+EPOCH[1261/2000] loss0.010-|Sample:3.98|
+EPOCH[1262/2000] loss0.010-|Sample:3.82|
+EPOCH[1263/2000] loss0.010-|Sample:4.11|
+EPOCH[1264/2000] loss0.010-|Sample:3.73|
+EPOCH[1265/2000] loss0.010-|Sample:3.78|
+[VALIDATION]
+{'precision': array([0.0245713 , 0.01790642]), 'recall': array([0.20270815, 0.28673727]), 'ndcg': array([0.11302951, 0.1342433 ])}
+[TEST]
+{'precision': array([0.05413122, 0.03849303]), 'recall': array([0.17543707, 0.24758832]), 'ndcg': array([0.14831435, 0.17103151])}
+EPOCH[1266/2000] loss0.010-|Sample:4.00|
+EPOCH[1267/2000] loss0.010-|Sample:4.00|
+EPOCH[1268/2000] loss0.010-|Sample:3.87|
+EPOCH[1269/2000] loss0.010-|Sample:3.92|
+EPOCH[1270/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02456293, 0.01789638]), 'recall': array([0.20300738, 0.28711081]), 'ndcg': array([0.11321141, 0.13442025])}
+[TEST]
+{'precision': array([0.05397548, 0.03843359]), 'recall': array([0.17532489, 0.24677569]), 'ndcg': array([0.14818719, 0.17080114])}
+EPOCH[1271/2000] loss0.010-|Sample:4.01|
+EPOCH[1272/2000] loss0.010-|Sample:4.10|
+EPOCH[1273/2000] loss0.010-|Sample:3.74|
+EPOCH[1274/2000] loss0.010-|Sample:3.91|
+EPOCH[1275/2000] loss0.010-|Sample:3.99|
+[VALIDATION]
+{'precision': array([0.02452609, 0.01791061]), 'recall': array([0.20257466, 0.28752779]), 'ndcg': array([0.11288066, 0.13429999])}
+[TEST]
+{'precision': array([0.05386998, 0.03845703]), 'recall': array([0.17526359, 0.24707036]), 'ndcg': array([0.14817751, 0.1709437 ])}
+EPOCH[1276/2000] loss0.010-|Sample:3.75|
+EPOCH[1277/2000] loss0.010-|Sample:3.87|
+EPOCH[1278/2000] loss0.010-|Sample:3.90|
+EPOCH[1279/2000] loss0.010-|Sample:3.87|
+EPOCH[1280/2000] loss0.010-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.02453279, 0.01791982]), 'recall': array([0.20231098, 0.28765137]), 'ndcg': array([0.11267709, 0.13413569])}
+[TEST]
+{'precision': array([0.05401233, 0.03841014]), 'recall': array([0.17546203, 0.24668492]), 'ndcg': array([0.14829617, 0.17082431])}
+EPOCH[1281/2000] loss0.010-|Sample:4.01|
+EPOCH[1282/2000] loss0.010-|Sample:3.98|
+EPOCH[1283/2000] loss0.010-|Sample:3.74|
+EPOCH[1284/2000] loss0.010-|Sample:3.91|
+EPOCH[1285/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.0244859 , 0.01786037]), 'recall': array([0.20161257, 0.28663695]), 'ndcg': array([0.11278253, 0.13419867])}
+[TEST]
+{'precision': array([0.05402237, 0.03832557]), 'recall': array([0.17565013, 0.24629868]), 'ndcg': array([0.14828899, 0.17062563])}
+EPOCH[1286/2000] loss0.010-|Sample:3.90|
+EPOCH[1287/2000] loss0.010-|Sample:3.84|
+EPOCH[1288/2000] loss0.010-|Sample:3.89|
+EPOCH[1289/2000] loss0.010-|Sample:3.86|
+EPOCH[1290/2000] loss0.010-|Sample:4.03|
+[VALIDATION]
+{'precision': array([0.02456461, 0.01790977]), 'recall': array([0.20215557, 0.28767303]), 'ndcg': array([0.11296339, 0.1344438 ])}
+[TEST]
+{'precision': array([0.05405921, 0.03834734]), 'recall': array([0.17543806, 0.24637545]), 'ndcg': array([0.14837767, 0.17077636])}
+EPOCH[1291/2000] loss0.010-|Sample:3.94|
+EPOCH[1292/2000] loss0.010-|Sample:3.84|
+EPOCH[1293/2000] loss0.010-|Sample:3.90|
+EPOCH[1294/2000] loss0.010-|Sample:3.84|
+EPOCH[1295/2000] loss0.010-|Sample:3.88|
+[VALIDATION]
+{'precision': array([0.02459307, 0.01792736]), 'recall': array([0.20271716, 0.28796345]), 'ndcg': array([0.11324642, 0.13467073])}
+[TEST]
+{'precision': array([0.05396879, 0.03829041]), 'recall': array([0.17548158, 0.24628281]), 'ndcg': array([0.14804989, 0.17040777])}
+EPOCH[1296/2000] loss0.010-|Sample:3.88|
+EPOCH[1297/2000] loss0.010-|Sample:4.02|
+EPOCH[1298/2000] loss0.010-|Sample:3.90|
+EPOCH[1299/2000] loss0.010-|Sample:3.79|
+EPOCH[1300/2000] loss0.010-|Sample:3.90|
+[Calib] ep1300 gamma=0.250 eta=+0.000 applied=1 val recall@20 0.20259->0.20638 ndcg@20 0.11742->0.11841 gain=+0.00379 on 3000 val users
+[VALIDATION]
+{'precision': array([0.02433351, 0.01771301]), 'recall': array([0.20346385, 0.28761874]), 'ndcg': array([0.11331086, 0.13448157])}
+[TEST]
+{'precision': array([0.05262409, 0.03738696]), 'recall': array([0.17367134, 0.24332537]), 'ndcg': array([0.14614725, 0.16830798])}
+[AdaPoolDiag ep1301] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.197 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[1301/2000] loss0.010-|Sample:3.81|
+EPOCH[1302/2000] loss0.010-|Sample:3.89|
+EPOCH[1303/2000] loss0.010-|Sample:3.84|
+EPOCH[1304/2000] loss0.010-|Sample:3.89|
+EPOCH[1305/2000] loss0.010-|Sample:3.82|
+[VALIDATION]
+{'precision': array([0.0245847 , 0.01797843]), 'recall': array([0.20292411, 0.28834064]), 'ndcg': array([0.11272025, 0.13423021])}
+[TEST]
+{'precision': array([0.05397548, 0.03828455]), 'recall': array([0.17549277, 0.24619408]), 'ndcg': array([0.14777022, 0.17010508])}
+EPOCH[1306/2000] loss0.010-|Sample:4.08|
+EPOCH[1307/2000] loss0.010-|Sample:3.90|
+EPOCH[1308/2000] loss0.010-|Sample:3.94|
+EPOCH[1309/2000] loss0.010-|Sample:3.77|
+EPOCH[1310/2000] loss0.010-|Sample:3.83|
+[VALIDATION]
+{'precision': array([0.02452274, 0.01795248]), 'recall': array([0.20272724, 0.28803728]), 'ndcg': array([0.1129071 , 0.13441936])}
+[TEST]
+{'precision': array([0.05410443, 0.03837497]), 'recall': array([0.17577128, 0.24666146]), 'ndcg': array([0.14792691, 0.17031847])}
+EPOCH[1311/2000] loss0.010-|Sample:3.85|
+EPOCH[1312/2000] loss0.010-|Sample:3.94|
+EPOCH[1313/2000] loss0.010-|Sample:3.81|
+EPOCH[1314/2000] loss0.010-|Sample:3.87|
+EPOCH[1315/2000] loss0.010-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.0246768 , 0.01792652]), 'recall': array([0.20331428, 0.28739088]), 'ndcg': array([0.11306946, 0.13424029])}
+[TEST]
+{'precision': array([0.05388673, 0.03840261]), 'recall': array([0.17525378, 0.24721373]), 'ndcg': array([0.14777261, 0.17051843])}
+EPOCH[1316/2000] loss0.010-|Sample:3.97|
+EPOCH[1317/2000] loss0.010-|Sample:4.04|
+EPOCH[1318/2000] loss0.010-|Sample:3.83|
+EPOCH[1319/2000] loss0.010-|Sample:3.86|
+EPOCH[1320/2000] loss0.010-|Sample:3.95|
+[VALIDATION]
+{'precision': array([0.02456293, 0.01791647]), 'recall': array([0.20276333, 0.287848  ]), 'ndcg': array([0.11290106, 0.13433042])}
+[TEST]
+{'precision': array([0.05408601, 0.03837665]), 'recall': array([0.17553859, 0.24667375]), 'ndcg': array([0.14788784, 0.17034732])}
+EPOCH[1321/2000] loss0.010-|Sample:3.70|
+EPOCH[1322/2000] loss0.010-|Sample:3.83|
+EPOCH[1323/2000] loss0.010-|Sample:3.91|
+EPOCH[1324/2000] loss0.010-|Sample:3.89|
+EPOCH[1325/2000] loss0.010-|Sample:3.80|
+[VALIDATION]
+{'precision': array([0.02463996, 0.01796922]), 'recall': array([0.2031829 , 0.28786776]), 'ndcg': array([0.11302993, 0.13438211])}
+[TEST]
+{'precision': array([0.05413624, 0.03843693]), 'recall': array([0.17582492, 0.24680349]), 'ndcg': array([0.14803987, 0.17048657])}
+EPOCH[1326/2000] loss0.010-|Sample:3.89|
+EPOCH[1327/2000] loss0.010-|Sample:3.93|
+EPOCH[1328/2000] loss0.010-|Sample:3.77|
+EPOCH[1329/2000] loss0.010-|Sample:3.87|
+EPOCH[1330/2000] loss0.010-|Sample:3.86|
+[VALIDATION]
+{'precision': array([0.02465671, 0.01796001]), 'recall': array([0.20373338, 0.28775464]), 'ndcg': array([0.11322895, 0.13442352])}
+[TEST]
+{'precision': array([0.05412787, 0.03843275]), 'recall': array([0.176012  , 0.24707385]), 'ndcg': array([0.1482491 , 0.17071614])}
+EPOCH[1331/2000] loss0.010-|Sample:3.91|
+EPOCH[1332/2000] loss0.010-|Sample:3.91|
+EPOCH[1333/2000] loss0.010-|Sample:3.92|
+EPOCH[1334/2000] loss0.010-|Sample:3.84|
+EPOCH[1335/2000] loss0.010-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02458303, 0.01789638]), 'recall': array([0.20287058, 0.28681841]), 'ndcg': array([0.11304109, 0.13425292])}
+[TEST]
+{'precision': array([0.05393864, 0.03834148]), 'recall': array([0.17538816, 0.24662655]), 'ndcg': array([0.14781692, 0.1703533 ])}
+EPOCH[1336/2000] loss0.010-|Sample:3.93|
+EPOCH[1337/2000] loss0.010-|Sample:3.84|
+EPOCH[1338/2000] loss0.010-|Sample:3.93|
+EPOCH[1339/2000] loss0.010-|Sample:3.83|
+EPOCH[1340/2000] loss0.010-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.02453446, 0.01792987]), 'recall': array([0.20240672, 0.28790556]), 'ndcg': array([0.11285423, 0.1343828 ])}
+[TEST]
+{'precision': array([0.05403577, 0.03836995]), 'recall': array([0.1756568 , 0.24667392]), 'ndcg': array([0.14806155, 0.17049944])}
+EPOCH[1341/2000] loss0.010-|Sample:3.81|
+EPOCH[1342/2000] loss0.010-|Sample:4.00|
+EPOCH[1343/2000] loss0.010-|Sample:3.85|
+EPOCH[1344/2000] loss0.010-|Sample:3.84|
+EPOCH[1345/2000] loss0.010-|Sample:3.87|
+[VALIDATION]
+{'precision': array([0.02454953, 0.01792652]), 'recall': array([0.20283843, 0.2876168 ]), 'ndcg': array([0.11297668, 0.13433799])}
+[TEST]
+{'precision': array([0.05388003, 0.03835907]), 'recall': array([0.1749105, 0.2464215]), 'ndcg': array([0.14769809, 0.17032561])}
+EPOCH[1346/2000] loss0.010-|Sample:3.90|
+EPOCH[1347/2000] loss0.010-|Sample:3.90|
+EPOCH[1348/2000] loss0.010-|Sample:3.90|
+EPOCH[1349/2000] loss0.010-|Sample:3.86|
+EPOCH[1350/2000] loss0.010-|Sample:3.83|
+[VALIDATION]
+{'precision': array([0.02464499, 0.01794996]), 'recall': array([0.20282858, 0.28778755]), 'ndcg': array([0.11316117, 0.13452929])}
+[TEST]
+{'precision': array([0.05381472, 0.03837749]), 'recall': array([0.17498137, 0.24672127]), 'ndcg': array([0.14790925, 0.17065788])}
+[AdaPoolDiag ep1351] gain=0.00 meanA=[0.2 0.2 0.2 0.2 0.2] meanU=[0.2 0.2 0.2 0.2 0.2] meanI=[0.2 0.2 0.2 0.2 0.2] slope=[0. 0. 0. 0. 0.] rho=[-0. -0. -0. -0. -0.] ||E0||=5.202 a0range=[0.200,0.200] Q1:a0=0.200,aK=0.200 Q2:a0=0.200,aK=0.200 Q3:a0=0.200,aK=0.200 Q4:a0=0.200,aK=0.200
+EPOCH[1351/2000] loss0.010-|Sample:3.90|
+EPOCH[1352/2000] loss0.010-|Sample:4.00|
+EPOCH[1353/2000] loss0.010-|Sample:4.02|
+EPOCH[1354/2000] loss0.010-|Sample:3.88|
+EPOCH[1355/2000] loss0.010-|Sample:3.85|
+[VALIDATION]
+{'precision': array([0.02451939, 0.01789805]), 'recall': array([0.20184733, 0.28729558]), 'ndcg': array([0.11294205, 0.13443777])}
+[TEST]
+{'precision': array([0.05387836, 0.03838251]), 'recall': array([0.17517162, 0.24686239]), 'ndcg': array([0.14817806, 0.17088206])}
+EPOCH[1356/2000] loss0.010-|Sample:3.90|
+EPOCH[1357/2000] loss0.010-|Sample:3.91|
+EPOCH[1358/2000] loss0.010-|Sample:3.85|
+EPOCH[1359/2000] loss0.010-|Sample:3.88|
+EPOCH[1360/2000] loss0.010-|Sample:3.98|
+[VALIDATION]
+{'precision': array([0.02461317, 0.01794829]), 'recall': array([0.20278722, 0.28782621]), 'ndcg': array([0.11307781, 0.13449292])}
+[TEST]
+{'precision': array([0.05376951, 0.03836828]), 'recall': array([0.17491693, 0.24668426]), 'ndcg': array([0.14772639, 0.17048165])}
+EPOCH[1361/2000] loss0.010-|Sample:3.91|
+EPOCH[1362/2000] loss0.010-|Sample:4.02|
+EPOCH[1363/2000] loss0.010-|Sample:3.84|
+EPOCH[1364/2000] loss0.010-|Sample:3.83|
+EPOCH[1365/2000] loss0.010-|Sample:3.94|
+[VALIDATION]
+{'precision': array([0.02459307, 0.01789973]), 'recall': array([0.20239027, 0.28719637]), 'ndcg': array([0.11276088, 0.13408967])}
+[TEST]
+{'precision': array([0.05385156, 0.03834232]), 'recall': array([0.1753162 , 0.24644287]), 'ndcg': array([0.14791768, 0.17045461])}
+EPOCH[1366/2000] loss0.010-|Sample:3.88|
+EPOCH[1367/2000] loss0.010-|Sample:3.98|
+EPOCH[1368/2000] loss0.010-|Sample:4.02|
+EPOCH[1369/2000] loss0.010-|Sample:3.96|
+EPOCH[1370/2000] loss0.010-|Sample:3.84|
+[VALIDATION]
+{'precision': array([0.02455791, 0.0179014 ]), 'recall': array([0.20263947, 0.28656598]), 'ndcg': array([0.11291417, 0.1341256 ])}
+[TEST]
+{'precision': array([0.05387501, 0.03835069]), 'recall': array([0.17507265, 0.2463864 ]), 'ndcg': array([0.14792281, 0.17048097])}
+EPOCH[1371/2000] loss0.010-|Sample:3.89|
+EPOCH[1372/2000] loss0.010-|Sample:3.85|
+EPOCH[1373/2000] loss0.010-|Sample:3.89|
+EPOCH[1374/2000] loss0.010-|Sample:4.01|
+EPOCH[1375/2000] loss0.010-|Sample:3.91|
+[VALIDATION]
+{'precision': array([0.0246048 , 0.01789638]), 'recall': array([0.20284871, 0.28697138]), 'ndcg': array([0.11283141, 0.1340335 ])}
+[TEST]
+{'precision': array([0.05389678, 0.03834483]), 'recall': array([0.1751661 , 0.24646934]), 'ndcg': array([0.14789916, 0.17044713])}
+EPOCH[1376/2000] loss0.010-|Sample:3.91|
+EPOCH[1377/2000] loss0.010-|Sample:3.89|
+EPOCH[1378/2000] loss0.010-|Sample:3.91|
+EPOCH[1379/2000] loss0.010-|Sample:3.86|
+EPOCH[1380/2000] loss0.010-|Sample:3.89|
+[VALIDATION]
+{'precision': array([0.02464666, 0.01791563]), 'recall': array([0.20306987, 0.2870455 ]), 'ndcg': array([0.11298327, 0.13415267])}
+[TEST]
+{'precision': array([0.05381807, 0.03830129]), 'recall': array([0.17512222, 0.24621305]), 'ndcg': array([0.14766878, 0.17016914])}
+EPOCH[1381/2000] loss0.010-|Sample:3.88|
+EPOCH[1382/2000] loss0.010-|Sample:4.00|
+EPOCH[1383/2000] loss0.010-|Sample:3.98|
+EPOCH[1384/2000] loss0.010-|Sample:3.95|
+EPOCH[1385/2000] loss0.010-|Sample:4.03|
+[VALIDATION]
+{'precision': array([0.02464834, 0.01794326]), 'recall': array([0.20319985, 0.28823475]), 'ndcg': array([0.11293505, 0.1342936 ])}
+[TEST]
+{'precision': array([0.05384654, 0.03824687]), 'recall': array([0.17501425, 0.24583558]), 'ndcg': array([0.14770424, 0.17009059])}
+EPOCH[1386/2000] loss0.010-|Sample:3.83|
+EPOCH[1387/2000] loss0.010-|Sample:3.90|
+EPOCH[1388/2000] loss0.010-|Sample:3.81|
+EPOCH[1389/2000] loss0.010-|Sample:3.70|
+EPOCH[1390/2000] loss0.010-|Sample:3.96|
+[VALIDATION]
+{'precision': array([0.02459642, 0.01793489]), 'recall': array([0.20280255, 0.28777656]), 'ndcg': array([0.11288491, 0.13426403])}
+[TEST]
+{'precision': array([0.05381137, 0.03825022]), 'recall': array([0.17488995, 0.24570583]), 'ndcg': array([0.1477674 , 0.17014699])}
+EPOCH[1391/2000] loss0.010-|Sample:3.97|
+EPOCH[1392/2000] loss0.010-|Sample:3.89|
+EPOCH[1393/2000] loss0.010-|Sample:3.88|
+EPOCH[1394/2000] loss0.010-|Sample:3.92|
+EPOCH[1395/2000] loss0.010-|Sample:3.90|
+[VALIDATION]
+{'precision': array([0.02454451, 0.01786875]), 'recall': array([0.20287897, 0.28671389]), 'ndcg': array([0.11272466, 0.13384257])}
+[TEST]
+{'precision': array([0.05386329, 0.03838921]), 'recall': array([0.17520433, 0.24606358]), 'ndcg': array([0.14803493, 0.17052979])}
+EPOCH[1396/2000] loss0.010-|Sample:3.86|
+EPOCH[1397/2000] loss0.010-|Sample:4.00|
+EPOCH[1398/2000] loss0.010-|Sample:4.02|
+EPOCH[1399/2000] loss0.010-|Sample:3.76|
+EPOCH[1400/2000] loss0.010-|Sample:3.86|
+[Calib] ep1400 gamma=0.250 eta=+0.000 applied=1 val recall@20 0.20418->0.20638 ndcg@20 0.11639->0.11696 gain=+0.00221 on 3000 val users
+[VALIDATION]
+{'precision': array([0.02446078, 0.01773059]), 'recall': array([0.20378876, 0.28699686]), 'ndcg': array([0.11350284, 0.13445185])}
+[TEST]
+{'precision': array([0.05274298, 0.03752177]), 'recall': array([0.17312842, 0.2437665 ]), 'ndcg': array([0.14602717, 0.16842835])}
+Early Stopping
 
