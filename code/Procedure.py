@@ -56,6 +56,76 @@ def BPR_train_original(dataset, recommend_model, loss_class, epoch, neg_k=1, w=N
     time_info = timer.dict()
     timer.zero()
     return f"loss{aver_loss:.3f}-{time_info}"
+
+
+_NEG_SETS = None
+
+
+def _masked_negatives(rng, dataset, users):
+    """One uniform negative per edge, rejected if it is a train item of the
+    user -- the same rule as UniformSample_original_python, vectorised."""
+    global _NEG_SETS
+    if _NEG_SETS is None:
+        _NEG_SETS = [set(np.asarray(p).tolist()) for p in dataset.allPos]
+    neg = rng.randint(0, dataset.m_items, size=len(users))
+    sets = [_NEG_SETS[int(u)] for u in users]
+    bad = np.fromiter((int(j in s) for j, s in zip(neg, sets)), dtype=bool,
+                      count=len(users))
+    while bad.any():
+        idx = np.nonzero(bad)[0]
+        neg[idx] = rng.randint(0, dataset.m_items, size=len(idx))
+        for k in idx:
+            bad[k] = int(neg[k]) in sets[k]
+    return neg
+
+
+def BPR_train_masked(dataset, recommend_model, loss_class, epoch, mask_rate):
+    """v10 masked-edge BPR.
+
+    Each round removes a random `mask_rate` share of the training edges from
+    the propagation graph and uses EXACTLY those edges as the BPR positives.
+    A positive is therefore ranked under the test condition: its own edge is
+    missing from the graph.  ceil(1/mask_rate) rounds per epoch keep the
+    number of triples per epoch equal to the baseline's.  Keep mask_rate
+    small (0.05): it approximates leave-one-edge-out; a large rate also thins
+    the rest of the graph, which the evaluation graph never is.  The full
+    graph is restored for evaluation.
+    """
+    import math
+    Recmodel = recommend_model
+    Recmodel.train()
+    bpr: utils.BPRLoss = loss_class
+    users_all, pos_all = Recmodel.mask_edges()
+    n = len(users_all)
+    m = max(1, int(round(mask_rate * n)))
+    rounds = int(math.ceil(1.0 / mask_rate))
+    # private RNG: the global numpy RNG (baseline sampler) is never touched
+    rng = np.random.RandomState((int(world.seed) * 1000003 + int(epoch)) % (2 ** 31 - 1))
+    all_loss, all_batch = 0.0, 0
+    try:
+        for r in range(rounds):
+            with timer(name="Sample"):
+                sel = rng.choice(n, size=m, replace=False)
+                users_np = users_all[sel]
+                pos_np = pos_all[sel]
+                neg_np = _masked_negatives(rng, dataset, users_np)
+            Recmodel.set_masked_graph(users_np, pos_np)
+            perm = rng.permutation(m)
+            users_np, pos_np, neg_np = users_np[perm], pos_np[perm], neg_np[perm]
+            users = torch.from_numpy(users_np).long().to(world.device)
+            posItems = torch.from_numpy(pos_np).long().to(world.device)
+            negItems = torch.from_numpy(neg_np).long().to(world.device)
+            for (batch_users, batch_pos, batch_neg) in utils.minibatch(
+                    users, posItems, negItems, batch_size=world.config['bpr_batch_size']):
+                cri = bpr.stageOne(batch_users, batch_pos, batch_neg)
+                all_loss += cri
+                all_batch += 1
+    finally:
+        Recmodel.restore_graph()
+    aver_loss = all_loss / max(1, all_batch)
+    time_info = timer.dict()
+    timer.zero()
+    return f"loss{aver_loss:.3f}-{time_info}|mask x{rounds}"
     
     
 def test_one_batch(X):

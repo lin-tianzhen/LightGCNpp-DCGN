@@ -1,6 +1,7 @@
 import world
 import dataloader
 import model
+import model_adapool_sd
 import utils
 from pprint import pprint
 
@@ -24,4 +25,5 @@ MODELS = {
     'mf': model.PureMF,
     'lgn': model.LightGCN,    
     'adapool': model.AdaPoolLightGCN,
+    'adapoolsd': model_adapool_sd.AdaPoolSDLightGCN,
 }

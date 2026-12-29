@@ -31,7 +31,7 @@ if not os.path.exists(FILE_PATH):
 
 config = {}
 all_dataset = ['lastfm', 'gowalla', 'yelp2018', 'amazon-book', 'ml-100k', 'ml-1m', 'yelp2018-ass']
-all_models  = ['mf', 'lgn','adapool']
+all_models  = ['mf', 'lgn','adapool','adapoolsd']
 # config['batch_size'] = 4096
 config['bpr_batch_size'] = args.bpr_batch
 config['latent_dim_rec'] = args.recdim
@@ -114,9 +114,16 @@ config['cap_grid_lam'] = args.cap_grid_lam
 config['cap_grid_side'] = args.cap_grid_side
 config['cap_verbose'] = args.cap_verbose
 config['au_gamma'] = args.au_gamma
+# v10: masked-edge BPR (0 = off, exact v7 path)
+config['mask_rate'] = args.mask_rate
 config['cap_target_recall'] = args.cap_target_recall
 config['cap_target_ndcg'] = args.cap_target_ndcg
 config['cap_ckpt'] = args.cap_ckpt
+
+# v8: scale-decoupled node-adaptive pooling (AdaPool-SD)
+config['sd_norm_score'] = args.sd_norm_score
+config['sd_norm_layers'] = args.sd_norm_layers
+config['sd_use_rho'] = args.sd_use_rho
 
 GPU = torch.cuda.is_available()
 device = torch.device(f'cuda:{args.gpu}' if GPU else "cpu")

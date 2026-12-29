@@ -30,7 +30,7 @@ def parse_args():
     parser.add_argument('--pretrain', type=int, default=0, help='whether we use pretrained weight or not')
     parser.add_argument('--seed', type=int, default=2020, help='random seed')
     parser.add_argument('--gpu', type=int, default=0, help='gpu number')
-    parser.add_argument('--model', type=str, default='lgn', help='rec-model, support [mf, lgn]')
+    parser.add_argument('--model', type=str, default='lgn', help='rec-model, support [mf, lgn, adapool, adapoolsd]')
     parser.add_argument('--save_layer_emb', type=int, default=0)
     
     parser.add_argument('--alpha', type=float, default=0.6)
@@ -155,9 +155,29 @@ def parse_args():
                         help='DirectAU-style objective weight: <0 keeps BPR (exact '
                              'v7 path); >=0 replaces BPR by (1-g)*alignment + '
                              'g*uniformity on L2-normalised final embeddings')
+    parser.add_argument('--mask_rate', type=float, default=0.0,
+                        help='v10 masked-edge BPR: fraction of train edges removed '
+                             'from the propagation graph per round; those edges are '
+                             'the ONLY BPR positives of the round (scored like a '
+                             'test edge: its own edge is absent from the graph). '
+                             'ceil(1/rate) rounds per epoch, so the epoch keeps the '
+                             'baseline number of triples. Keep it SMALL (0.05): '
+                             'larger values also thin out the rest of the graph, '
+                             'which the evaluation graph never is. 0 = off, exact v7 path')
     parser.add_argument('--cap_target_recall', type=float, default=0.18,
                         help='cap_probe.py target recall@20 marker')
     parser.add_argument('--cap_target_ndcg', type=float, default=0.15,
                         help='cap_probe.py target ndcg@20 marker')
+
+    # ---- v8: scale-decoupled node-adaptive pooling (AdaPool-SD) ----------
+    parser.add_argument('--sd_norm_score', type=int, default=1,
+                        help='AdaPool-SD: L2-normalise final embeddings before '
+                             'scoring (cosine BPR). 1 = on (the core fix)')
+    parser.add_argument('--sd_norm_layers', type=int, default=0,
+                        help='AdaPool-SD: L2-normalise each layer before pooling '
+                             '(directional pooling ablation). 0 = off')
+    parser.add_argument('--sd_use_rho', type=int, default=1,
+                        help='AdaPool-SD: feed detached cross-layer norm ratios '
+                             'to the gate. 1 = on')
 
     return parser.parse_args()

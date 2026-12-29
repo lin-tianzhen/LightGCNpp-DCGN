@@ -349,6 +349,18 @@ class AdaPoolLightGCN(LightGCN):
         self.gate_m = cfg('gate_m', 16)
         # <0: BPR (default, exact v7 path). >=0: DirectAU-style objective.
         self.au_gamma = float(cfg('au_gamma', -1.0))
+        # v10: masked-edge BPR. rate<=0 -> exact v7 path (nothing below runs).
+        # rate>0: every training positive is an edge that is REMOVED from the
+        # propagation graph while it is scored, so the training condition
+        # matches the test condition (the test edge is absent from the graph).
+        # rate must stay SMALL: it is the leave-one-edge-out approximation, not
+        # the held-out ratio (the held-out edges are already outside the graph).
+        # A large rate thins every user's whole neighbourhood during training
+        # while evaluation uses the full training graph (density mismatch).
+        self.mask_rate = float(cfg('mask_rate', 0.0))
+        self._mask_ready = False
+        if self.mask_rate > 0:
+            self._init_mask_index(dataset)
         self.gate_lr_mult = cfg('gate_lr_mult', 1.0)
         self.feat_drop = cfg('feat_drop', 0.0)
         self.norm_each_layer = bool(cfg('ada_norm_each_layer', 1))
@@ -661,6 +673,7 @@ class AdaPoolLightGCN(LightGCN):
             off_err = float((torch.cat([u, i], dim=0) - base).abs().max())
             self.enable_gate()
             self._epoch = saved_epoch
+        mask_ok = self._selftest_mask()
         if was_training:
             self.train()
         self._alpha = None
@@ -671,7 +684,8 @@ class AdaPoolLightGCN(LightGCN):
                abs(gain_off - self.gain_max) < 1e-6,
                calib_err < 1e-5,
                calib_mean_err < 1e-5,
-               tilt_err > 1e-3 and simplex_err < 1e-5 and mean7_err < 5e-3)
+               tilt_err > 1e-3 and simplex_err < 1e-5 and mean7_err < 5e-3,
+               mask_ok)
         print(f"[AdaPool] self-test gain=0 vs ++ : max|diff|={err:.3e} "
               f"-> {'PASS' if oks[0] else 'FAIL'}", flush=True)
         print(f"[AdaPool] self-test mean-projection: max|mean(a)-a_base|={proj_err:.3e} "
@@ -848,6 +862,84 @@ class AdaPoolLightGCN(LightGCN):
                   f"||E0||={torch.median(e0.norm(dim=1)):.3f} {scale}"
                   f"a0range=[{a[:,0].min():.3f},{a[:,0].max():.3f}] " + ' '.join(parts),
                   flush=True)
+
+        # ------------------------------------------------------------------ #
+    # ---- v10: masked-edge graph (training objective / protocol match) ----
+    def _init_mask_index(self, dataset):
+        """Index the cached D^-a A D^-b adjacency so selected train edges can
+        be zeroed (both directions) in O(log nnz) each and restored exactly."""
+        g = self.Graph
+        if isinstance(g, list):
+            raise NotImplementedError('[Mask] A_split=True is not supported')
+        idx = g._indices() if hasattr(g, '_indices') else g.indices()
+        idx = idx.detach().cpu().long()
+        N = self.n_nodes
+        keys = (idx[0].numpy().astype(np.int64) * N + idx[1].numpy().astype(np.int64))
+        order = np.argsort(keys, kind='stable')
+        self._mask_keys = keys[order]
+        self._mask_pos = order
+        self._g_idx = idx
+        self._g_val = g._values().detach().clone().cpu() \
+            if hasattr(g, '_values') else g.values().detach().clone().cpu()
+        self._g_shape = torch.Size(g.shape)
+        self._train_u = np.asarray(dataset.trainUser, dtype=np.int64)
+        self._train_i = np.asarray(dataset.trainItem, dtype=np.int64)
+        self._mask_ready = True
+        print(f"[Mask] index ready: nnz={len(self._mask_keys)} train_edges={len(self._train_u)}",
+              flush=True)
+
+    def mask_edges(self):
+        """(users, items) of ALL training edges; a caller selects a subset."""
+        return self._train_u, self._train_i
+
+    def set_masked_graph(self, users, items):
+        """Remove the given train edges (both directions) from self.Graph."""
+        if not self._mask_ready:
+            return
+        users = np.asarray(users, dtype=np.int64)
+        items = np.asarray(items, dtype=np.int64)
+        N, nu = self.n_nodes, self.num_users
+        k1 = users * N + (nu + items)
+        k2 = (nu + items) * N + users
+        keys = np.concatenate([k1, k2])
+        p = np.searchsorted(self._mask_keys, keys)
+        p = np.clip(p, 0, len(self._mask_keys) - 1)
+        hit = self._mask_keys[p] == keys
+        if not hit.all():
+            raise RuntimeError(f'[Mask] {int((~hit).sum())} edge entries not found in the graph')
+        val = self._g_val.clone()
+        val[torch.as_tensor(self._mask_pos[p], dtype=torch.long)] = 0.0
+        self.Graph = torch.sparse_coo_tensor(self._g_idx, val, self._g_shape)
+
+    def restore_graph(self):
+        if not self._mask_ready:
+            return
+        self.Graph = torch.sparse_coo_tensor(self._g_idx, self._g_val, self._g_shape)
+
+    def _selftest_mask(self):
+        """Masking must remove exactly the selected edges and restore exactly."""
+        if not self._mask_ready:
+            return True
+        g0 = self.Graph
+        n = len(self._train_u)
+        rng = np.random.RandomState(0)
+        sel = rng.choice(n, size=max(1, n // 10), replace=False)
+        u, i = self._train_u[sel], self._train_i[sel]
+        nz0 = int((g0._values() != 0).sum())
+        self.set_masked_graph(u, i)
+        nz1 = int((self.Graph._values() != 0).sum())
+        same_idx = bool(torch.equal(self.Graph._indices(), g0._indices()))
+        # the masked entries must really be the (u,i)/(i,u) ones
+        vm = self.Graph._values().clone()
+        self.restore_graph()
+        same_val = bool(torch.equal(self.Graph._values(), g0._values())) and \
+            bool(torch.equal(self.Graph._indices(), g0._indices()))
+        ok = (nz0 - nz1 == 2 * len(sel)) and same_idx and same_val and \
+            bool((vm == 0).sum() == len(self._g_val) - nz1)
+        print(f"[AdaPool] self-test v10-mask: removed {nz0 - nz1} entries "
+              f"(expect {2 * len(sel)}) idx_kept={int(same_idx)} "
+              f"restore_exact={int(same_val)} -> {'PASS' if ok else 'FAIL'}", flush=True)
+        return ok
 
     # ------------------------------------------------------------------ #
     @staticmethod

@@ -60,6 +60,11 @@ if world.args.model == 'adapool' and world.args.au_gamma >= 0:
     # The objective changes the trajectory: never share a log/emb file with
     # a BPR run (an existing emb_path makes main exit silently).
     config += f'_au{world.args.au_gamma}'
+if world.args.model == 'adapool' and world.args.mask_rate > 0:
+    config += f'_mask{world.args.mask_rate}'
+if world.args.model == 'adapoolsd':
+    config += (f'_sdns{world.args.sd_norm_score}_sdnl{world.args.sd_norm_layers}'
+               f'_sdrho{world.args.sd_use_rho}_nl{world.args.layer}')
 
 log_path = f'logs/{config}.txt'
 emb_path = f'embs/{config}.pkl'
@@ -110,7 +115,12 @@ if world.args.model == 'adapool':
     _msg = ('ON: alignment+uniformity on normalised final embeddings, no L2 term'
             if _on else 'off -> BPR, exact v7 path')
     print(f"[AU] gamma={_g} ({_msg})", flush=True)
-if world.args.model == 'adapool' and world.config.get('selftest', 0):
+if world.args.model == 'adapool':
+    _m = float(world.config.get('mask_rate', 0.0))
+    _mm = ('ON: positives = masked edges, edge absent from the graph while scored'
+           if _m > 0 else 'off -> full graph for every positive, exact v7 path')
+    print(f"[Mask] rate={_m} ({_mm})", flush=True)
+if world.args.model in ('adapool', 'adapoolsd') and world.config.get('selftest', 0):
     if hasattr(Recmodel, 'selftest'):
         if not Recmodel.selftest():
             print('[impl] WARNING: gain=0 pooling does NOT reproduce the ++ baseline')
@@ -184,7 +194,12 @@ try:
             gate_ref = best_valid if best_valid >= 0 else None
             print(f"[GateSafe] baseline snapshot at epoch {epoch+1}, "
                   f"ref valid ndcg@20={gate_ref}", flush=True)
-        output_information = Procedure.BPR_train_original(dataset, Recmodel, bpr, epoch, neg_k=Neg_k,w=w)
+        if (world.args.model == 'adapool' and world.config.get('mask_rate', 0) > 0
+                and hasattr(Recmodel, 'set_masked_graph')):
+            output_information = Procedure.BPR_train_masked(
+                dataset, Recmodel, bpr, epoch, world.config['mask_rate'])
+        else:
+            output_information = Procedure.BPR_train_original(dataset, Recmodel, bpr, epoch, neg_k=Neg_k,w=w)
         print(f'EPOCH[{epoch+1}/{world.TRAIN_epochs}] {output_information}')
         
         if (epoch + 1) % 5 == 0:
