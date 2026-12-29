@@ -144,10 +144,14 @@ class UltraGCN(nn.Module):
 
         # L_I : item-item structural constraint (Eq.17)
         sim = self.sim_items[pos.long()]                 # [B, K], -1 padding
+        valid = (sim >= 0).float()                        # [B, K], keep mask from the
+                                                          # ORIGINAL sim (before clamp)
+        sim = sim.clamp(min=0)                            # -1 -> 0: CUDA embedding lookup
+                                                          # asserts on any negative index,
+                                                          # even though CPU silently wraps it
         sw = self.sim_weights[pos.long()]                # [B, K]
         se = F.normalize(self.embedding_item(sim), dim=-1)   # [B, K, d]
         sim_logits = (u.unsqueeze(1) * se).sum(-1)           # [B, K]
-        valid = (sim >= 0).float()
         li = -((sw * torch.log(torch.sigmoid(sim_logits) + 1e-9) * valid).sum(-1)
                / (valid.sum(-1) + 1e-9)).mean()
 
