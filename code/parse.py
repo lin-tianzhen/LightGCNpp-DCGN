@@ -20,7 +20,7 @@ def parse_args():
     parser.add_argument('--a_fold', type=int,default=100)
     parser.add_argument('--testbatch', type=int,default=100)
     parser.add_argument('--multicore', type=int)
-    parser.add_argument('--pretrain', type=int)
+    parser.add_argument('--pretrain', type=int,default=0)
     parser.add_argument('--load', type=int)
     parser.add_argument('--comment', type=str)
     parser.add_argument('--tensorboard', type=int,default=0)
