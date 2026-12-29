@@ -65,9 +65,26 @@ if not os.path.isabs(ckpt_path):
 if not os.path.exists(ckpt_path):
     raise SystemExit(f'[pool_probe] checkpoint not found: {ckpt_path}')
 
-Recmodel = register.MODELS[world.model_name](world.config, dataset).to(world.device)
+# The checkpoint is the source of truth for the layer count: a run with
+# --layer 4 writes pool parameters of width K+1=5, and loading it into a
+# K=3 model fails with "size mismatch for a_base". Detect K from the
+# checkpoint and build the model accordingly (--layer is then only a fallback).
 state = torch.load(ckpt_path, map_location='cpu')
 sd = state['model'] if isinstance(state, dict) and 'model' in state else state
+_ckpt_K = None
+for _key in ('a_base', 'log_a_base', 'degree_slope'):
+    if isinstance(sd, dict) and _key in sd and sd[_key].dim() == 1:
+        _ckpt_K = int(sd[_key].numel()) - 1
+        break
+_arg_K = int(world.config['lightGCN_n_layers'])
+if _ckpt_K is not None and _ckpt_K != _arg_K:
+    print(f'[pool_probe] NOTE: checkpoint was trained with K={_ckpt_K} layers '
+          f'but --layer {_arg_K} was given; using K={_ckpt_K} from the checkpoint.',
+          flush=True)
+    world.config['lightGCN_n_layers'] = _ckpt_K
+print(f'[pool_probe] K={int(world.config["lightGCN_n_layers"])}', flush=True)
+
+Recmodel = register.MODELS[world.model_name](world.config, dataset).to(world.device)
 Recmodel.load_state_dict(sd)
 Recmodel.eval()
 for fn in ('disable_gate', 'disable_calibration'):
@@ -98,13 +115,13 @@ with torch.no_grad():
     print('[pool_probe] median |contribution|   :',
           [round(float((base[k] * ln[:, k]).median()), 3) for k in range(K + 1)])
     if K >= 3:
-        print('[pool_probe] median cos(e1,e2)=%.3f cos(e2,e3)=%.3f cos(e1,e3)=%.3f '
-              'cos(e0,e2)=%.3f cos(e0,e3)=%.3f' % (
+        print('[pool_probe] median cos(e1,e2)=%.3f cos(e%d,e%d)=%.3f cos(e1,e%d)=%.3f '
+              'cos(e0,e2)=%.3f cos(e0,e%d)=%.3f' % (
                   float(cos(layers[:, 1], layers[:, 2], dim=1).median()),
-                  float(cos(layers[:, 2], layers[:, 3], dim=1).median()),
-                  float(cos(layers[:, 1], layers[:, 3], dim=1).median()),
+                  K - 1, K, float(cos(layers[:, K - 1], layers[:, K], dim=1).median()),
+                  K, float(cos(layers[:, 1], layers[:, K], dim=1).median()),
                   float(cos(layers[:, 0], layers[:, 2], dim=1).median()),
-                  float(cos(layers[:, 0], layers[:, 3], dim=1).median())))
+                  K, float(cos(layers[:, 0], layers[:, K], dim=1).median())))
     # implicit node-adaptive pooling already present in the baseline:
     # effective ID share  rho_v = |base0*e0_v| / |out_v|
     rho = (base[0] * ln[:, 0]) / (nrm_base + 1e-12)
@@ -143,11 +160,17 @@ def out_of(alpha, norm_keep=False):
 
 
 results = []          # (recall, ndcg, family, desc, alpha, norm_keep)
+b_r = b_n = float('nan')   # baseline, set by the first add() call below
 
 
 def add(family, desc, alpha, norm_keep, users='val'):
     r, n = evaluate(alpha, norm_keep, users)
     results.append((r, n, family, desc, alpha.detach().cpu(), norm_keep))
+    # Progress line: the full run is several hundred full-validation
+    # evaluations (family E dominates), so stream instead of staying silent.
+    print(f'[pool_probe]   {len(results):3d} {family} {desc:52s} '
+          f'val recall={r:.5f} ({r - b_r:+.5f}) ndcg={n:.5f} ({n - b_n:+.5f})',
+          flush=True)
     return r, n
 
 
@@ -161,17 +184,29 @@ with torch.no_grad():
         add('A', f'convex a0={a0:.2f}', a, False)
         add('C', f'convex a0={a0:.2f} +norm-keep', a, True)
 
-    dirs = {'tilt[-1,0,+1]': [-1.0, 0.0, 1.0], 'arch[+1,-2,+1]': [1.0, -2.0, 1.0]}
-    for name, c in dirs.items():
-        if K != 3:
-            continue
-        cv = torch.tensor(c, device=layers.device)
+    # Two zero-sum directions over the propagated layers k = 1..K (K=3 gives
+    # [-1,0,+1] and [+1,-2,+1]; for other K the same shapes are resampled).
+    tilt = torch.linspace(-1.0, 1.0, K, device=layers.device)
+    arch = torch.ones(K, device=layers.device)
+    arch[1:-1] = -2.0 / max(K - 2, 1)
+    dirs = {'tilt[shallow..deep]': tilt, 'arch[+,middle-,+]': arch}
+    for name, cv in dirs.items():
         for t in [-0.30, -0.20, -0.10, -0.05, 0.05, 0.10, 0.20, 0.30]:
             a = base.clone()
             a[1:] = a[1:] + t * cv
             tag = '' if bool((a[1:] >= 0).all()) else ' (signed)'
             add('B', f'{name} t={t:+.2f}{tag}', a, False)
             add('C', f'{name} t={t:+.2f}{tag} +norm-keep', a, True)
+
+    # Interim summary of the cheap families BEFORE the expensive oracle search
+    # (E is ~380 evaluations), so a stopped run still leaves usable numbers.
+    print('\n[pool_probe] INTERIM best per family A/B/C (gain vs baseline):', flush=True)
+    for fam in ('A', 'B', 'C'):
+        rows = [x for x in results if x[2] == fam]
+        if rows:
+            x = rows[0]
+            print(f'   {fam}: {x[3]:52s} recall {x[0] - b_r:+.5f}  ndcg {x[1] - b_n:+.5f}',
+                  flush=True)
 
     # E: oracle degree-adaptive convex a0 per (side x degree-quartile), 8 groups
     for norm_keep in (False, True):
