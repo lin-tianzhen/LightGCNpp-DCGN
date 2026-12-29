@@ -56,6 +56,10 @@ if world.args.model == 'adapool':
                f'_e{world.args.cap_every}_m{world.args.cap_metric}'
                f'_u{world.args.cap_probe_users}_ct{int(world.args.cap_train)}'
                f'_v7_{_v7_tag}')
+if world.args.model == 'adapool' and world.args.au_gamma >= 0:
+    # The objective changes the trajectory: never share a log/emb file with
+    # a BPR run (an existing emb_path makes main exit silently).
+    config += f'_au{world.args.au_gamma}'
 
 log_path = f'logs/{config}.txt'
 emb_path = f'embs/{config}.pkl'
@@ -100,6 +104,12 @@ except Exception:
 print(f"[impl] class={type(Recmodel).__name__} "
       f"version={getattr(Recmodel, 'IMPL_VERSION', 'pre-v3.1 / UNKNOWN')} "
       f"file={_src} md5={_md5}", flush=True)
+if world.args.model == 'adapool':
+    _g = float(world.config.get('au_gamma', -1.0))
+    _on = _g >= 0
+    _msg = ('ON: alignment+uniformity on normalised final embeddings, no L2 term'
+            if _on else 'off -> BPR, exact v7 path')
+    print(f"[AU] gamma={_g} ({_msg})", flush=True)
 if world.args.model == 'adapool' and world.config.get('selftest', 0):
     if hasattr(Recmodel, 'selftest'):
         if not Recmodel.selftest():

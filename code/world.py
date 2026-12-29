@@ -113,6 +113,7 @@ config['cap_save'] = args.cap_save
 config['cap_grid_lam'] = args.cap_grid_lam
 config['cap_grid_side'] = args.cap_grid_side
 config['cap_verbose'] = args.cap_verbose
+config['au_gamma'] = args.au_gamma
 config['cap_target_recall'] = args.cap_target_recall
 config['cap_target_ndcg'] = args.cap_target_ndcg
 config['cap_ckpt'] = args.cap_ckpt

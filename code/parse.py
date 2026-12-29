@@ -151,6 +151,10 @@ def parse_args():
                              '0.0 reproduces v6')
     parser.add_argument('--cap_verbose', type=int, default=0,
                         help='print the top validation candidates each calibration')
+    parser.add_argument('--au_gamma', type=float, default=-1.0,
+                        help='DirectAU-style objective weight: <0 keeps BPR (exact '
+                             'v7 path); >=0 replaces BPR by (1-g)*alignment + '
+                             'g*uniformity on L2-normalised final embeddings')
     parser.add_argument('--cap_target_recall', type=float, default=0.18,
                         help='cap_probe.py target recall@20 marker')
     parser.add_argument('--cap_target_ndcg', type=float, default=0.15,

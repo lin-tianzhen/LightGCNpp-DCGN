@@ -347,6 +347,8 @@ class AdaPoolLightGCN(LightGCN):
         self.calib_side = 0.0
         self.calib_clip = float(cfg('cap_clip', 1.0))
         self.gate_m = cfg('gate_m', 16)
+        # <0: BPR (default, exact v7 path). >=0: DirectAU-style objective.
+        self.au_gamma = float(cfg('au_gamma', -1.0))
         self.gate_lr_mult = cfg('gate_lr_mult', 1.0)
         self.feat_drop = cfg('feat_drop', 0.0)
         self.norm_each_layer = bool(cfg('ada_norm_each_layer', 1))
@@ -848,11 +850,29 @@ class AdaPoolLightGCN(LightGCN):
                   flush=True)
 
     # ------------------------------------------------------------------ #
+    @staticmethod
+    def _uniformity(x, t=2.0):
+        """log E_j exp(-t ||x_i - x_j||^2) on unit vectors (Wang & Isola)."""
+        d2 = torch.cdist(x, x, p=2).pow(2)
+        return torch.logsumexp(-t * d2, dim=1).mean() - math.log(x.shape[0])
+
     def bpr_loss(self, users, pos, neg):
         device = self.embedding_item.weight.device
         users = users.long().to(device)
         pos = pos.long().to(device)
         neg = neg.long().to(device)
+        if self.au_gamma >= 0:
+            # DirectAU-style objective (Yu et al., KDD'22): BPR is replaced by
+            # alignment + uniformity of the L2-normalised FINAL embeddings, so
+            # no embedding norm can carry signal and no L2 term is needed.
+            all_users, all_items, _, _ = self.computer()
+            u = torch.nn.functional.normalize(all_users[users], dim=1)
+            p = torch.nn.functional.normalize(all_items[pos], dim=1)
+            align = (1.0 - (u * p).sum(dim=1)).mean()
+            uniform = 0.5 * (self._uniformity(u) + self._uniformity(p))
+            g = self.au_gamma
+            loss = (1.0 - g) * align + g * uniform
+            return loss, torch.zeros((), device=device), self._gate_regularizers()
         users_emb, pos_emb, neg_emb, _, _, _ = self.getEmbedding(users, pos, neg)
         # L2 on the RAW embedding, exactly as in LightGCN/LightGCN++.
         e0 = torch.cat([self.embedding_user.weight, self.embedding_item.weight])
