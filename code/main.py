@@ -64,13 +64,19 @@ if world.args.model == 'adapool' and world.args.mask_rate > 0:
     config += f'_mask{world.args.mask_rate}'
 if world.args.model == 'adapool' and world.args.ccl_w >= 0:
     # Different objective: never share a log/emb file with a BPR run.
-    config += f'_ccl{world.args.ccl_w}_n{world.args.ccl_neg}_m{world.args.ccl_margin}'
+    # Short 6-digit hash keeps the filename under the 255-byte filesystem limit
+    # (the v7 config name alone is 244 bytes).
+    import hashlib
+    _ch = hashlib.md5((f'{world.args.ccl_mode}|{world.args.ccl_w}|'
+                       f'{world.args.ccl_neg}|{world.args.ccl_margin}').encode()).hexdigest()[:6]
+    config += f'_c{_ch}'
 if world.args.model == 'adapoolsd':
     config += (f'_sdau{world.args.sd_au_gamma}_sdn{world.args.sd_n_samples}'
                f'_sdns{world.args.sd_norm_score}_sdnl{world.args.sd_norm_layers}'
                f'_sdrho{world.args.sd_use_rho}_nl{world.args.layer}')
 if world.args.model == 'ultra':
     config += (f'_ul{world.args.ultra_lam}_ug{world.args.ultra_gamma}'
+               f'_unw{world.args.ultra_neg_weight}'
                f'_un{world.args.ultra_neg}_uK{world.args.ultra_K}'
                f'_ub{world.args.ultra_batch}_ulr{world.args.ultra_lr}')
 
@@ -132,10 +138,17 @@ if world.args.model == 'adapool':
     _w = float(world.config.get('ccl_w', -1.0))
     if _w >= 0 and float(world.config.get('au_gamma', -1.0)) >= 0:
         raise SystemExit('[CCL] --ccl_w and --au_gamma are both on; use one objective')
-    _cm = ('ON: (1-cos(u,p)) + w*mean_j relu(cos(u,n_j)-m), negatives per positive '
-           f"{world.config['ccl_neg']}, margin {world.config['ccl_margin']}"
-           if _w >= 0 else 'off -> BPR, exact v7 path')
-    print(f"[CCL] w={_w} ({_cm})", flush=True)
+    _mode = world.config.get('ccl_mode', 'center')
+    if _mode == 'center':
+        _cm = ('ON: hub-free CCL on mean-centred final embeddings: '
+               '(1-cos(u,p)) + w*mean_j relu(cos(u,n_j)-m), '
+               f"negatives/pos={world.config['ccl_neg']}, margin={world.config['ccl_margin']}")
+    elif _mode == 'mnbpr':
+        _cm = (f"ON: {world.config['ccl_neg']}-negative BPR on inner products (w,m ignored)")
+    else:
+        _cm = ('ON: BPR(final) + w*CCL(E0), '
+               f"negatives/pos={world.config['ccl_neg']}, margin={world.config['ccl_margin']}")
+    print(f"[CCL] mode={_mode} w={_w} ({_cm if _w >= 0 else 'off -> BPR, exact v7 path'})", flush=True)
 if world.args.model in ('adapool', 'adapoolsd') and world.config.get('selftest', 0):
     if hasattr(Recmodel, 'selftest'):
         if not Recmodel.selftest():

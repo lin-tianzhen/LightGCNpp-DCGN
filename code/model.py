@@ -361,13 +361,25 @@ class AdaPoolLightGCN(LightGCN):
         self._mask_ready = False
         if self.mask_rate > 0:
             self._init_mask_index(dataset)
-        # v11: SimpleX-style cosine contrastive loss (CCL). ccl_w < 0: OFF, exact
-        # v7 path. ccl_w >= 0: BPR is replaced, on the FINAL embeddings, by
-        #   mean_b [ (1 - cos(u_b, p_b)) + ccl_w * mean_j relu(cos(u_b, n_bj) - m) ]
-        # with ccl_neg uniform negatives per positive (rejected if they are a
-        # train item of the user) and margin m = ccl_margin.  The L2 term on the
-        # raw embeddings keeps the backbone's rule (weight `decay`, unchanged).
+        # v12: multi-negative contrastive objectives. ccl_w < 0: OFF, exact v7
+        # path. ccl_w >= 0 selects one of three modes (ccl_mode):
+        #   'mnbpr' (default): K-negative BPR on inner products (recommended).
+        #     Plain CCL on the final embeddings of a row-normalised
+        #     LightGCN++ backbone collapses: the per-layer L2 normalisation
+        #     injects a dominant Perron/hub direction into every propagated
+        #     vector (cos(u,p) is already ~0.49 at init), so the positive term
+        #     drives all embeddings into one cone and test recall falls to 0.01.
+        #     Subtracting the global user/item mean before cosine removes that
+        #     rank-1 hub and restores healthy separation, while evaluating with
+        #     the original inner product (no change to inference).
+        #   'center': mean-centred cosine contrastive loss (ablation only;
+        #     still develops a hub slowly and is not recommended).
+        #   'e0': BPR on the final embeddings + ccl_w * CCL on the L2-normalised
+        #     raw ID embeddings E0 (no graph hub in E0).
+        # The L2 term on the raw embeddings is kept from the BPR path in all
+        # modes.
         self.ccl_w = float(cfg('ccl_w', -1.0))
+        self.ccl_mode = str(cfg('ccl_mode', 'mnbpr')).lower()
         self.ccl_margin = float(cfg('ccl_margin', 0.9))
         self.ccl_neg = int(cfg('ccl_neg', 64))
         self._ccl_keys = None
@@ -996,20 +1008,54 @@ class AdaPoolLightGCN(LightGCN):
         pos = pos.long().to(device)
         neg = neg.long().to(device)
         if self.ccl_w >= 0:
-            # v11 CCL: cosine on the final embeddings, L2 on the raw ones.
-            all_users, all_items, _, _ = self.computer()
+            # v12: multi-negative contrastive objective, L2 on the raw E0.
             F = torch.nn.functional
-            u = F.normalize(all_users[users], dim=1)
-            p = F.normalize(all_items[pos], dim=1)
-            n_idx = self._ccl_negatives(users, self.ccl_neg)
-            n = F.normalize(all_items[n_idx], dim=2)                 # [B, k, d]
-            pos_sim = (u * p).sum(dim=1)
-            neg_sim = (u.unsqueeze(1) * n).sum(dim=2)                # [B, k]
-            neg_term = torch.clamp(neg_sim - self.ccl_margin, min=0.0).mean(dim=1)
-            loss = ((1.0 - pos_sim) + self.ccl_w * neg_term).mean()
-            self.ccl_stat = (float(pos_sim.mean()),
-                             float((neg_sim > self.ccl_margin).float().mean()))
+            all_users, all_items, _, _ = self.computer()
             e0 = torch.cat([self.embedding_user.weight, self.embedding_item.weight])
+            n_idx = self._ccl_negatives(users, self.ccl_neg)
+            if self.ccl_mode == 'center':
+                # Hub-free CCL: centre each population by its global mean
+                # (rank-1 Perron direction) before taking cosines.
+                Uc = all_users - all_users.mean(0, keepdim=True)
+                Ic = all_items - all_items.mean(0, keepdim=True)
+                u = F.normalize(Uc[users], dim=1)
+                p = F.normalize(Ic[pos], dim=1)
+                n = F.normalize(Ic[n_idx], dim=2)                    # [B, k, d]
+                pos_sim = (u * p).sum(dim=1)
+                neg_sim = (u.unsqueeze(1) * n).sum(dim=2)            # [B, k]
+                neg_term = torch.clamp(neg_sim - self.ccl_margin, min=0.0).mean(1)
+                loss = ((1.0 - pos_sim) + self.ccl_w * neg_term).mean()
+                hub = float(F.normalize(all_items, dim=1).mean(0).norm())
+                self.ccl_stat = (float(pos_sim.mean()),
+                                 float((neg_sim > self.ccl_margin).float().mean()),
+                                 hub)
+            elif self.ccl_mode == 'mnbpr':
+                # K-negative BPR: same inner-product geometry as BPR, K uniform
+                # negatives per positive instead of 1.
+                s = (all_users[users] * all_items[pos]).sum(dim=1, keepdim=True)
+                sn = (all_users[users].unsqueeze(1) * all_items[n_idx]).sum(dim=2)
+                loss = (-F.logsigmoid(s - sn)).mean()
+                self.ccl_stat = (float(s.mean()),
+                                 float((sn > s).float().mean()),
+                                 float(F.normalize(all_items, dim=1).mean(0).norm()))
+            elif self.ccl_mode == 'e0':
+                # BPR on final embeddings + CCL on the raw ID embeddings E0.
+                u0n = F.normalize(e0[users], dim=1)
+                p0n = F.normalize(e0[self.num_users + pos], dim=1)
+                n0n = F.normalize(e0[self.num_users + n_idx], dim=2)
+                pos_sim = (u0n * p0n).sum(dim=1)
+                neg_sim = (u0n.unsqueeze(1) * n0n).sum(dim=2)
+                neg_term = torch.clamp(neg_sim - self.ccl_margin, min=0.0).mean(1)
+                ccl = ((1.0 - pos_sim) + self.ccl_w * neg_term).mean()
+                neg1 = self._ccl_negatives(users, 1).squeeze(1)
+                bpr = (-F.logsigmoid((all_users[users] * all_items[pos]).sum(1) -
+                                     (all_users[users] * all_items[neg1]).sum(1))).mean()
+                loss = bpr + ccl
+                self.ccl_stat = (float(pos_sim.mean()),
+                                 float((neg_sim > self.ccl_margin).float().mean()),
+                                 float(F.normalize(all_items, dim=1).mean(0).norm()))
+            else:
+                raise ValueError(f'unknown ccl_mode={self.ccl_mode}')
             u0 = e0[users]
             p0 = e0[self.num_users + pos]
             n0 = e0[self.num_users + n_idx]

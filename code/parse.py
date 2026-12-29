@@ -165,9 +165,15 @@ def parse_args():
                              'larger values also thin out the rest of the graph, '
                              'which the evaluation graph never is. 0 = off, exact v7 path')
     parser.add_argument('--ccl_w', type=float, default=-1.0,
-                        help='v11 SimpleX-style cosine contrastive loss: weight of the '
-                             'negative term. <0 keeps BPR (exact v7 path); >=0 replaces '
-                             'BPR by (1-cos(u,p)) + ccl_w*mean_j relu(cos(u,n_j)-margin)')
+                        help='v12 multi-negative contrastive objective: weight of the '
+                             'negative term in center/e0 mode. <0 keeps BPR (exact v7 '
+                             'path); >=0 replaces BPR by hub-free CCL (default), or '
+                             'adds CCL on E0 in e0 mode; ignored in mnbpr mode')
+    parser.add_argument('--ccl_mode', type=str, default='mnbpr',
+                        choices=['center', 'mnbpr', 'e0'],
+                        help='mnbpr: K-negative BPR on inner products (default, '
+                             'recommended); center: hub-free CCL (still forms a hub, '
+                             'ablation only); e0: BPR + CCL on raw ID embeddings (ablation)')
     parser.add_argument('--ccl_neg', type=int, default=64,
                         help='negatives per positive for --ccl_w >= 0 (uniform, '
                              'rejected while they are train items of the user)')
@@ -198,9 +204,11 @@ def parse_args():
 
     # ---- UltraGCN (CIKM 2021) -------------------------------------------
     parser.add_argument('--ultra_lam', type=float, default=1.0,
-                        help='UltraGCN: weight of the user-item constraint loss L_C')
-    parser.add_argument('--ultra_gamma', type=float, default=1.0,
                         help='UltraGCN: weight of the item-item constraint loss L_I')
+    parser.add_argument('--ultra_gamma', type=float, default=1e-4,
+                        help='UltraGCN: L2 regularisation weight on the embeddings')
+    parser.add_argument('--ultra_neg_weight', type=float, default=100.0,
+                        help='UltraGCN: weight of the negative BCE term (pos term = 1)')
     parser.add_argument('--ultra_neg', type=int, default=300,
                         help='UltraGCN: negatives sampled per positive edge (R)')
     parser.add_argument('--ultra_K', type=int, default=10,

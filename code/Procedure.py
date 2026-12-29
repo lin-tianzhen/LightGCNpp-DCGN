@@ -57,7 +57,8 @@ def BPR_train_original(dataset, recommend_model, loss_class, epoch, neg_k=1, w=N
     timer.zero()
     st = getattr(Recmodel, 'ccl_stat', None)
     if st is not None and getattr(Recmodel, 'ccl_w', -1.0) >= 0:
-        return f"loss{aver_loss:.3f}-|ccl pos-cos={st[0]:.3f} act-neg={st[1]:.3f}|-{time_info}"
+        return (f"loss{aver_loss:.3f}-|ccl pos={st[0]:.3f} act-neg={st[1]:.3f} "
+                f"hub={st[2]:.3f}|-{time_info}")
     return f"loss{aver_loss:.3f}-{time_info}"
 
 
@@ -169,8 +170,8 @@ def ultra_train(dataset, recommend_model, optimizer, epoch, neg_num, batch_size,
     time_info = timer.dict()
     timer.zero()
     return (f"loss{aver_loss / n_batch:.4f}-"
-            f"Lo{aver_lo / n_batch:.4f}-Lc{aver_lc / n_batch:.4f}-"
-            f"Li{aver_li / n_batch:.4f}-reg{aver_reg / n_batch:.4f}-{time_info}")
+            f"Pos{aver_lo / n_batch:.4f}-Neg{aver_lc / n_batch:.4f}-"
+            f"II{aver_li / n_batch:.4f}-L2{aver_reg / n_batch:.4f}-{time_info}")
 
 
 def test_one_batch(X):
