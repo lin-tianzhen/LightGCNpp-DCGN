@@ -872,15 +872,15 @@ class AdaPoolLightGCN(LightGCN):
         if isinstance(g, list):
             raise NotImplementedError('[Mask] A_split=True is not supported')
         idx = g._indices() if hasattr(g, '_indices') else g.indices()
-        idx = idx.detach().cpu().long()
+        idx_cpu = idx.detach().cpu().long()
         N = self.n_nodes
-        keys = (idx[0].numpy().astype(np.int64) * N + idx[1].numpy().astype(np.int64))
+        keys = (idx_cpu[0].numpy().astype(np.int64) * N + idx_cpu[1].numpy().astype(np.int64))
         order = np.argsort(keys, kind='stable')
         self._mask_keys = keys[order]
         self._mask_pos = order
-        self._g_idx = idx
-        self._g_val = g._values().detach().clone().cpu() \
-            if hasattr(g, '_values') else g.values().detach().clone().cpu()
+        self._g_idx = idx.detach().long()
+        self._g_val = g._values().detach().clone() \
+            if hasattr(g, '_values') else g.values().detach().clone()
         self._g_shape = torch.Size(g.shape)
         self._train_u = np.asarray(dataset.trainUser, dtype=np.int64)
         self._train_i = np.asarray(dataset.trainItem, dtype=np.int64)
@@ -908,7 +908,8 @@ class AdaPoolLightGCN(LightGCN):
         if not hit.all():
             raise RuntimeError(f'[Mask] {int((~hit).sum())} edge entries not found in the graph')
         val = self._g_val.clone()
-        val[torch.as_tensor(self._mask_pos[p], dtype=torch.long)] = 0.0
+        pos_idx = torch.as_tensor(self._mask_pos[p], dtype=torch.long, device=val.device)
+        val[pos_idx] = 0.0
         self.Graph = torch.sparse_coo_tensor(self._g_idx, val, self._g_shape)
 
     def restore_graph(self):
