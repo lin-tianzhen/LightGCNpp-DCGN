@@ -31,7 +31,7 @@ if not os.path.exists(FILE_PATH):
 
 config = {}
 all_dataset = ['lastfm', 'gowalla', 'yelp2018', 'amazon-book', 'ml-100k', 'ml-1m', 'yelp2018-ass']
-all_models  = ['mf', 'lgn','adapool','adapoolsd']
+all_models  = ['mf', 'lgn','adapool','adapoolsd','ultra']
 # config['batch_size'] = 4096
 config['bpr_batch_size'] = args.bpr_batch
 config['latent_dim_rec'] = args.recdim
@@ -116,6 +116,10 @@ config['cap_verbose'] = args.cap_verbose
 config['au_gamma'] = args.au_gamma
 # v10: masked-edge BPR (0 = off, exact v7 path)
 config['mask_rate'] = args.mask_rate
+# v11: cosine contrastive loss (ccl_w < 0 = off, exact v7 path)
+config['ccl_w'] = args.ccl_w
+config['ccl_neg'] = args.ccl_neg
+config['ccl_margin'] = args.ccl_margin
 config['cap_target_recall'] = args.cap_target_recall
 config['cap_target_ndcg'] = args.cap_target_ndcg
 config['cap_ckpt'] = args.cap_ckpt
@@ -126,6 +130,14 @@ config['sd_n_samples'] = args.sd_n_samples
 config['sd_norm_score'] = args.sd_norm_score
 config['sd_norm_layers'] = args.sd_norm_layers
 config['sd_use_rho'] = args.sd_use_rho
+
+# UltraGCN (CIKM 2021) — weighted-BCE + item-item constraint, no message passing
+config['ultra_lam'] = args.ultra_lam
+config['ultra_gamma'] = args.ultra_gamma
+config['ultra_neg'] = args.ultra_neg
+config['ultra_K'] = args.ultra_K
+config['ultra_batch'] = args.ultra_batch
+config['ultra_lr'] = args.ultra_lr
 
 GPU = torch.cuda.is_available()
 device = torch.device(f'cuda:{args.gpu}' if GPU else "cpu")

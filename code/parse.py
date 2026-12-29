@@ -164,6 +164,15 @@ def parse_args():
                              'baseline number of triples. Keep it SMALL (0.05): '
                              'larger values also thin out the rest of the graph, '
                              'which the evaluation graph never is. 0 = off, exact v7 path')
+    parser.add_argument('--ccl_w', type=float, default=-1.0,
+                        help='v11 SimpleX-style cosine contrastive loss: weight of the '
+                             'negative term. <0 keeps BPR (exact v7 path); >=0 replaces '
+                             'BPR by (1-cos(u,p)) + ccl_w*mean_j relu(cos(u,n_j)-margin)')
+    parser.add_argument('--ccl_neg', type=int, default=64,
+                        help='negatives per positive for --ccl_w >= 0 (uniform, '
+                             'rejected while they are train items of the user)')
+    parser.add_argument('--ccl_margin', type=float, default=0.9,
+                        help='margin m of the CCL negative term (SimpleX uses 0.9 on Gowalla)')
     parser.add_argument('--cap_target_recall', type=float, default=0.18,
                         help='cap_probe.py target recall@20 marker')
     parser.add_argument('--cap_target_ndcg', type=float, default=0.15,
@@ -186,5 +195,19 @@ def parse_args():
     parser.add_argument('--sd_use_rho', type=int, default=1,
                         help='AdaPool-SD: feed detached cross-layer norm ratios '
                              'to the gate. 1 = on')
+
+    # ---- UltraGCN (CIKM 2021) -------------------------------------------
+    parser.add_argument('--ultra_lam', type=float, default=1.0,
+                        help='UltraGCN: weight of the user-item constraint loss L_C')
+    parser.add_argument('--ultra_gamma', type=float, default=1.0,
+                        help='UltraGCN: weight of the item-item constraint loss L_I')
+    parser.add_argument('--ultra_neg', type=int, default=300,
+                        help='UltraGCN: negatives sampled per positive edge (R)')
+    parser.add_argument('--ultra_K', type=int, default=10,
+                        help='UltraGCN: similar items kept per item (K)')
+    parser.add_argument('--ultra_batch', type=int, default=1024,
+                        help='UltraGCN: positive edges per training step')
+    parser.add_argument('--ultra_lr', type=float, default=1e-4,
+                        help='UltraGCN: learning rate')
 
     return parser.parse_args()

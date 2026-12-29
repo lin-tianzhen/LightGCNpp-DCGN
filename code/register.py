@@ -2,6 +2,7 @@ import world
 import dataloader
 import model
 import model_adapool_sd
+import model_ultra
 import utils
 from pprint import pprint
 
@@ -26,4 +27,5 @@ MODELS = {
     'lgn': model.LightGCN,    
     'adapool': model.AdaPoolLightGCN,
     'adapoolsd': model_adapool_sd.AdaPoolSDLightGCN,
+    'ultra': model_ultra.UltraGCN,
 }

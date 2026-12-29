@@ -55,6 +55,9 @@ def BPR_train_original(dataset, recommend_model, loss_class, epoch, neg_k=1, w=N
     aver_loss = aver_loss / total_batch
     time_info = timer.dict()
     timer.zero()
+    st = getattr(Recmodel, 'ccl_stat', None)
+    if st is not None and getattr(Recmodel, 'ccl_w', -1.0) >= 0:
+        return f"loss{aver_loss:.3f}-|ccl pos-cos={st[0]:.3f} act-neg={st[1]:.3f}|-{time_info}"
     return f"loss{aver_loss:.3f}-{time_info}"
 
 
@@ -128,6 +131,48 @@ def BPR_train_masked(dataset, recommend_model, loss_class, epoch, mask_rate):
     return f"loss{aver_loss:.3f}-{time_info}|mask x{rounds}"
     
     
+def ultra_train(dataset, recommend_model, optimizer, epoch, neg_num, batch_size, w=None):
+    """One epoch of UltraGCN training (weighted-BCE + item-item constraint).
+
+    Samples positive edges uniformly (one full pass over the train edges per
+    epoch), then `neg_num` popularity-weighted negatives per positive edge.
+    """
+    Recmodel = recommend_model
+    Recmodel.train()
+    total = int(dataset.trainDataSize)
+    users_np = dataset.trainUser
+    items_np = dataset.trainItem
+
+    with timer(name="Sample"):
+        idx = np.arange(total)
+        np.random.shuffle(idx)
+
+    aver_loss = aver_lo = aver_lc = aver_li = aver_reg = 0.0
+    n_batch = 0
+    for s in range(0, total, batch_size):
+        e = min(s + batch_size, total)
+        bidx = idx[s:e]
+        users = torch.from_numpy(users_np[bidx]).long().to(world.device)
+        pos = torch.from_numpy(items_np[bidx]).long().to(world.device)
+        neg = Recmodel.sample_neg(len(bidx), neg_num)          # [B, R]
+        loss, parts = Recmodel.ultra_loss(users, pos, neg)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        aver_loss += loss.item()
+        aver_lo += parts['lo']
+        aver_lc += parts['lc']
+        aver_li += parts['li']
+        aver_reg += parts['reg']
+        n_batch += 1
+
+    time_info = timer.dict()
+    timer.zero()
+    return (f"loss{aver_loss / n_batch:.4f}-"
+            f"Lo{aver_lo / n_batch:.4f}-Lc{aver_lc / n_batch:.4f}-"
+            f"Li{aver_li / n_batch:.4f}-reg{aver_reg / n_batch:.4f}-{time_info}")
+
+
 def test_one_batch(X):
     sorted_items = X[0].numpy()
     groundTrue = X[1]

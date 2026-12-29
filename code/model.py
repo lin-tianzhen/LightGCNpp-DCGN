@@ -361,6 +361,17 @@ class AdaPoolLightGCN(LightGCN):
         self._mask_ready = False
         if self.mask_rate > 0:
             self._init_mask_index(dataset)
+        # v11: SimpleX-style cosine contrastive loss (CCL). ccl_w < 0: OFF, exact
+        # v7 path. ccl_w >= 0: BPR is replaced, on the FINAL embeddings, by
+        #   mean_b [ (1 - cos(u_b, p_b)) + ccl_w * mean_j relu(cos(u_b, n_bj) - m) ]
+        # with ccl_neg uniform negatives per positive (rejected if they are a
+        # train item of the user) and margin m = ccl_margin.  The L2 term on the
+        # raw embeddings keeps the backbone's rule (weight `decay`, unchanged).
+        self.ccl_w = float(cfg('ccl_w', -1.0))
+        self.ccl_margin = float(cfg('ccl_margin', 0.9))
+        self.ccl_neg = int(cfg('ccl_neg', 64))
+        self._ccl_keys = None
+        self.ccl_stat = None
         self.gate_lr_mult = cfg('gate_lr_mult', 1.0)
         self.feat_drop = cfg('feat_drop', 0.0)
         self.norm_each_layer = bool(cfg('ada_norm_each_layer', 1))
@@ -949,11 +960,62 @@ class AdaPoolLightGCN(LightGCN):
         d2 = torch.cdist(x, x, p=2).pow(2)
         return torch.logsumexp(-t * d2, dim=1).mean() - math.log(x.shape[0])
 
+    def _ccl_train_keys(self):
+        """Sorted keys u * m_items + i of every training edge (for rejection)."""
+        if self._ccl_keys is None:
+            g = self.Graph
+            if isinstance(g, (list, tuple)):
+                idx = torch.cat([x.coalesce().indices() for x in g], dim=1)
+            else:
+                idx = g.coalesce().indices()
+            m = idx[0] < self.num_users
+            keys = idx[0][m].long() * self.num_items + (idx[1][m] - self.num_users)
+            self._ccl_keys = torch.unique(keys)
+        return self._ccl_keys
+
+    def _ccl_negatives(self, users, k):
+        """k uniform item negatives per user, rejected while they are train
+        items of that user (the same rule as the BPR sampler)."""
+        keys = self._ccl_train_keys()
+        dev = users.device
+        neg = torch.randint(0, self.num_items, (len(users), k), device=dev)
+        u = users.unsqueeze(1)
+        for _ in range(50):
+            key = (u * self.num_items + neg).reshape(-1)
+            p = torch.searchsorted(keys, key)
+            p = torch.clamp(p, max=len(keys) - 1)
+            hit = (keys[p] == key).view(neg.shape)
+            if not bool(hit.any()):
+                break
+            neg = torch.where(hit, torch.randint(0, self.num_items, neg.shape, device=dev), neg)
+        return neg
+
     def bpr_loss(self, users, pos, neg):
         device = self.embedding_item.weight.device
         users = users.long().to(device)
         pos = pos.long().to(device)
         neg = neg.long().to(device)
+        if self.ccl_w >= 0:
+            # v11 CCL: cosine on the final embeddings, L2 on the raw ones.
+            all_users, all_items, _, _ = self.computer()
+            F = torch.nn.functional
+            u = F.normalize(all_users[users], dim=1)
+            p = F.normalize(all_items[pos], dim=1)
+            n_idx = self._ccl_negatives(users, self.ccl_neg)
+            n = F.normalize(all_items[n_idx], dim=2)                 # [B, k, d]
+            pos_sim = (u * p).sum(dim=1)
+            neg_sim = (u.unsqueeze(1) * n).sum(dim=2)                # [B, k]
+            neg_term = torch.clamp(neg_sim - self.ccl_margin, min=0.0).mean(dim=1)
+            loss = ((1.0 - pos_sim) + self.ccl_w * neg_term).mean()
+            self.ccl_stat = (float(pos_sim.mean()),
+                             float((neg_sim > self.ccl_margin).float().mean()))
+            e0 = torch.cat([self.embedding_user.weight, self.embedding_item.weight])
+            u0 = e0[users]
+            p0 = e0[self.num_users + pos]
+            n0 = e0[self.num_users + n_idx]
+            reg_loss = (1 / 2) * (u0.norm(2).pow(2) + p0.norm(2).pow(2) +
+                                  n0.norm(dim=2).pow(2).mean()) / float(len(users))
+            return loss, reg_loss, self._gate_regularizers()
         if self.au_gamma >= 0:
             # DirectAU-style objective (Yu et al., KDD'22): BPR is replaced by
             # alignment + uniformity of the L2-normalised FINAL embeddings, so

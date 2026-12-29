@@ -62,10 +62,17 @@ if world.args.model == 'adapool' and world.args.au_gamma >= 0:
     config += f'_au{world.args.au_gamma}'
 if world.args.model == 'adapool' and world.args.mask_rate > 0:
     config += f'_mask{world.args.mask_rate}'
+if world.args.model == 'adapool' and world.args.ccl_w >= 0:
+    # Different objective: never share a log/emb file with a BPR run.
+    config += f'_ccl{world.args.ccl_w}_n{world.args.ccl_neg}_m{world.args.ccl_margin}'
 if world.args.model == 'adapoolsd':
     config += (f'_sdau{world.args.sd_au_gamma}_sdn{world.args.sd_n_samples}'
                f'_sdns{world.args.sd_norm_score}_sdnl{world.args.sd_norm_layers}'
                f'_sdrho{world.args.sd_use_rho}_nl{world.args.layer}')
+if world.args.model == 'ultra':
+    config += (f'_ul{world.args.ultra_lam}_ug{world.args.ultra_gamma}'
+               f'_un{world.args.ultra_neg}_uK{world.args.ultra_K}'
+               f'_ub{world.args.ultra_batch}_ulr{world.args.ultra_lr}')
 
 log_path = f'logs/{config}.txt'
 emb_path = f'embs/{config}.pkl'
@@ -121,6 +128,14 @@ if world.args.model == 'adapool':
     _mm = ('ON: positives = masked edges, edge absent from the graph while scored'
            if _m > 0 else 'off -> full graph for every positive, exact v7 path')
     print(f"[Mask] rate={_m} ({_mm})", flush=True)
+if world.args.model == 'adapool':
+    _w = float(world.config.get('ccl_w', -1.0))
+    if _w >= 0 and float(world.config.get('au_gamma', -1.0)) >= 0:
+        raise SystemExit('[CCL] --ccl_w and --au_gamma are both on; use one objective')
+    _cm = ('ON: (1-cos(u,p)) + w*mean_j relu(cos(u,n_j)-m), negatives per positive '
+           f"{world.config['ccl_neg']}, margin {world.config['ccl_margin']}"
+           if _w >= 0 else 'off -> BPR, exact v7 path')
+    print(f"[CCL] w={_w} ({_cm})", flush=True)
 if world.args.model in ('adapool', 'adapoolsd') and world.config.get('selftest', 0):
     if hasattr(Recmodel, 'selftest'):
         if not Recmodel.selftest():
@@ -150,6 +165,12 @@ if cap_on:
           f"train_through_head={world.config['cap_train']}", flush=True)
 
 bpr = utils.BPRLoss(Recmodel, world.config)
+
+# UltraGCN uses its own weighted-BCE objective + Adam (lr 1e-4), no BPRLoss.
+ultra_opt = None
+if world.args.model == 'ultra':
+    ultra_opt = torch.optim.Adam(Recmodel.parameters(),
+                                 lr=world.config['ultra_lr'])
 
 weight_file = utils.getFileName()
 print(f"load and save to {weight_file}")
@@ -199,6 +220,10 @@ try:
                 and hasattr(Recmodel, 'set_masked_graph')):
             output_information = Procedure.BPR_train_masked(
                 dataset, Recmodel, bpr, epoch, world.config['mask_rate'])
+        elif world.args.model == 'ultra':
+            output_information = Procedure.ultra_train(
+                dataset, Recmodel, ultra_opt, epoch,
+                world.config['ultra_neg'], world.config['ultra_batch'], w=w)
         else:
             output_information = Procedure.BPR_train_original(dataset, Recmodel, bpr, epoch, neg_k=Neg_k,w=w)
         print(f'EPOCH[{epoch+1}/{world.TRAIN_epochs}] {output_information}')
