@@ -41,7 +41,7 @@ def parse_args():
     parser.add_argument('--ccl_w', type=float, default=1.0,
                         help='>=0 enables multi-negative BPR; <0 disables it')
     parser.add_argument('--ccl_mode', type=str, default='mnbpr', choices=['center','mnbpr','e0'])
-    parser.add_argument('--ccl_neg', type=int,default=64,
+    parser.add_argument('--ccl_neg', type=int,default=4,
                         help='uniform negatives per positive (K)')
 
     # Validation-guided static degree-conditional pooling
