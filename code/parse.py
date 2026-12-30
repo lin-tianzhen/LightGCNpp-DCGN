@@ -7,8 +7,8 @@ def parse_args():
     parser.add_argument('--model', type=str, help='mf | lgn | adapool')
     parser.add_argument('--seed', type=int,default=2020)
     parser.add_argument('--gpu', type=int,default=0)
-    parser.add_argument('--epochs', type=int, default=1600)
-    parser.add_argument('--patience', type=int, default=100)
+    parser.add_argument('--epochs', type=int, default=1200)
+    parser.add_argument('--patience', type=int, default=60)
 
     parser.add_argument('--bpr_batch', type=int,default=2048)
     parser.add_argument('--recdim', type=int,default=64)
